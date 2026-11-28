@@ -884,41 +884,8 @@ gspg: { min: 5, max: 200, msg: 'ГСПГ: 5–200 нмоль/л' },
 psa: { min: 0.1, max: 100, msg: 'ПСА: 0.1–100 нг/мл' }
 };
 
-let audioCtx = null;
-function initAudio() {
-if (!audioCtx) {
-try { audioCtx = new (window.AudioContext || window.webkitAudioContext)(); } catch(e) {}
-}
-}
-function playClick() {
-initAudio();
-if (!audioCtx) return;
-try {
-const osc = audioCtx.createOscillator();
-const gain = audioCtx.createGain();
-osc.connect(gain); gain.connect(audioCtx.destination);
-osc.frequency.value = 800; osc.type = 'sine';
-gain.gain.setValueAtTime(0.08, audioCtx.currentTime);
-gain.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + 0.08);
-osc.start(); osc.stop(audioCtx.currentTime + 0.08);
-} catch(e) {}
-}
-function playSuccess() {
-initAudio();
-if (!audioCtx) return;
-try {
-[523, 659, 784].forEach((freq, i) => {
-const osc = audioCtx.createOscillator();
-const gain = audioCtx.createGain();
-osc.connect(gain); gain.connect(audioCtx.destination);
-osc.frequency.value = freq; osc.type = 'sine';
-const t = audioCtx.currentTime + i * 0.08;
-gain.gain.setValueAtTime(0.06, t);
-gain.gain.exponentialRampToValueAtTime(0.001, t + 0.15);
-osc.start(t); osc.stop(t + 0.15);
-});
-} catch(e) {}
-}
+function playClick() {}
+function playSuccess() {}
 
 const themeBtn = document.getElementById('themeBtn');
 const savedTheme = localStorage.getItem('theme');
