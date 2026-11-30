@@ -1,1 +1,678 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Гестационный сахарный диабет. Памятка для пациентов</title>
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background: linear-gradient(135deg, #e0f2fe 0%, #f0fdfa 100%);
+    min-height: 100vh;
+    color: #1e293b;
+    line-height: 1.6;
+  }
+  .container {
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 20px;
+  }
+  .top-nav, .bottom-nav {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 12px 20px;
+    background: rgba(255, 255, 255, 0.85);
+    backdrop-filter: blur(10px);
+    border-radius: 16px;
+    margin-bottom: 16px;
+    box-shadow: 0 4px 20px rgba(14, 165, 233, 0.08);
+  }
+  .bottom-nav { margin-bottom: 0; margin-top: 16px; }
+  .nav-btn {
+    background: linear-gradient(135deg, #0ea5e9, #14b8a6);
+    color: white;
+    border: none;
+    padding: 10px 22px;
+    border-radius: 10px;
+    font-size: 15px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.25s ease;
+    box-shadow: 0 4px 12px rgba(14, 165, 233, 0.25);
+    text-decoration: none;
+    display: inline-block;
+    text-align: center;
+  }
+  .nav-btn:hover { transform: translateY(-2px); box-shadow: 0 6px 18px rgba(14, 165, 233, 0.4); }
+  .nav-btn:disabled { opacity: 0.4; cursor: not-allowed; transform: none; }
+  .menu-btn {
+    background: linear-gradient(135deg, #f59e0b, #ef4444);
+    box-shadow: 0 4px 12px rgba(245, 158, 11, 0.3);
+  }
+  .page-indicator {
+    font-weight: 600;
+    color: #0f766e;
+    font-size: 15px;
+  }
+  .slide {
+    display: none;
+    background: white;
+    border-radius: 20px;
+    padding: 40px 45px;
+    box-shadow: 0 10px 40px rgba(14, 165, 233, 0.12);
+    animation: fadeIn 0.4s ease;
+    min-height: 500px;
+  }
+  .slide.active { display: block; }
+  @keyframes fadeIn {
+    from { opacity: 0; transform: translateY(10px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+  h1 {
+    font-size: 34px;
+    color: #0f766e;
+    margin-bottom: 20px;
+    font-weight: 700;
+  }
+  h2 {
+    font-size: 26px;
+    color: #0369a1;
+    margin-bottom: 18px;
+    padding-bottom: 10px;
+    border-bottom: 3px solid #bae6fd;
+    font-weight: 700;
+  }
+  h3 {
+    font-size: 19px;
+    color: #0f766e;
+    margin: 18px 0 10px;
+    font-weight: 600;
+  }
+  p { margin-bottom: 12px; font-size: 16px; color: #334155; }
+  ul, ol { margin: 10px 0 15px 20px; }
+  li { margin-bottom: 8px; font-size: 15.5px; color: #334155; }
+  .highlight {
+    background: linear-gradient(135deg, #fef3c7, #fde68a);
+    padding: 18px 22px;
+    border-radius: 12px;
+    border-left: 5px solid #f59e0b;
+    margin: 16px 0;
+  }
+  .info-box {
+    background: linear-gradient(135deg, #dbeafe, #bfdbfe);
+    padding: 18px 22px;
+    border-radius: 12px;
+    border-left: 5px solid #2563eb;
+    margin: 16px 0;
+  }
+  .success-box {
+    background: linear-gradient(135deg, #d1fae5, #a7f3d0);
+    padding: 18px 22px;
+    border-radius: 12px;
+    border-left: 5px solid #059669;
+    margin: 16px 0;
+  }
+  .warning-box {
+    background: linear-gradient(135deg, #fee2e2, #fecaca);
+    padding: 18px 22px;
+    border-radius: 12px;
+    border-left: 5px solid #dc2626;
+    margin: 16px 0;
+  }
+  .target-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 14px;
+    margin: 16px 0;
+  }
+  .target-card {
+    background: linear-gradient(135deg, #f0fdfa, #ccfbf1);
+    padding: 18px;
+    border-radius: 12px;
+    text-align: center;
+    border: 2px solid #5eead4;
+  }
+  .target-card .value {
+    font-size: 28px;
+    font-weight: 700;
+    color: #0f766e;
+    margin: 6px 0;
+  }
+  .target-card .label {
+    font-size: 14px;
+    color: #475569;
+  }
+  .menu-overlay {
+    display: none;
+    position: fixed;
+    top: 0; left: 0; right: 0; bottom: 0;
+    background: rgba(15, 23, 42, 0.6);
+    backdrop-filter: blur(5px);
+    z-index: 1000;
+    justify-content: center;
+    align-items: center;
+  }
+  .menu-overlay.active { display: flex; }
+  .menu-panel {
+    background: white;
+    border-radius: 20px;
+    padding: 30px;
+    max-width: 600px;
+    width: 90%;
+    max-height: 80vh;
+    overflow-y: auto;
+    box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+  }
+  .menu-panel h2 {
+    text-align: center;
+    color: #0f766e;
+    margin-bottom: 20px;
+    border: none;
+  }
+  .menu-item {
+    padding: 12px 18px;
+    margin: 6px 0;
+    background: #f1f5f9;
+    border-radius: 10px;
+    cursor: pointer;
+    transition: all 0.2s;
+    font-size: 15px;
+    color: #334155;
+  }
+  .menu-item:hover {
+    background: linear-gradient(135deg, #0ea5e9, #14b8a6);
+    color: white;
+    transform: translateX(5px);
+  }
+  .close-menu {
+    float: right;
+    background: #ef4444;
+    color: white;
+    border: none;
+    width: 36px;
+    height: 36px;
+    border-radius: 50%;
+    font-size: 18px;
+    cursor: pointer;
+    font-weight: bold;
+  }
+  .title-slide {
+    text-align: center;
+    padding: 60px 40px;
+  }
+  .title-slide h1 {
+    font-size: 42px;
+    background: linear-gradient(135deg, #0f766e, #0369a1);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+  .title-slide .subtitle {
+    font-size: 20px;
+    color: #64748b;
+    margin-top: 16px;
+  }
+  .title-slide .emoji {
+    font-size: 72px;
+    margin: 20px 0;
+  }
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 16px 0;
+    background: white;
+    border-radius: 10px;
+    overflow: hidden;
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.05);
+  }
+  th {
+    background: linear-gradient(135deg, #0ea5e9, #14b8a6);
+    color: white;
+    padding: 12px;
+    text-align: left;
+    font-size: 15px;
+  }
+  td {
+    padding: 12px;
+    border-bottom: 1px solid #e2e8f0;
+    font-size: 15px;
+  }
+  tr:last-child td { border-bottom: none; }
+  tr:hover { background: #f0f9ff; }
+  @media (max-width: 700px) {
+    .slide { padding: 25px 20px; }
+    h1 { font-size: 26px; }
+    h2 { font-size: 21px; }
+    .title-slide h1 { font-size: 30px; }
+    .nav-btn { padding: 8px 14px; font-size: 13px; }
+  }
+</style>
+</head>
+<body>
+<div class="container">
 
+<div class="top-nav">
+  <button class="nav-btn" onclick="prevSlide()">Назад</button>
+  <button class="nav-btn menu-btn" onclick="openMenu()">Меню</button>
+  <span class="page-indicator" id="pageIndicator">1 / 15</span>
+  <button class="nav-btn" onclick="nextSlide()">Вперёд</button>
+</div>
+
+<div class="slide active" id="slide-1">
+  <div class="title-slide">
+    <div class="emoji">🤰💙</div>
+    <h1>Гестационный сахарный диабет</h1>
+    <p class="subtitle">Современная памятка для пациентов</p>
+    <p style="margin-top: 30px; color: #64748b; font-size: 16px;">Всё, что нужно знать о состоянии, диагностике, питании, активности и лечении. Простым языком, с опорой на актуальные клинические рекомендации.</p>
+  </div>
+</div>
+
+<div class="slide" id="slide-2">
+  <h2>Немного истории: откуда взялся термин</h2>
+  <p>Термин «гестационный сахарный диабет» появился в середине XX века, когда врачи заметили, что у некоторых женщин во время беременности впервые выявляется повышение сахара крови, которое исчезает после родов.</p>
+  <p>В 1964 году O'Sullivan и Mahan предложили первые диагностические критерии. С тех пор подход многократно пересматривался. В 2010 году масштабное исследование HAPO окончательно доказало, что даже умеренное повышение глюкозы у матери увеличивает риски для ребёнка.</p>
+  <div class="info-box">
+    <strong>Важно.</strong> В России с 2013 года действуют единые критерии диагностики, основанные на рекомендациях ВОЗ и Международной ассоциации диабета при беременности. Именно поэтому сегодня диагноз выставляется чаще, чем 20 лет назад. Мы просто стали лучше его находить.
+  </div>
+  <p>Гестационный означает «возникший во время беременности». Это не обычный диабет, а особое состояние нарушения углеводного обмена, которое развивается именно в период вынашивания ребёнка.</p>
+</div>
+
+<div class="slide" id="slide-3">
+  <h2>Насколько это распространено</h2>
+  <p>Гестационный сахарный диабет встречается у 3-14 процентов беременных в зависимости от региона, возраста и группы риска. В России частота диагностируемого состояния за последние 10 лет выросла и составляет в среднем 5-7 процентов всех беременностей.</p>
+  <h3>Факторы риска</h3>
+  <ul>
+    <li>возраст старше 30 лет</li>
+    <li>избыточная масса тела или ожирение до беременности</li>
+    <li>гестационный сахарный диабет в предыдущих беременностях</li>
+    <li>рождение крупного ребёнка более 4 кг в анамнезе</li>
+    <li>случаи диабета 2 типа у близких родственников</li>
+    <li>синдром поликистозных яичников</li>
+    <li>многоводие или крупный плод по УЗИ в текущей беременности</li>
+  </ul>
+  <div class="highlight">
+    Даже при отсутствии факторов риска скрининг проводится всем беременным, потому что состояние может развиться у любой женщины.
+  </div>
+</div>
+
+<div class="slide" id="slide-4">
+  <h2>Почему развивается гестационный сахарный диабет: механизмы простыми словами</h2>
+  <p>Во время беременности плацента вырабатывает гормоны, которые помогают ребёнку расти. Часть этих гормонов обладает контринсулярным действием. Они мешают собственному инсулину матери работать в полную силу. Это называется инсулинорезистентность.</p>
+  <p>В норме поджелудочная железа матери просто увеличивает выработку инсулина и компенсирует это состояние. Если резервов не хватает, глюкоза в крови накапливается, так как не может нормально попасть в клетки.</p>
+  <h3>Что происходит при гестационном сахарном диабете</h3>
+  <ul>
+    <li>глюкоза свободно проходит через плаценту к ребёнку</li>
+    <li>поджелудочная железа плода начинает работать за двоих и вырабатывает много собственного инсулина</li>
+    <li>избыток инсулина у плода способствует отложению жира и чрезмерному росту</li>
+    <li>формируется макросомия, повышается риск родовых травм</li>
+  </ul>
+  <div class="success-box">
+    <strong>Хорошая новость.</strong> При достижении целевых значений глюкозы риски для мамы и малыша сводятся к уровню обычной беременности. Состояние хорошо управляется.
+  </div>
+</div>
+
+<div class="slide" id="slide-5">
+  <h2>Диагностика: критерии и ПГТТ</h2>
+  <p>Диагностика может быть проведена на любом сроке беременности. Если при обычном анализе крови натощак уровень глюкозы составляет 5,1 ммоль/л и выше, это уже является основанием для постановки диагноза гестационный сахарный диабет.</p>
+  <h3>Плановый пероральный глюкозотолерантный тест</h3>
+  <p>ПГТТ выполняется на сроке от 24 до 28 недель беременности всем женщинам. При наличии факторов риска тест может быть назначен раньше, в первом триместре, для исключения манифестного диабета.</p>
+  <h3>Как проходит исследование</h3>
+  <ol>
+    <li>Натощак после 8-14 часов голодания берётся кровь из вены для оценки базовой гликемии.</li>
+    <li>Пациентка выпивает раствор, содержащий 75 г глюкозы, растворённой в 250-300 мл воды. Пьют медленно, в течение 5 минут.</li>
+    <li>Через 1 час берётся вторая порция крови.</li>
+    <li>Ещё через 1 час, то есть через 2 часа от начала теста, берётся третья порция крови.</li>
+  </ol>
+  <div class="warning-box">
+    <strong>Важно.</strong> Во время теста нужно спокойно сидеть, нельзя ходить, есть, пить кроме чистой воды, жевать жвачку. Физическая активность искажает результат.
+  </div>
+  <h3>Диагностические пороги</h3>
+  <table>
+    <tr><th>Точка измерения</th><th>Пороговое значение</th></tr>
+    <tr><td>Натощак</td><td>5,1 ммоль/л и выше</td></tr>
+    <tr><td>Через 1 час</td><td>10,0 ммоль/л и выше</td></tr>
+    <tr><td>Через 2 часа</td><td>8,5 ммоль/л и выше</td></tr>
+  </table>
+  <p>Достаточно превышения хотя бы одного показателя, чтобы выставить диагноз.</p>
+</div>
+
+<div class="slide" id="slide-6">
+  <h2>Целевые значения гликемии</h2>
+  <p>Самоконтроль глюкозы крови проводится с помощью глюкометра, калиброванного по плазме. Измерения выполняются натощак и через 1 час после основных приёмов пищи.</p>
+  <div class="target-grid">
+    <div class="target-card">
+      <div class="label">Натощак</div>
+      <div class="value">&lt; 5,1</div>
+      <div class="label">ммоль/л</div>
+    </div>
+    <div class="target-card">
+      <div class="label">Через 1 час после еды</div>
+      <div class="value">&lt; 7,0</div>
+      <div class="label">ммоль/л</div>
+    </div>
+    <div class="target-card">
+      <div class="label">Через 2 часа после еды</div>
+      <div class="value">&lt; 6,7</div>
+      <div class="label">ммоль/л</div>
+    </div>
+    <div class="target-card">
+      <div class="label">Перед сном</div>
+      <div class="value">4,0-6,5</div>
+      <div class="label">ммоль/л</div>
+    </div>
+  </div>
+  <h3>Частота измерений</h3>
+  <ul>
+    <li>на диетотерапии: не менее 4 раз в сутки, натощак плюс после основных приёмов пищи</li>
+    <li>на инсулинотерапии: не менее 7 раз в сутки, перед едой, через 1 час после еды, перед сном, иногда ночью</li>
+  </ul>
+  <div class="info-box">
+    Все значения рекомендуется записывать в дневник с указанием времени, съеденных продуктов и, при необходимости, физической активности. Дневник помогает врачу корректировать терапию.
+  </div>
+</div>
+
+<div class="slide" id="slide-7">
+  <h2>Непрерывный мониторинг глюкозы</h2>
+  <p>Непрерывный мониторинг глюкозы или флеш-мониторинг это современный способ контроля гликемии с помощью небольшого сенсора, который крепится на плече или предплечье и измеряет глюкозу в интерстициальной жидкости каждые 1-5 минут.</p>
+  <h3>Преимущества метода</h3>
+  <ul>
+    <li>не нужно постоянно колоть пальцы</li>
+    <li>видна полная картина колебаний глюкозы за сутки</li>
+    <li>можно оценить, как именно разные продукты влияют на сахар</li>
+    <li>удобно отслеживать ночные и ранние утренние значения</li>
+    <li>данные передаются на смартфон в режиме реального времени</li>
+  </ul>
+  <h3>Целевые показатели при использовании непрерывного мониторинга</h3>
+  <div class="target-grid">
+    <div class="target-card">
+      <div class="label">Целевой диапазон</div>
+      <div class="value">3,5-7,8</div>
+      <div class="label">ммоль/л</div>
+    </div>
+    <div class="target-card">
+      <div class="label">Время в целевом диапазоне</div>
+      <div class="value">≥ 90%</div>
+      <div class="label">21 час 36 минут</div>
+    </div>
+    <div class="target-card">
+      <div class="label">Время выше диапазона</div>
+      <div class="value">&lt; 10%</div>
+      <div class="label">менее 2 часов 24 минут</div>
+    </div>
+    <div class="target-card">
+      <div class="label">Время ниже диапазона</div>
+      <div class="value">&lt; 4%</div>
+      <div class="label">менее 1 часа</div>
+    </div>
+  </div>
+  <p>Рекомендуемый коэффициент вариабельности уровня глюкозы составляет 36 процентов или менее. Этот метод особенно удобен при инсулинотерапии и в случаях, когда классический самоконтроль даёт противоречивую картину.</p>
+</div>
+
+<div class="slide" id="slide-8">
+  <h2>Питание: основные принципы</h2>
+  <p>Диета это основа лечения. У 70-85 процентов женщин удаётся достичь целевых значений глюкозы только изменением рациона.</p>
+  <h3>Главные правила</h3>
+  <ul>
+    <li>исключить легкоусвояемые углеводы: сахар, мёд, варенье, сладкие напитки, соки, выпечку из белой муки, конфеты</li>
+    <li>исключить продукты с высоким гликемическим индексом и транс-жиры</li>
+    <li>распределить углеводы равномерно в течение дня на 3 основных и 2-3 дополнительных приёма пищи</li>
+    <li>каждый приём пищи должен содержать медленные углеводы, белок, полезные жиры и клетчатку</li>
+    <li>суточное количество пищевых волокон не менее 28 г из овощей, фруктов, листовых салатов, злаков и отрубей</li>
+    <li>перерыв между приёмами пищи от 2,5 до 3 часов</li>
+    <li>перерыв между ужином и завтраком не более 10 часов</li>
+  </ul>
+  <div class="highlight">
+    <strong>Важно.</strong> Ограничение калорийности рекомендуется только при ожирении и патологической прибавке массы тела, но не менее 1800 ккал в сутки. Слишком строгое ограничение провоцирует кетонурию, что опасно для ребёнка.
+  </div>
+</div>
+
+<div class="slide" id="slide-9">
+  <h2>Питание: что можно и что нельзя</h2>
+  <h3>Исключить полностью</h3>
+  <ul>
+    <li>сахар, мёд, варенье, сиропы</li>
+    <li>сладкие газированные напитки и пакетированные соки</li>
+    <li>конфеты, шоколадные батончики, торты, пирожные</li>
+    <li>белый хлеб, сдоба, слоёное тесто</li>
+    <li>манная крупа, белый шлифованный рис в больших количествах</li>
+    <li>виноград, бананы, инжир, финики в свежем виде</li>
+    <li>продукты с транс-жирами, маргарин, фастфуд, многие магазинные кондитерские изделия</li>
+  </ul>
+  <h3>Можно и нужно</h3>
+  <ul>
+    <li>овощи: огурцы, томаты, кабачки, капуста, листовые салаты, болгарский перец, брокколи</li>
+    <li>крупы: гречка, овсянка долгой варки, перловка, киноа, бурый рис умеренно</li>
+    <li>цельнозерновой хлеб 1-2 ломтика в день</li>
+    <li>нежирное мясо, птица, рыба, морепродукты</li>
+    <li>яйца, творог, натуральный йогурт без добавок, сыр</li>
+    <li>ненасыщенные жиры: оливковое, льняное масло, орехи, авокадо</li>
+    <li>ягоды, зелёные яблоки, груши, цитрусовые умеренно</li>
+    <li>бобовые: чечевица, фасоль, нут</li>
+  </ul>
+  <div class="info-box">
+    <strong>Сахарозаменители при беременности.</strong> Разрешены сукралоза и стевиазид. Остальные подсластители следует обсуждать с врачом.
+  </div>
+</div>
+
+<div class="slide" id="slide-10">
+  <h2>Физическая активность</h2>
+  <p>Движение это один из самых эффективных способов снизить инсулинорезистентность. У женщин с гестационным сахарным диабетом, ведущих активный образ жизни, отмечается меньшая прибавка веса и лучшая компенсация гликемии.</p>
+  <h3>Почему это работает</h3>
+  <p>Первый механизм: работающие мышцы способны забирать глюкозу из крови самостоятельно, без участия инсулина.</p>
+  <p>Второй механизм: при нагрузке мышцы вырабатывают специальные белки миокины. Эти миокины значительно усиливают чувствительность клеток организма к собственному инсулину, эффективно снижая инсулинорезистентность.</p>
+  <h3>Рекомендуемый объём и интенсивность</h3>
+  <ul>
+    <li>от 150 до 270 минут в неделю</li>
+    <li>равномерно по дням, не менее 25-35 минут ежедневно</li>
+    <li>интенсивность от 65 до 75 процентов от максимальной частоты сердечных сокращений</li>
+    <li>формула для расчёта: 220 минус возраст</li>
+  </ul>
+  <h3>Подходящие виды активности</h3>
+  <ul>
+    <li>ходьба, в том числе скандинавская</li>
+    <li>плавание в бассейне</li>
+    <li>велотренажёр</li>
+    <li>беговые лыжи при наличии навыка и разрешения врача</li>
+    <li>йога или пилатес в модифицированной форме для беременных</li>
+    <li>силовые упражнения на мышцы корпуса и конечностей с умеренной нагрузкой</li>
+    <li>прогулка перед сном для улучшения утренней гликемии</li>
+  </ul>
+  <div class="success-box">
+    <strong>Разговорный тест.</strong> Если во время нагрузки вы можете спокойно поддерживать разговор, значит интенсивность адекватная.
+  </div>
+</div>
+
+<div class="slide" id="slide-11">
+  <h2>Когда активность нужно прекратить</h2>
+  <p>Физическая активность должна быть немедленно прекращена при появлении любых из следующих симптомов:</p>
+  <ul>
+    <li>кровянистые выделения из половых путей</li>
+    <li>болезненные сокращения матки</li>
+    <li>подтекание околоплодных вод</li>
+    <li>головокружение</li>
+    <li>головная боль</li>
+    <li>чувство сильного утомления</li>
+    <li>одышка ещё до начала нагрузки</li>
+  </ul>
+  <div class="warning-box">
+    Существуют противопоказания к физической активности, например истмико-цервикальная недостаточность, предлежание плаценты, угроза прерывания, многоплодная беременность с осложнениями и другие. Все вопросы о допустимых нагрузках обязательно обсуждаются с акушером-гинекологом.
+  </div>
+  <p>При появлении любых сомнений лучше проконсультироваться с врачом и временно снизить нагрузку.</p>
+</div>
+
+<div class="slide" id="slide-12">
+  <h2>Инсулинотерапия: безопасно и необходимо</h2>
+  <p>Если диета, режим и физическая активность не позволяют достичь целевых значений глюкозы в течение 1-2 недель, врач назначает инсулин. Это не повод для паники.</p>
+  <div class="success-box">
+    <strong>Инсулин при гестационном сахарном диабете это безопасно.</strong> Молекула инсулина не проходит через плаценту и не влияет на ребёнка. Он применяется в мировой акушерской практике уже более 50 лет и имеет огромный профиль безопасности.
+  </div>
+  <h3>Почему инсулин это хорошо</h3>
+  <ul>
+    <li>помогает достичь целевых значений глюкозы и защитить ребёнка</li>
+    <li>снижает риск макросомии, родовых травм, преждевременных родов</li>
+    <li>не вызывает привыкания, после родов в большинстве случаев отменяется</li>
+    <li>подбирается индивидуально и в минимально необходимых дозах</li>
+    <li>применяется только при реальной необходимости</li>
+  </ul>
+  <h3>Когда рассматривается назначение</h3>
+  <ul>
+    <li>гликемия натощак стабильно выше 5,1 ммоль/л несмотря на диету</li>
+    <li>постпрандиальная гликемия выше 7,0 ммоль/л через 1 час</li>
+    <li>по данным непрерывного мониторинга время в целевом диапазоне менее 90 процентов</li>
+    <li>по УЗИ признаки чрезмерного роста плода или многоводие</li>
+  </ul>
+  <p>Инсулинотерапия назначается и корректируется только врачом-эндокринологом. Самостоятельно менять дозы нельзя.</p>
+</div>
+
+<div class="slide" id="slide-13">
+  <h2>Метформин при гестационном сахарном диабете: позиции разных стран</h2>
+  <p>Метформин это таблетированный препарат, снижающий инсулинорезистентность. Его применение при гестационном сахарном диабете остаётся предметом дискуссий в международном медицинском сообществе.</p>
+  <table>
+    <tr><th>Регион</th><th>Позиция</th></tr>
+    <tr>
+      <td><strong>Россия</strong></td>
+      <td>В клинических рекомендациях РФ метформин не рекомендован. Препаратом выбора при неэффективности диеты является инсулин.</td>
+    </tr>
+    <tr>
+      <td><strong>Европа (NICE, Великобритания)</strong></td>
+      <td>Допускается применение метформина при отказе пациентки от инсулина или при недоступности инсулинотерапии. При недостаточной эффективности добавляется инсулин.</td>
+    </tr>
+    <tr>
+      <td><strong>США (ACOG)</strong></td>
+      <td>Метформин может рассматриваться как альтернатива инсулину в отдельных случаях, но с оговоркой о необходимости дальнейших исследований. Препаратом выбора остаётся инсулин.</td>
+    </tr>
+    <tr>
+      <td><strong>Австралия и Новая Зеландия</strong></td>
+      <td>Метформин применяется достаточно широко, однако дети, чьи матери принимали препарат, наблюдаются в отдалённом периоде для оценки метаболических рисков.</td>
+    </tr>
+  </table>
+  <div class="highlight">
+    <strong>Важно.</strong> Метформин проникает через плаценту. Отдалённые исследования показывают возможное влияние на метаболизм ребёнка в будущем. Поэтому решение о назначении всегда принимается врачом индивидуально, с учётом всех обстоятельств.
+  </div>
+</div>
+
+<div class="slide" id="slide-14">
+  <h2>Кетонурия и дополнительные рекомендации</h2>
+  <p>Кетоновые тела в моче проверяются тест-полосками 1 раз в 2 недели. Появление кетонов это сигнал о том, что организм получает слишком мало углеводов или слишком большой перерыв между приёмами пищи.</p>
+  <h3>Что делать при кетонурии</h3>
+  <p>Добавить на вечер или ночь около 15 г медленных углеводов. Подойдут:</p>
+  <ul>
+    <li>половина среднего яблока или небольшая груша</li>
+    <li>треть среднего банана</li>
+    <li>ломтик цельнозернового хлеба</li>
+    <li>полстакана приготовленной овсянки</li>
+    <li>180 мл несладкого молока или полчашки натурального йогурта</li>
+    <li>полчашки варёной чечевицы или фасоли</li>
+    <li>3-4 сушёных кураги или 2 столовые ложки изюма</li>
+    <li>200 мл апельсинового или яблочного сока разово при кетонурии</li>
+  </ul>
+  <h3>Общие рекомендации</h3>
+  <ul>
+    <li>наблюдение акушера-гинеколога в установленные сроки</li>
+    <li>повторный приём эндокринолога через 2 недели</li>
+    <li>сон от 7 до 8 часов в тёмное время суток</li>
+    <li>режим труда и отдыха</li>
+    <li>самоконтроль артериального давления и пульса утро и вечер, запись в дневник</li>
+    <li>регулярный самоконтроль гликемии с ведением дневника</li>
+  </ul>
+  <div class="success-box">
+    <strong>Главное.</strong> Гестационный сахарный диабет это управляемое состояние. Большинство женщин при соблюдении рекомендаций рожают здоровых детей в срок и без осложнений. После родов углеводный обмен, как правило, полностью восстанавливается, но важно наблюдаться у эндокринолога и проходить ПГТТ через 6-12 недель после родов для исключения персистенции нарушений.
+  </div>
+</div>
+
+<div class="slide" id="slide-15">
+  <div class="title-slide">
+    <div class="emoji">🎉</div>
+    <h1>Поздравляем!</h1>
+    <p class="subtitle">Вы успешно ознакомились с основными принципами управления гестационным сахарным диабетом.</p>
+    <p style="margin-top: 30px; color: #334155; font-size: 17px; max-width: 700px; margin-left: auto; margin-right: auto;">
+      Мы будем очень благодарны, если вы уделите пару минут и оставите свой отзыв о данной памятке. Это поможет нам сделать материалы ещё лучше, понятнее и полезнее для будущих мам.
+    </p>
+    <a href="https://docs.google.com/forms/d/e/1FAIpQLScz9glhVyF7CM9WCYZD4um0A_pel-PAcffnVDs4xNWdxKIuzw/viewform?usp=publish-editor" target="_blank" class="nav-btn" style="margin-top: 30px; font-size: 18px; padding: 14px 32px;">Оставить отзыв</a>
+    <p style="margin-top: 40px; color: #64748b; font-size: 15px;">Желаем вам лёгкой беременности и здоровья вам и вашему малышу!</p>
+  </div>
+</div>
+
+<div class="bottom-nav">
+  <button class="nav-btn" onclick="prevSlide()">Назад</button>
+  <span class="page-indicator" id="pageIndicatorBottom">1 / 15</span>
+  <button class="nav-btn" onclick="nextSlide()">Вперёд</button>
+</div>
+
+</div>
+
+<div class="menu-overlay" id="menuOverlay">
+  <div class="menu-panel">
+    <button class="close-menu" onclick="closeMenu()">×</button>
+    <h2>Разделы памятки</h2>
+    <div class="menu-item" onclick="goToSlide(2)">1. История термина</div>
+    <div class="menu-item" onclick="goToSlide(3)">2. Распространённость и факторы риска</div>
+    <div class="menu-item" onclick="goToSlide(4)">3. Причины и механизмы</div>
+    <div class="menu-item" onclick="goToSlide(5)">4. Диагностика и ПГТТ</div>
+    <div class="menu-item" onclick="goToSlide(6)">5. Целевые значения гликемии</div>
+    <div class="menu-item" onclick="goToSlide(7)">6. Непрерывный мониторинг глюкозы</div>
+    <div class="menu-item" onclick="goToSlide(8)">7. Питание: основы</div>
+    <div class="menu-item" onclick="goToSlide(9)">8. Питание: что можно и нельзя</div>
+    <div class="menu-item" onclick="goToSlide(10)">9. Физическая активность</div>
+    <div class="menu-item" onclick="goToSlide(11)">10. Когда прекратить активность</div>
+    <div class="menu-item" onclick="goToSlide(12)">11. Инсулинотерапия</div>
+    <div class="menu-item" onclick="goToSlide(13)">12. Метформин в рекомендациях разных стран</div>
+    <div class="menu-item" onclick="goToSlide(14)">13. Кетонурия и итоги</div>
+    <div class="menu-item" onclick="goToSlide(15)">14. Заключение и обратная связь</div>
+  </div>
+</div>
+
+<script>
+  let currentSlide = 1;
+  const totalSlides = 15;
+
+  function showSlide(n) {
+    document.querySelectorAll('.slide').forEach(s => s.classList.remove('active'));
+    document.getElementById('slide-' + n).classList.add('active');
+    document.getElementById('pageIndicator').textContent = n + ' / ' + totalSlides;
+    document.getElementById('pageIndicatorBottom').textContent = n + ' / ' + totalSlides;
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  }
+
+  function nextSlide() {
+    if (currentSlide < totalSlides) {
+      currentSlide++;
+      showSlide(currentSlide);
+    }
+  }
+
+  function prevSlide() {
+    if (currentSlide > 1) {
+      currentSlide--;
+      showSlide(currentSlide);
+    }
+  }
+
+  function goToSlide(n) {
+    currentSlide = n;
+    showSlide(n);
+    closeMenu();
+  }
+
+  function openMenu() {
+    document.getElementById('menuOverlay').classList.add('active');
+  }
+
+  function closeMenu() {
+    document.getElementById('menuOverlay').classList.remove('active');
+  }
+
+  document.addEventListener('keydown', function(e) {
+    if (e.key === 'ArrowRight') nextSlide();
+    if (e.key === 'ArrowLeft') prevSlide();
+    if (e.key === 'Escape') closeMenu();
+  });
+
+  document.getElementById('menuOverlay').addEventListener('click', function(e) {
+    if (e.target === this) closeMenu();
+  });
+</script>
+</body>
+</html>
