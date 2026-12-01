@@ -240,11 +240,13 @@ body::before {
 .card h3 { color: var(--accent-blue); margin: 0 0 10px 0; font-size: 1.15rem; font-weight: 600; }
 .card p { margin: 0; font-size: 0.95rem; color: var(--text-secondary); }
 
+/* Стрелка — обычный элемент в потоке: прижата к низу и правому краю,
+   занимает собственную строку и никогда не перекрывает текст */
 .card::after {
     content: '→';
-    position: absolute;
-    right: 25px;
-    bottom: 25px;
+    margin-top: auto;
+    padding-top: 15px;
+    align-self: flex-end;
     font-size: 1.8rem;
     color: var(--accent-blue);
     opacity: 0;
@@ -772,7 +774,7 @@ footer .offer-link { font-weight: 800 !important; font-size: 1em !important; col
     .about-text { padding: 25px; }
     #backToTop { bottom: 20px; right: 20px; width: 45px; height: 45px; font-size: 20px; }
     .price-table th, .price-table td { padding: 12px 14px; font-size: 0.9rem; }
-    .card::after { right: 20px; bottom: 20px; font-size: 1.5rem; }
+    .card::after { font-size: 1.5rem; padding-top: 10px; }
     .messenger-buttons {
         flex-direction: row;
         bottom: 16px;
