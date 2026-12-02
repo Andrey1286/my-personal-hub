@@ -1080,11 +1080,11 @@ noscript .ns{position:fixed;inset:0;display:grid;place-items:center;background:v
 </section>
 
 <!-- 13. ИТОГ -->
-<section class="slide" data-title="Ваша неделя" data-desc="Чеклист недели и красные флаги" data-group="Итог" data-accent="green" role="group" aria-roledescription="слайд" aria-label="Раздел 13: Ваша неделя">
+<section class="slide" data-title="Ваша неделя" data-desc="Чек-лист недели и красные флаги" data-group="Итог" data-accent="green" role="group" aria-roledescription="слайд" aria-label="Раздел 13: Ваша неделя">
   <div class="wrap">
     <div class="slide-head">
       <div class="head-row rise" style="--d:0"><span class="numchip">13</span><span class="kicker">Итог</span></div>
-      <h2 class="rise" style="--d:1" tabindex="-1">Ваша неделя: чеклист и выжимка</h2>
+      <h2 class="rise" style="--d:1" tabindex="-1">Ваша неделя: чек-лист и выжимка</h2>
       <p class="lede rise" style="--d:2">Вся памятка сводится к пяти опорам недели. Отмечайте выполненное и наблюдайте за ритмом: именно он, а не отдельные подвиги, защищает мышцы на десятилетия.</p>
     </div>
     <div class="grid2">
@@ -1097,7 +1097,7 @@ noscript .ns{position:fixed;inset:0;display:grid;place-items:center;background:v
             </svg>
             <b id="checkNum">0/5</b>
           </div>
-          <div style="flex:1;min-width:180px"><h3>Чеклист недели</h3><p class="note" id="checkMsg" aria-live="polite">Отмечайте выполненное: цель собрана из пяти простых опор.</p></div>
+          <div style="flex:1;min-width:180px"><h3>Чек-лист недели</h3><p class="note" id="checkMsg" aria-live="polite">Отмечайте выполненное: цель собрана из пяти простых опор.</p></div>
         </div>
         <div id="checkList">
           <label class="check"><input type="checkbox"><span>Ходьба или другое кардио: суммарно 150 минут</span></label>
@@ -1197,7 +1197,7 @@ var $=function(s){return document.querySelector(s)};
 var $$=function(s){return Array.prototype.slice.call(document.querySelectorAll(s))};
 var LS={get:function(k){try{return localStorage.getItem(k)}catch(e){return null}},set:function(k,v){try{localStorage.setItem(k,v)}catch(e){}}};
 
-/* ================= ЗВУК: только события таймера и чеклиста ================= */
+/* ================= ЗВУК: только события таймера и чек-листа ================= */
 var soundOn=LS.get('mdSound')!=='0', audioCtx=null;
 function tone(f,d,g,when){
   if(!soundOn)return;
@@ -1852,7 +1852,7 @@ function updPro(){
 }
 $('#proW').addEventListener('input',updPro);updPro();
 
-/* ================= ЧЕКЛИСТ НЕДЕЛИ ================= */
+/* ================= ЧЕК-ЛИСТ НЕДЕЛИ ================= */
 var checkDonePlayed=false;
 function updCheck(){
   var boxes=$$('#checkList input'),count=0;
