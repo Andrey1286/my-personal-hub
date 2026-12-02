@@ -1455,7 +1455,7 @@ function updSarc(){
   var v=$('#sarcVerdict');
   if(answered<5){v.className='score-verdict';v.textContent='Ответьте на все пять вопросов, чтобы получить результат.'}
   else if(sum>=4){v.className='score-verdict bad';v.textContent='Возможна саркопения: '+sum+' баллов по SARC-F. Это повод записаться к врачу для проверки силы и состава тела, а не повод для тревоги: мышцы отвечают на тренировку в любом возрасте.'}
-  else{v.className='score-verdict ok';v.textContent='По опроснику признаков саркопении нет. Продолжайте силовые и ходьбу: это лучшая профилактика.';chimeDone()}
+  else{v.className='score-verdict ok';v.textContent='По опроснику признаков саркопении нет. Продолжайте силовые тренировки и ходьбу: это лучшая профилактика.';chimeDone()}
 }
 sarcForm.addEventListener('change',updSarc);
 $('#sarcReset').addEventListener('click',function(){
