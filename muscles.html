@@ -1843,11 +1843,11 @@ function updPro(){
   var w=parseInt($('#proW').value,10);
   $('#proWVal').textContent=w+' кг';
   var lo=Math.round(w*proGoal.lo),hi=Math.round(w*proGoal.hi);
-  $('#proOut').textContent=lo+'…'+hi+' г';
+  $('#proOut').textContent=lo+'-'+hi+' г';
   $('#proNote').textContent=proGoal.note;
   var mlo=Math.round(lo/3),mhi=Math.round(hi/3);
   $('#proPlates').innerHTML=[1,2,3].map(function(i){
-    return'<div class="plate"><small>прием '+i+'</small><b>'+mlo+'…'+mhi+' г</b></div>';
+    return'<div class="plate"><small>прием '+i+'</small><b>'+mlo+'-'+mhi+' г</b></div>';
   }).join('');
 }
 $('#proW').addEventListener('input',updPro);updPro();
