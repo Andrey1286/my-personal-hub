@@ -1716,7 +1716,7 @@ function tmRender(){
   if(tState==='run'){lbl.textContent='Пауза';ico.innerHTML=ICO_PAUSE;st.textContent='Идет фаза: '+p.n.toLowerCase()+'. '+p.d+'.';chip.textContent='фаза '+(tPhase+1)+' из 3'}
   else if(tState==='pause'){lbl.textContent='Продолжить';ico.innerHTML=ICO_PLAY;st.textContent='Пауза. Таймер ждет вас, разминку лучше закончить.';chip.textContent='пауза'}
   else if(tState==='done'){lbl.textContent='Провести снова';ico.innerHTML=ICO_PLAY;st.textContent='Разминка завершена: можно переходить к основной части занятия.';st.classList.add('ok');chip.textContent='завершена ✓'}
-  else{lbl.textContent='Начать разминку';ico.innerHTML=ICO_PLAY;st.textContent='Три фазы: разогрев, суставная гимнастика, легкая серия первого упражнения.';chip.textContent='готова к запуску'}
+  else{lbl.textContent='Начать разминку';ico.innerHTML=ICO_PLAY;st.textContent='Три фазы: разогрев, суставная гимнастика, легкая серия первого упражнения.';chip.textContent='готов(а) к запуску'}
   var tc=$('#timerChip');
   tc.hidden=(tState==='idle');
   tc.classList.toggle('paused',tState==='pause');
