@@ -1882,5 +1882,67 @@ var start=hashM?parseInt(hashM[1],10)-1:(Number.isInteger(saved)?saved:0);
 go(Math.max(0,Math.min(N-1,start)));
 })();
 </script>
+<script>
+(function(){
+  var C={ink:'#2C1517',ink2:'#6B4A44',line:'#DCC9A8',red:'#B02A30',am:'#D98C2B',te:'#127064'},n=0;
+  var F='<path d="M8 82h104" stroke="'+C.ink2+'" stroke-width="2" opacity=".5"/><path d="M22 84l-5 5M46 84l-5 5M70 84l-5 5M94 84l-5 5" stroke="'+C.line+'" stroke-width="1.5"/>';
+  function L(d,w,c,ex){return '<path d="'+d+'" fill="none" stroke="'+(c||C.ink)+'" stroke-width="'+w+'" stroke-linecap="round" stroke-linejoin="round" '+(ex||'')+'/>'}
+  function H(x,y,r){return '<circle cx="'+x+'" cy="'+y+'" r="'+(r||6)+'" fill="'+C.ink+'"/>'}
+  function E(x,y){return '<ellipse cx="'+x+'" cy="'+y+'" rx="6.5" ry="2.6" fill="'+C.te+'"/>'}
+  function A(d){return '<path d="'+d+'" fill="none" stroke="'+C.am+'" stroke-width="2.5" stroke-dasharray="5 4" stroke-linecap="round" marker-end="url(#@)"/>'}
+  function S(b){var id='fx'+(++n);return '<svg viewBox="0 0 120 96" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="xMidYMid meet"><defs><marker id="'+id+'" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L8 4L0 8z" fill="'+C.am+'"/></marker></defs>'+F+b.replace(/@/g,id)+'</svg>'}
+  var EXF=[
+    {k:['присед'],b:L('M16 58h24M18 58v24M38 58v24M16 58V34h7',4,C.am)+L('M68 55L44 57',8,C.red)+L('M68 55L44 57M68 55l2 24M64 82h16',5)+L('M44 57L58 31',6)+L('M58 31l26-2',4.5)+A('M52 42L40 52')+H(62,23)+E(72,82)},
+    {k:['отжим'],b:L('M102 12v70',5,C.ink2)+L('M103 20l6-5M103 38l6-5M103 56l6-5',1.5,C.line)+L('M60 36l18 2',7.5,C.red)+L('M34 79l13-22',5)+L('M47 57l13-21',6)+L('M60 36l18 2 21-6M28 82h12',4.5)+A('M66 20h22')+H(64,29)+E(34,82)+'<circle cx="100" cy="32" r="2.6" fill="'+C.te+'"/>'},
+    {k:['мост'],b:L('M50 53l12-2',9,C.red)+L('M28 78l30-26',6)+L('M58 52l20 8M78 60v19',5)+L('M74 82h16M28 78l18 2',4.5)+A('M62 44V30')+H(18,76)+E(30,82)+E(80,82)},
+    {k:['планк'],b:L('M22 35L98 60',2,C.te,'stroke-dasharray="4 5" opacity=".5"')+L('M94 64l6 18M66 52l28 12',5)+L('M36 40l30 12',9,C.red)+L('M36 40l30 12M36 40v39M36 79H16',5)+A('M66 70V58')+H(27,43)+E(26,82)+E(100,82)},
+    {k:['резинк'],b:L('M106 18v64',5,C.ink2)+L('M106 46Q84 40 60 38',2.5,C.am)+L('M52 79V41',5)+L('M52 34l-1-12',9,C.red)+L('M52 41l-1-19',6)+L('M51 22L40 34l18 4M46 82h14',4.5)+A('M44 26H30')+'<circle cx="106" cy="46" r="3.2" fill="'+C.am+'"/>'+H(51,13)+E(52,82)},
+    {k:['носк','икр'],b:L('M80 58h20M82 58v24M98 58v24M98 58V32h-7',4,C.am)+L('M55 22v22',6)+L('M55 44l1 18',5)+L('M56 64v9',8,C.red)+L('M56 62v11M56 73l7 9',5)+L('M55 22l19 5 20 5',4.5)+A('M44 78V64')+H(55,14,5.5)+E(63,82)},
+    {k:['жим ног'],b:L('M20 64l20-18M24 66v16M70 14l22 24M92 38l12 10M100 48h12v28h-12z',4,C.ink2)+L('M102 57h8M102 66h8',2,C.am)+L('M24 62l12-12',6)+L('M36 50l22-10',8,C.red)+L('M36 50l22-10 22-15M76 21l10 10',5)+A('M62 24l14-12')+H(18,67,5.5)},
+    {k:['верхнего блок','верхн блок','тяга верх'],b:L('M30 4h44M52 4v10M28 16Q52 12 76 16M42 60h20M52 60v22',4,C.ink2)+L('M46 34v12M58 34v12',6,C.red)+L('M52 30v26',6)+L('M52 31L38 24l-2-8M52 31l14-7 2-8M52 56l-8 4M52 56l8 4M44 60v19M60 60v19M40 82h8M56 82h8',4.5)+A('M20 8v16')+H(52,24)+'<circle cx="36" cy="15.4" r="2.6" fill="'+C.am+'"/><circle cx="68" cy="15.4" r="2.6" fill="'+C.am+'"/>'+E(44,82)+E(60,82)},
+    {k:['гантелей лёжа','гантелей лежа','жим гант'],b:L('M30 58h52M36 58v24M76 58v24M26 23h16',5,C.ink2)+L('M36 53h16',9,C.red)+L('M34 54h30',6)+L('M64 54l14 10v15M34 54V27',5)+L('M74 82h14',4.5)+L('M26 19v8M42 19v8',4,C.am)+A('M48 38V22')+H(24,52)+E(80,82)},
+    {k:['румынск'],b:L('M61 58L46 44',8,C.red)+L('M42 44l8-2',9,C.red)+L('M60 79l1-21M61 58L46 44',5)+L('M46 44l24-18',6)+L('M54 82h14M70 26v32',4.5)+L('M56 62h28',4,C.ink2)+A('M40 34l-12 6')+H(76,22,5.5)+'<circle cx="56" cy="62" r="4" fill="'+C.am+'" stroke="'+C.ink2+'" stroke-width="1.5"/><circle cx="84" cy="62" r="4" fill="'+C.am+'" stroke="'+C.ink2+'" stroke-width="1.5"/>'+E(60,82)},
+    {k:['разгибание ног','разгибания ног'],b:L('M40 30v28M40 58h24M50 58v24M64 58l20-2',4,C.ink2)+L('M46 54h18',8,C.red)+L('M44 30l2 24',6)+L('M46 54h18M64 54l22-4M86 50l6-6',5)+L('M64 54l2 22',4,C.ink,'opacity=".25" stroke-dasharray="4 4"')+A('M70 74Q84 70 88 58')+H(44,22)+'<circle cx="64" cy="58" r="3" fill="'+C.am+'"/><circle cx="84" cy="56" r="4" fill="'+C.ink2+'"/>'},
+    {k:['гиперэкстенз'],b:L('M56 52l20 12M66 58v24M76 64l4 18M88 74l14 4',4,C.ink2)+L('M60 50l-12-8',9,C.red)+L('M92 72l-14-10-18-12',5)+L('M60 50L38 34',6)+L('M38 34l10 6',4)+L('M60 50L48 68',4,C.ink,'opacity=".25" stroke-dasharray="4 4"')+A('M42 64Q30 52 30 40')+H(32,30,5.5)+'<circle cx="46" cy="74" r="5" fill="none" stroke="'+C.ink+'" stroke-width="3" opacity=".25" stroke-dasharray="3 3"/><circle cx="90" cy="68" r="3.5" fill="'+C.am+'"/><circle cx="98" cy="72" r="3.5" fill="'+C.am+'"/>'}
+  ];
+  function hits(key){
+    var all=Array.prototype.filter.call(document.querySelectorAll('div,li,article,button'),function(el){
+      var t=(el.textContent||'').toLowerCase();
+      return t.indexOf(key)>=0&&t.length<1400&&el.querySelector('svg,img');
+    });
+    return all.filter(function(el){return !all.some(function(o){return o!==el&&el.contains(o)})});
+  }
+  function pics(scope){
+    return Array.prototype.filter.call(scope.querySelectorAll('svg,img'),function(g){
+      if(g.getAttribute('data-fx'))return false;
+      var cls=(g.getAttribute('class')||'')+' '+((g.parentElement&&g.parentElement.getAttribute('class'))||'');
+      if(/chev|icon|arrow|logo/i.test(cls))return false;
+      var r=g.getBoundingClientRect();
+      return (r.width>=40&&r.height>=26)||/pic|big|fig|illu|thumb|media|photo|img/i.test(cls);
+    });
+  }
+  function swap(g,html){
+    var w=document.createElement('div');w.innerHTML=html;var s=w.firstChild;
+    var c=g.getAttribute('class');if(c)s.setAttribute('class',c);
+    var st=g.getAttribute('style');if(st)s.setAttribute('style',st);
+    s.setAttribute('data-fx','1');s.style.width='100%';s.style.height='100%';s.style.display='block';
+    if(g.parentNode)g.parentNode.replaceChild(s,g);
+  }
+  function run(){
+    EXF.forEach(function(e){
+      e.k.forEach(function(key){
+        hits(key).forEach(function(h){
+          var scope=(h.closest&&h.closest('.ex-card'))||h.parentElement||h;
+          pics(scope).forEach(function(g){swap(g,S(e.b))});
+        });
+      });
+    });
+  }
+  run();
+  window.addEventListener('load',run);
+  setTimeout(run,300);setTimeout(run,1200);
+  document.addEventListener('click',function(){setTimeout(run,80);setTimeout(run,450)},true);
+})();
+</script>
 </body>
 </html>
