@@ -544,7 +544,7 @@ kbd{border:1px solid var(--hair);border-bottom-width:2px;border-radius:6px;paddi
   <main class="stage" id="stage">
 
     <!-- ===== 0 · ПРИВЕТСТВИЕ ===== -->
-    <section class="slide" style="--acc:#A5E063" aria-label="Приветствие">
+    <section class="slide is-active" style="--acc:#A5E063" aria-label="Приветствие">
       <div class="slide-inner">
         <div class="ghost" aria-hidden="true">01</div>
         <div class="hero">
@@ -706,7 +706,7 @@ kbd{border:1px solid var(--hair);border-bottom-width:2px;border-radius:6px;paddi
             <h3>Сравнение</h3>
             <div id="cmpSlots"></div>
             <div class="cmp-ratio" id="cmpRatio"></div>
-            <p class="note">Что двигает сытость: <b>Б</b> — белок, <b>К</b> — клетчатка, <b>В</b> — вода, <b>О</b> — объём порции. Точки — qualitative-оценка «сколько этого фактора в продукте», от · до ●●●.</p>
+            <p class="note">Что двигает сытость: <b>Б</b> — белок, <b>К</b> — клетчатка, <b>В</b> — вода, <b>О</b> — объём порции. Точки — качественная оценка «сколько этого фактора в продукте», от · до ●●●.</p>
           </div>
         </div>
       </div>
@@ -787,7 +787,7 @@ kbd{border:1px solid var(--hair);border-bottom-width:2px;border-radius:6px;paddi
           </div>
         </div>
         <div class="rules" data-reveal style="--d:5">
-          <div class="rule"><b>&lt; 10% калорий</b>из насыщенных жиров — ориентир ВОЗ._Trans_жиры — к минимуму.</div>
+          <div class="rule"><b>&lt; 10% калорий</b>из насыщенных жиров — ориентир ВОЗ. Трансжиры — к минимуму.</div>
           <div class="rule"><b>Рыба 2×/неделю</b>жирная рыба закрывает омега-3 EPA/DHA лучше любых семян.</div>
           <div class="rule"><b>Горсть орехов ~30 г</b>в день — жиры плюс клетчатка, но помните про плотность калорий.</div>
           <div class="rule"><b>Меняйте масла</b>оливковое — база, подсолнечное чередуйте: в нём много омега-6.</div>
@@ -801,7 +801,7 @@ kbd{border:1px solid var(--hair);border-bottom-width:2px;border-radius:6px;paddi
         <div class="ghost" aria-hidden="true">08</div>
         <div class="kicker" data-reveal style="--d:0">Взгляд №6 · Скорость</div>
         <h2 data-reveal style="--d:1">Углеводы: <em>скорость и клетчатка</em></h2>
-        <p class="lead" data-reveal style="--d:2">Одинаковые 50 г углеводов могут прийти в кровь «взрывом» или спокойной волной. Включайте продукты на графике и сравните. А ниже — соберите дневную норму клетчатки:大多数 людей едят 12–15 г вместо <b>25–35 г</b>.</p>
+        <p class="lead" data-reveal style="--d:2">Одинаковые 50 г углеводов могут прийти в кровь «взрывом» или спокойной волной. Включайте продукты на графике и сравните. А ниже — соберите дневную норму клетчатки: больщинство людей едят 12–15 г вместо <b>25–35 г</b>.</p>
         <div class="gi-grid">
           <div class="panel no-swipe" data-reveal style="--d:3">
             <div class="gi-chips" id="giChips">
@@ -856,7 +856,7 @@ kbd{border:1px solid var(--hair);border-bottom-width:2px;border-radius:6px;paddi
         <div class="kicker" data-reveal style="--d:0">Невидимый фундамент</div>
         <h2 data-reveal style="--d:1">Вода и <em>микронутриенты</em></h2>
         <p class="lead" data-reveal style="--d:2">Калорий не дают, но без них вся стройка встаёт. Начнём с простого ориентира по воде, а потом — шесть нутриентов, за которыми в России стоит следить внимательнее.</p>
-        <div class="panel no-swipe water-grid" data-reveal style="--d:3" style="--acc:#54C8F0">
+        <div class="panel no-swipe water-grid" data-reveal style="--d:3;--acc:#54C8F0">
           <div>
             <div class="ctl" style="--rc:#54C8F0;margin-bottom:8px">
               <div class="ctl-row"><label for="waterRange">Ваш вес</label><span class="ctl-val"><span id="waterVal">70</span> <small>кг</small></span></div>
@@ -996,6 +996,7 @@ kbd{border:1px solid var(--hair);border-bottom-width:2px;border-radius:6px;paddi
 <script>
 (function(){
 'use strict';
+try{
 /* ================= ХЕЛПЕРЫ ================= */
 var $=function(id){return document.getElementById(id)};
 var RM=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -1592,6 +1593,39 @@ if(m)init=clamp(+m[1]-1,0,N-1);
 goTo(init);
 requestAnimationFrame(function(){requestAnimationFrame(function(){
   $('app').classList.remove('boot')})});
+}catch(err){
+  console.error('Нутриенты: ошибка инициализации',err);
+  var ss=document.querySelectorAll('.slide'),cur=0;
+  function paint(){
+    for(var k=0;k<ss.length;k++){
+      ss[k].classList.toggle('is-active',k===cur);
+      ss[k].classList.toggle('before',k<cur);
+      ss[k].classList.toggle('after',k>cur);
+      ss[k].inert=k!==cur;
+    }
+    var t=document.getElementById('slideTitle');if(t)t.textContent='Глава '+(cur+1)+' из '+ss.length;
+    var f=document.getElementById('fracBottom');if(f)f.textContent=(cur+1)+' / '+ss.length;
+    var c=document.getElementById('counterTop');if(c)c.textContent=(cur<9?'0':'')+(cur+1)+' / '+ss.length;
+    var p=document.getElementById('progressLine');if(p)p.style.width=(cur/(ss.length-1)*100)+'%';
+    var bp=document.getElementById('btnPrev');if(bp)bp.disabled=cur===0;
+    var bt=document.getElementById('btnPrevTop');if(bt)bt.disabled=cur===0;
+  }
+  function go(n){cur=Math.max(0,Math.min(ss.length-1,n));paint()}
+  [['btnNext',1],['btnNextTop',1],['btnPrev',-1],['btnPrevTop',-1]].forEach(function(pair){
+    var b=document.getElementById(pair[0]);
+    if(b)b.onclick=function(){
+      if(pair[0]==='btnNext'&&cur===ss.length-1){go(0)}else{go(cur+pair[1])}
+    };
+  });
+  var st=document.getElementById('btnStart');if(st)st.onclick=function(){go(1)};
+  var rs=document.getElementById('btnRestart');if(rs)rs.onclick=function(){go(0)};
+  var app=document.getElementById('app');if(app)app.classList.remove('boot');
+  paint();
+  var ban=document.createElement('div');
+  ban.style.cssText='position:fixed;left:12px;right:12px;bottom:86px;z-index:90;background:#3a1420;border:1px solid #FF5A6E;color:#F2EAD9;padding:10px 14px;border-radius:12px;font:13px/1.45 sans-serif';
+  ban.textContent='Часть интерактива не запустилась: '+(err&&err.message?err.message:err)+'. Листание работает; текст этой плашки укажет точную причину.';
+  document.body.appendChild(ban);
+}
 })();
 </script>
 </body>
