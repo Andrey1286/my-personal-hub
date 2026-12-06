@@ -4,13 +4,12 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <meta name="theme-color" content="#081F18">
-<meta name="description" content="Нутриенты: взгляд с разных сторон. Интерактивный врачебный гид: энергия, термический эффект, сытость, калькулятор нормы белка, жиры, углеводы, вода и микронутриенты.">
+<meta name="description" content="Нутриенты: взгляд с разных сторон. Интерактивный врачебный гид: энергия, TEF, сытость, калькулятор белка, жиры, углеводы, клетчатка, вода. Со словарём терминов.">
 <title>Нутриенты: взгляд с разных сторон — интерактивный гид</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,700;0,900;1,600&family=Golos+Text:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
-/* ============ ПАЛИТРА И БАЗА ============ */
 :root{
   --bg0:#081F18; --bg1:#0D2B21; --bg2:#123528;
   --cream:#F2EAD9; --dim:rgba(242,234,217,.68); --faint:rgba(242,234,217,.44);
@@ -29,15 +28,10 @@ button{font-family:var(--sans);color:inherit}
 :focus-visible{outline:2px solid var(--cur);outline-offset:2px;border-radius:6px}
 ::selection{background:rgba(165,224,99,.35)}
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
-
-/* скроллбары в палитре гида */
 .slide,.menu-list{scrollbar-width:thin;scrollbar-color:#2E7D5B rgba(242,234,217,.06)}
 .slide::-webkit-scrollbar,.menu-list::-webkit-scrollbar{width:10px}
 .slide::-webkit-scrollbar-track,.menu-list::-webkit-scrollbar-track{background:rgba(242,234,217,.05);border-radius:8px}
 .slide::-webkit-scrollbar-thumb,.menu-list::-webkit-scrollbar-thumb{background:linear-gradient(#2E7D5B,#3E9A6F);border-radius:8px;border:2px solid #0A231B}
-.slide::-webkit-scrollbar-thumb:hover,.menu-list::-webkit-scrollbar-thumb:hover{background:#A5E063}
-
-/* ============ ЖИВОЙ ФОН ============ */
 .bg{position:fixed;inset:0;z-index:0;overflow:hidden;background:
   radial-gradient(1200px 800px at 85% -10%, #103326 0%, transparent 60%),
   radial-gradient(1000px 700px at -10% 110%, #0E2E20 0%, transparent 55%), var(--bg0)}
@@ -52,15 +46,9 @@ button{font-family:var(--sans);color:inherit}
 body::after{content:"";position:fixed;inset:0;z-index:60;pointer-events:none;opacity:.05;
   background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)' opacity='0.6'/%3E%3C/svg%3E");background-size:160px}
 #fx{position:fixed;inset:0;z-index:80;pointer-events:none}
-#fx .p{position:absolute;width:9px;height:9px;border-radius:3px;animation:pop var(--dur,.8s) cubic-bezier(.15,.6,.3,1) forwards}
-@keyframes pop{from{opacity:1;transform:translate(0,0) rotate(0)}to{opacity:0;transform:translate(var(--dx),var(--dy)) rotate(var(--rot))}}
-
-/* ============ КАРКАС ============ */
 .app{position:relative;z-index:1;height:100vh;height:100dvh;display:grid;grid-template-rows:auto minmax(0,1fr) auto}
 .boot .slide{transition:none!important}
-
-/* верхняя панель */
-.topbar{display:flex;align-items:center;gap:10px;padding:10px 18px;background:rgba(8,31,24,.74);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-bottom:1px solid var(--hair);z-index:20}
+.topbar{display:flex;align-items:center;gap:10px;padding:10px 18px;background:rgba(8,31,24,.74);backdrop-filter:blur(14px);border-bottom:1px solid var(--hair);z-index:20}
 .brand{display:flex;align-items:center;gap:10px;min-width:0}
 .brand-ico{width:34px;height:34px;border-radius:50%;flex:none;display:grid;place-items:center;background:linear-gradient(135deg,#2E7D5B,#A5E063);box-shadow:0 0 18px rgba(165,224,99,.35)}
 .brand-ico svg{width:19px;height:19px}
@@ -69,22 +57,18 @@ body::after{content:"";position:fixed;inset:0;z-index:60;pointer-events:none;opa
 .topnav{margin-left:auto;display:flex;align-items:center;gap:8px}
 .icon-btn{width:38px;height:38px;border-radius:50%;border:1px solid var(--hair);background:var(--panel);display:grid;place-items:center;cursor:pointer;transition:.2s;flex:none}
 .icon-btn svg{width:17px;height:17px}
-.icon-btn:hover:not(:disabled){border-color:var(--cur);color:var(--cur);transform:translateY(-1px);box-shadow:0 4px 16px rgba(0,0,0,.3)}
-.icon-btn:active:not(:disabled){transform:scale(.94)}
+.icon-btn:hover:not(:disabled){border-color:var(--cur);color:var(--cur);transform:translateY(-1px)}
 .icon-btn:disabled{opacity:.3;cursor:default}
-.counter{font-size:13px;color:var(--dim);font-variant-numeric:tabular-nums;padding:0 4px;white-space:nowrap}
+.counter{font-size:13px;color:var(--dim);font-variant-numeric:tabular-nums;padding:0 4px}
 .btn-menu{display:flex;align-items:center;gap:9px;background:var(--cream);color:var(--ink);border:none;border-radius:999px;padding:9px 16px;font-weight:600;font-size:14px;cursor:pointer;transition:.2s;flex:none}
-.btn-menu:hover{background:#fff;transform:translateY(-1px);box-shadow:0 6px 20px rgba(242,234,217,.2)}
+.btn-menu:hover{background:#fff}
 .burger{position:relative;width:15px;height:11px;display:inline-block}
 .burger::before,.burger::after{content:"";position:absolute;left:0;width:100%;height:2px;border-radius:2px;background:var(--ink);transition:.3s}
 .burger::before{top:1px}.burger::after{bottom:1px}
 .btn-menu.is-open .burger::before{top:4.5px;transform:rotate(45deg)}
 .btn-menu.is-open .burger::after{bottom:4.5px;transform:rotate(-45deg)}
-
-/* сцена и слайды */
 .stage{position:relative;overflow:hidden;touch-action:pan-y pinch-zoom}
-.slide{position:absolute;inset:0;overflow-y:auto;overscroll-behavior:contain;padding:32px 42px 48px;opacity:0;visibility:hidden;transform:translateX(64px);
-  transition:transform .6s cubic-bezier(.22,.9,.24,1),opacity .45s ease,visibility 0s linear .6s}
+.slide{position:absolute;inset:0;overflow-y:auto;overscroll-behavior:contain;padding:32px 42px 48px;opacity:0;visibility:hidden;transform:translateX(64px);transition:transform .6s cubic-bezier(.22,.9,.24,1),opacity .45s ease,visibility 0s linear .6s}
 .slide.before{transform:translateX(-64px)}
 .slide.is-active{opacity:1;visibility:visible;transform:none;transition:transform .6s cubic-bezier(.22,.9,.24,1),opacity .5s ease .05s,visibility 0s}
 .slide-inner{max-width:1140px;margin:0 auto;position:relative;min-width:0}
@@ -98,40 +82,34 @@ h2 em{font-style:italic;color:var(--acc)}
 [data-reveal]{opacity:0}
 .is-active [data-reveal]{animation:rise .7s cubic-bezier(.2,.75,.25,1) both;animation-delay:calc(var(--d,0)*75ms)}
 @keyframes rise{from{opacity:0;transform:translateY(22px)}to{opacity:1;transform:none}}
-
-/* нижняя панель */
-.bottombar{position:relative;display:flex;align-items:center;gap:14px;padding:11px 18px 13px;background:rgba(8,31,24,.74);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-top:1px solid var(--hair);z-index:20}
-#progressLine{position:absolute;top:-1px;left:0;height:2px;width:0;background:linear-gradient(90deg,var(--leaf),var(--sky),var(--berry));box-shadow:0 0 10px rgba(84,200,240,.55);transition:width .5s ease;border-radius:2px}
+.bottombar{position:relative;display:flex;align-items:center;gap:14px;padding:11px 18px 13px;background:rgba(8,31,24,.74);backdrop-filter:blur(14px);border-top:1px solid var(--hair);z-index:20}
+#progressLine{position:absolute;top:-1px;left:0;height:2px;width:0;background:linear-gradient(90deg,var(--leaf),var(--sky),var(--berry));transition:width .5s ease;border-radius:2px}
 .nav-center{flex:1;display:flex;flex-direction:column;align-items:center;gap:7px;min-width:0}
 #slideTitle{font-size:12.5px;color:var(--faint);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%}
 .dots{display:flex;gap:7px;align-items:center}
 .dot{width:9px;height:9px;border-radius:6px;border:none;padding:0;background:rgba(242,234,217,.18);cursor:pointer;transition:all .3s}
 .dot.done{background:rgba(242,234,217,.4)}
-.dot:hover{background:rgba(242,234,217,.6)}
-.dot.cur{width:26px;background:var(--cur);box-shadow:0 0 12px color-mix(in srgb,var(--cur) 60%,transparent)}
+.dot.cur{width:26px;background:var(--cur)}
 #fracBottom{display:none;font-size:13px;color:var(--dim);font-variant-numeric:tabular-nums}
 .btn{display:inline-flex;align-items:center;gap:8px;border-radius:999px;padding:11px 20px;font-size:14.5px;font-weight:600;cursor:pointer;border:1px solid var(--hair);background:var(--panel);transition:.2s;white-space:nowrap}
 .btn svg{width:16px;height:16px;flex:none}
-.btn:hover:not(:disabled){transform:translateY(-1px);border-color:var(--cur);box-shadow:0 6px 20px rgba(0,0,0,.3)}
-.btn:active:not(:disabled){transform:scale(.97)}
+.btn:hover:not(:disabled){transform:translateY(-1px);border-color:var(--cur)}
 .btn:disabled{opacity:.3;cursor:default}
 .btn-acc{background:var(--cur);border-color:transparent;color:var(--ink)}
-.btn-acc:hover:not(:disabled){border-color:transparent;filter:brightness(1.07);box-shadow:0 8px 26px color-mix(in srgb,var(--cur) 35%,transparent)}
+.btn-acc:hover:not(:disabled){filter:brightness(1.07)}
 #icoRestart{display:none}
 .btn.is-restart #icoNext{display:none}
 .btn.is-restart #icoRestart{display:block}
-
-/* ============ ОБЩИЕ КОМПОНЕНТЫ ============ */
 .panel{background:var(--panel);border:1px solid var(--hair);border-radius:var(--r);padding:20px;min-width:0}
 .panel h3{font:700 19px var(--serif);margin:0 0 12px}
 .note{font-size:12.5px;color:var(--faint);line-height:1.5;margin-top:12px}
 .note b{color:var(--dim)}
 .chip{display:inline-flex;align-items:center;gap:7px;border:1px solid var(--hair);background:var(--panel);border-radius:999px;padding:8px 14px;font-size:13.5px;font-weight:500;cursor:pointer;transition:.2s;color:var(--dim)}
-.chip:hover{border-color:var(--acc);color:var(--cream);transform:translateY(-1px)}
+.chip:hover{border-color:var(--acc);color:var(--cream)}
 .chip[aria-pressed="true"]{background:color-mix(in srgb,var(--acc) 18%,transparent);border-color:var(--acc);color:var(--cream)}
-.tag{display:inline-block;font-size:11px;font-weight:600;letter-spacing:.05em;padding:3px 10px;border-radius:999px;background:color-mix(in srgb,var(--acc) 16%,transparent);color:var(--acc);border:1px solid color-mix(in srgb,var(--acc) 40%,transparent)}
+.tag{display:inline-block;font-size:11px;font-weight:600;padding:3px 10px;border-radius:999px;background:color-mix(in srgb,var(--acc) 16%,transparent);color:var(--acc);border:1px solid color-mix(in srgb,var(--acc) 40%,transparent)}
 .seg{display:flex;background:rgba(0,0,0,.28);border:1px solid var(--hair);border-radius:12px;padding:3px;gap:3px}
-.seg button{flex:1;padding:8px 8px;border-radius:9px;border:none;background:none;font-size:13px;font-weight:600;color:var(--dim);cursor:pointer;transition:.2s;white-space:nowrap}
+.seg button{flex:1;padding:8px;border-radius:9px;border:none;background:none;font-size:13px;font-weight:600;color:var(--dim);cursor:pointer;transition:.2s;white-space:nowrap}
 .seg button:hover{color:var(--cream)}
 .seg button[aria-pressed="true"]{background:var(--acc);color:var(--ink)}
 .ctl{margin-bottom:14px}
@@ -145,9 +123,9 @@ input[type="range"]::-webkit-slider-thumb{-webkit-appearance:none;width:22px;hei
 input[type="range"]:hover::-webkit-slider-thumb{transform:scale(1.15)}
 input[type="range"]::-moz-range-track{height:8px;border-radius:6px;background:rgba(242,234,217,.13)}
 input[type="range"]::-moz-range-progress{height:8px;border-radius:6px;background:var(--rc,var(--acc))}
-input[type="range"]::-moz-range-thumb{width:16px;height:16px;border-radius:50%;background:var(--cream);border:3px solid var(--rc,var(--acc));box-shadow:0 2px 10px rgba(0,0,0,.45)}
+input[type="range"]::-moz-range-thumb{width:16px;height:16px;border-radius:50%;background:var(--cream);border:3px solid var(--rc,var(--acc))}
 .stepper{display:flex;align-items:center;gap:8px}
-.stepper button{width:34px;height:34px;border-radius:50%;border:1px solid var(--hair);background:var(--panel);font-size:18px;cursor:pointer;transition:.2s;line-height:1}
+.stepper button{width:34px;height:34px;border-radius:50%;border:1px solid var(--hair);background:var(--panel);font-size:18px;cursor:pointer;transition:.2s}
 .stepper button:hover{border-color:var(--acc);color:var(--acc)}
 .stepper b{min-width:44px;text-align:center;font-size:17px;font-variant-numeric:tabular-nums}
 .grid2{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:18px;align-items:start}
@@ -156,36 +134,28 @@ input[type="range"]::-moz-range-thumb{width:16px;height:16px;border-radius:50%;b
 .badge.warn{color:var(--warn);border-color:color-mix(in srgb,var(--warn) 45%,transparent);background:color-mix(in srgb,var(--warn) 12%,transparent)}
 .badge.bad{color:var(--danger);border-color:color-mix(in srgb,var(--danger) 45%,transparent);background:color-mix(in srgb,var(--danger) 12%,transparent)}
 .badge.info{color:var(--info);border-color:color-mix(in srgb,var(--info) 45%,transparent);background:color-mix(in srgb,var(--info) 12%,transparent)}
-
-/* конструктор дня (белок / клетчатка) */
 .builder-head{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:12px}
 .builder-head h3{margin:0}
 .builder-target{font-size:13px;color:var(--dim)}
 .builder-reset{margin-left:auto;padding:7px 14px;font-size:12.5px}
 .b-chips{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin-bottom:12px}
 .b-chip{position:relative;display:flex;flex-direction:column;align-items:flex-start;gap:2px;text-align:left;border:1px solid var(--hair);background:var(--panel);border-radius:13px;padding:9px 11px;cursor:pointer;transition:.18s;min-width:0}
-.b-chip:hover{border-color:var(--acc);transform:translateY(-2px);box-shadow:0 6px 16px rgba(0,0,0,.3)}
-.b-chip:active{transform:scale(.96)}
+.b-chip:hover{border-color:var(--acc);transform:translateY(-2px)}
 .b-chip .e{font-size:20px;line-height:1.2}
 .b-chip .n{font-size:12.5px;font-weight:600;line-height:1.25}
 .b-chip .s{font-size:11px;color:var(--faint)}
 .b-chip .g{font-size:11.5px;font-weight:700;color:var(--acc)}
-.b-chip .cnt{position:absolute;top:-7px;right:-6px;min-width:21px;height:21px;border-radius:999px;background:var(--acc);color:var(--ink);font-size:11.5px;font-weight:700;display:grid;place-items:center;padding:0 5px;box-shadow:0 2px 8px rgba(0,0,0,.4)}
 .b-day{display:flex;flex-wrap:wrap;gap:6px;min-height:30px;margin-bottom:10px}
 .b-day .empty{font-size:12.5px;color:var(--faint);align-self:center}
 .pill{display:inline-flex;align-items:center;gap:6px;font-size:12px;font-weight:600;background:color-mix(in srgb,var(--acc) 14%,transparent);border:1px solid color-mix(in srgb,var(--acc) 40%,transparent);border-radius:999px;padding:4px 6px 4px 10px}
-.pill.new{animation:pillin .3s cubic-bezier(.2,.9,.3,1.4)}
-@keyframes pillin{from{transform:scale(.5);opacity:0}}
 .pill button{width:18px;height:18px;border-radius:50%;border:none;background:rgba(0,0,0,.3);color:var(--dim);font-size:12px;line-height:1;cursor:pointer;display:grid;place-items:center}
 .pill button:hover{background:var(--danger);color:#fff}
 .b-track{position:relative;height:16px;border-radius:9px;background:rgba(0,0,0,.32);border:1px solid var(--hair);overflow:hidden}
 .b-band{position:absolute;top:0;bottom:0;background:color-mix(in srgb,var(--success) 16%,transparent);border-left:1px dashed color-mix(in srgb,var(--success) 60%,transparent);border-right:1px dashed color-mix(in srgb,var(--success) 60%,transparent);transition:left .35s,width .35s}
-.b-fill{position:absolute;top:0;bottom:0;left:0;width:0;border-radius:8px;background:linear-gradient(90deg,color-mix(in srgb,var(--acc) 65%,#000),var(--acc));box-shadow:0 0 14px color-mix(in srgb,var(--acc) 45%,transparent);transition:width .35s ease}
+.b-fill{position:absolute;top:0;bottom:0;left:0;width:0;border-radius:8px;background:linear-gradient(90deg,color-mix(in srgb,var(--acc) 65%,#000),var(--acc));transition:width .35s ease}
 .b-meta{display:flex;align-items:center;gap:10px;margin-top:9px;flex-wrap:wrap}
 .b-total{font:700 21px var(--serif);font-variant-numeric:tabular-nums}
 .b-total small{font:500 12.5px var(--sans);color:var(--faint)}
-
-/* ============ СЛАЙД 0: ПРИВЕТСТВИЕ ============ */
 .hero{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:26px;align-items:center;min-height:430px}
 .hero h1{font:900 clamp(36px,5.4vw,68px)/1.06 var(--serif);margin:12px 0 16px}
 .hero h1 .grad{background:linear-gradient(95deg,var(--coral),var(--amber) 55%,var(--leaf));-webkit-background-clip:text;background-clip:text;color:transparent}
@@ -193,87 +163,75 @@ input[type="range"]::-moz-range-thumb{width:16px;height:16px;border-radius:50%;b
 .hero-meta{display:flex;gap:8px;flex-wrap:wrap;margin:18px 0 22px}
 .meta-chip{font-size:12.5px;color:var(--dim);border:1px solid var(--hair);border-radius:999px;padding:6px 13px;background:var(--panel)}
 .hero-cta{display:flex;align-items:center;gap:16px;flex-wrap:wrap}
-.btn-big{padding:14px 26px;font-size:16px;background:linear-gradient(95deg,var(--amber),var(--coral));color:var(--ink);border:none;box-shadow:0 10px 32px rgba(255,107,74,.3)}
-.btn-big:hover:not(:disabled){box-shadow:0 14px 40px rgba(255,107,74,.45);border:none}
+.btn-big{padding:14px 26px;font-size:16px;background:linear-gradient(95deg,var(--amber),var(--coral));color:var(--ink);border:none}
 .hero-hint{font-size:12.5px;color:var(--faint)}
 kbd{border:1px solid var(--hair);border-bottom-width:2px;border-radius:6px;padding:1px 7px;font:600 11.5px var(--sans);background:rgba(0,0,0,.3);color:var(--dim)}
 .hero-vis{position:relative;height:400px;display:grid;place-items:center}
-.hero-vis .layer{transition:transform .3s ease-out;will-change:transform}
 .hero-plate{width:min(330px,80%);transform:translate(calc(var(--mx,0)*6px),calc(var(--my,0)*6px))}
 .spin{animation:spin 70s linear infinite;transform-origin:110px 110px}
 @keyframes spin{to{transform:rotate(360deg)}}
 .plate-arc{stroke-dasharray:0 528;transition:stroke-dasharray 1.1s cubic-bezier(.3,.7,.2,1) .25s}
 .is-active .plate-arc{stroke-dasharray:var(--da)}
-.fbadge{position:absolute;display:flex;align-items:center;gap:8px;background:rgba(13,43,33,.88);border:1px solid var(--hair);border-radius:14px;padding:8px 13px;font-size:12.5px;font-weight:600;box-shadow:0 10px 30px rgba(0,0,0,.4);backdrop-filter:blur(6px);transform:translate(calc(var(--mx,0)*14px),calc(var(--my,0)*14px));animation:bob 5.5s ease-in-out infinite}
+.fbadge{position:absolute;display:flex;align-items:center;gap:8px;background:rgba(13,43,33,.88);border:1px solid var(--hair);border-radius:14px;padding:8px 13px;font-size:12.5px;font-weight:600;transform:translate(calc(var(--mx,0)*14px),calc(var(--my,0)*14px));animation:bob 5.5s ease-in-out infinite}
 .fbadge .e{font-size:21px}
 .fbadge small{display:block;font-weight:500;color:var(--faint);font-size:11px}
-.fb1{top:6%;left:2%;animation-delay:.2s}.fb2{top:22%;right:-2%;animation-delay:1.3s}
-.fb3{bottom:16%;right:4%;animation-delay:2.2s}.fb4{bottom:2%;left:8%;animation-delay:3.1s}
+.fb1{top:6%;left:2%}.fb2{top:22%;right:-2%}.fb3{bottom:16%;right:4%}.fb4{bottom:2%;left:8%}
 @keyframes bob{0%,100%{margin-top:0}50%{margin-top:-9px}}
-.ticker{margin-top:26px;overflow:hidden;border-top:1px solid var(--hair);border-bottom:1px solid var(--hair);padding:11px 0;-webkit-mask-image:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent);mask-image:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent)}
+.ticker{margin-top:26px;overflow:hidden;border-top:1px solid var(--hair);border-bottom:1px solid var(--hair);padding:11px 0}
 .ticker-track{display:flex;gap:34px;width:max-content;animation:tick 38s linear infinite}
 .ticker:hover .ticker-track{animation-play-state:paused}
 .ticker-group{display:flex;gap:34px;flex:none}
 .ticker span{font-size:13px;color:var(--dim);white-space:nowrap}
 .ticker b{color:var(--cream)}
 @keyframes tick{to{transform:translateX(calc(-50% - 17px))}}
-
-/* ============ СЛАЙД 1: КАРТА ============ */
 .cards3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-bottom:16px}
 .flip{perspective:1200px;background:none;border:none;padding:0;cursor:pointer;height:305px;text-align:left}
 .flip-in{position:relative;width:100%;height:100%;transform-style:preserve-3d;transition:transform .7s cubic-bezier(.3,.8,.3,1)}
 .flip.flipped .flip-in{transform:rotateY(180deg)}
-.face{position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden;border-radius:20px;padding:20px;border:1px solid color-mix(in srgb,var(--fc) 35%,transparent);overflow:hidden}
+.face{position:absolute;inset:0;backface-visibility:hidden;border-radius:20px;padding:20px;border:1px solid color-mix(in srgb,var(--fc) 35%,transparent);overflow:hidden}
 .face.front{background:linear-gradient(160deg,color-mix(in srgb,var(--fc) 15%,#0D2B21),#0B241C);display:flex;flex-direction:column}
 .face.back{transform:rotateY(180deg);background:#0E2E23}
-.flip:hover .face.front{box-shadow:0 12px 34px color-mix(in srgb,var(--fc) 20%,transparent)}
 .front .e{font-size:40px}
 .front .nm{font:700 25px var(--serif);margin:8px 0 2px}
 .front .kc{font:900 44px/1 var(--serif);color:var(--fc)}
 .front .kc small{font:600 13px var(--sans);color:var(--dim)}
 .front .tl{font-size:13.5px;color:var(--dim);margin-top:8px}
-.front .hint{margin-top:auto;font-size:11.5px;color:var(--faint);display:flex;align-items:center;gap:6px}
+.front .hint{margin-top:auto;font-size:11.5px;color:var(--faint)}
 .back h4{margin:0 0 7px;font-size:12px;letter-spacing:.1em;text-transform:uppercase;color:var(--fc)}
 .back ul{margin:0 0 12px;padding-left:16px;font-size:13px;color:var(--dim);line-height:1.5}
 .back .src{display:flex;flex-wrap:wrap;gap:5px;margin-bottom:12px}
 .back .src i{font-style:normal;font-size:11.5px;border:1px solid var(--hair);border-radius:999px;padding:3px 9px;color:var(--dim)}
 .back .min{font-size:12.5px;color:var(--dim);border-top:1px dashed var(--hair);padding-top:9px}
-.back .min b{color:var(--fc)}
 .mini-strip{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
 .mini{display:flex;gap:11px;align-items:flex-start;background:var(--panel);border:1px solid var(--hair);border-radius:15px;padding:13px 14px}
 .mini .e{font-size:23px}
 .mini b{font-size:13.5px;display:block}
 .mini span{font-size:12px;color:var(--faint);line-height:1.45;display:block}
-
-/* ============ СЛАЙД 2: ЭНЕРГИЯ ============ */
 .kcal-head{display:flex;align-items:center;gap:22px;flex-wrap:wrap;margin-bottom:16px}
 .kcal-big{font:900 46px/1 var(--serif);color:var(--amber);white-space:nowrap}
 .kcal-big small{font:600 14px var(--sans);color:var(--dim)}
 .kcal-slider{flex:1;min-width:240px}
 .energy-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
-.e-card{background:var(--panel);border:1px solid var(--hair);border-radius:15px;padding:13px 14px;transition:.2s;min-width:0}
-.e-card:hover{transform:translateY(-3px);border-color:color-mix(in srgb,var(--ec) 55%,transparent);box-shadow:0 10px 26px rgba(0,0,0,.35)}
+.e-card{background:var(--panel);border:1px solid var(--hair);border-radius:15px;padding:13px 14px;transition:.2s}
 .e-top{display:flex;align-items:center;gap:8px;margin-bottom:6px}
 .e-top .e{font-size:22px}
-.e-top .n{font-size:12.5px;font-weight:600;line-height:1.25}
+.e-top .n{font-size:12.5px;font-weight:600}
 .e-g{font:700 27px/1.1 var(--serif);font-variant-numeric:tabular-nums;color:var(--ec)}
 .e-g small{font:600 13px var(--sans);color:var(--dim)}
 .e-u{font-size:11.5px;color:var(--faint);margin:3px 0 8px;min-height:16px}
 .e-bar{height:6px;border-radius:4px;background:rgba(0,0,0,.32);overflow:hidden}
 .e-bar i{display:block;height:100%;width:0;border-radius:4px;background:linear-gradient(90deg,color-mix(in srgb,var(--ec) 60%,#000),var(--ec));transition:width .3s ease}
-
-/* ============ СЛАЙД 3: TEF ============ */
 .tef-presets{display:flex;flex-wrap:wrap;gap:7px;margin-bottom:16px}
 .tef-stats{display:flex;gap:12px;flex-wrap:wrap;margin-bottom:14px}
 .tstat{flex:1;min-width:118px;background:rgba(0,0,0,.24);border:1px solid var(--hair);border-radius:14px;padding:12px 14px}
-.tstat .l{font-size:11.5px;color:var(--faint);letter-spacing:.05em;text-transform:uppercase;font-weight:600}
+.tstat .l{font-size:11.5px;color:var(--faint);text-transform:uppercase;font-weight:600}
 .tstat .v{font:900 33px/1.15 var(--serif);font-variant-numeric:tabular-nums}
 .tstat .v small{font:600 13px var(--sans);color:var(--dim)}
 .tstat.burn .v{color:var(--coral)}
 .tstat.net .v{color:var(--success)}
 .tef-bar{display:flex;height:20px;border-radius:10px;overflow:hidden;border:1px solid var(--hair);background:rgba(0,0,0,.3);margin-bottom:6px}
 .tef-bar .net{background:linear-gradient(90deg,#2E7D5B,var(--leaf));transition:width .4s ease}
-.tef-bar .burn{background:linear-gradient(90deg,var(--coral),var(--amber));box-shadow:0 0 16px rgba(255,107,74,.5);transition:width .4s ease}
+.tef-bar .burn{background:linear-gradient(90deg,var(--coral),var(--amber));transition:width .4s ease}
 .tef-legend{display:flex;gap:16px;font-size:12px;color:var(--dim);margin-bottom:16px;flex-wrap:wrap}
 .dotleg{display:inline-flex;align-items:center;gap:6px}
 .dotleg i{width:10px;height:10px;border-radius:3px;flex:none}
@@ -281,36 +239,32 @@ kbd{border:1px solid var(--hair);border-bottom-width:2px;border-radius:6px;paddi
 .tef-row .nm{display:flex;align-items:center;gap:8px;font-weight:600}
 .tef-row .nm i{width:10px;height:10px;border-radius:3px;flex:none}
 .tef-row .calc{color:var(--dim);font-variant-numeric:tabular-nums}
-.tef-row .pct{font-size:11px;color:var(--faint)}
-.tef-row .minus{font-weight:700;font-variant-numeric:tabular-nums;color:var(--coral);white-space:nowrap}
-
-/* ============ СЛАЙД 4: СЫТОСТЬ ============ */
+.tef-row .minus{font-weight:700;color:var(--coral);white-space:nowrap}
 .sat-wrap{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:18px;align-items:start}
 .sat-legend{display:flex;gap:12px;flex-wrap:wrap;font-size:12px;color:var(--dim);margin-bottom:12px}
 .sat-row{display:grid;grid-template-columns:26px 108px minmax(0,1fr) 52px;gap:10px;align-items:center;width:100%;padding:6px 8px;border-radius:10px;border:1px solid transparent;background:none;cursor:pointer;transition:.18s;text-align:left}
 .sat-row:hover{background:var(--panel2)}
 .sat-row.sel{background:var(--panel2);border-color:color-mix(in srgb,var(--sc) 55%,transparent)}
 .sat-row .e{font-size:19px}
-.sat-row .n{font-size:12.5px;font-weight:600;line-height:1.2;color:var(--cream)}
+.sat-row .n{font-size:12.5px;font-weight:600;color:var(--cream)}
 .sat-track{height:9px;border-radius:5px;background:rgba(0,0,0,.32);overflow:hidden}
 .sat-fill{display:block;height:100%;width:0;border-radius:5px;background:linear-gradient(90deg,color-mix(in srgb,var(--sc) 55%,#000),var(--sc));transition:width .9s cubic-bezier(.25,.8,.25,1);transition-delay:calc(var(--d)*55ms)}
 .is-active .sat-fill{width:var(--w)}
 .sat-row .v{font-size:12.5px;font-weight:700;color:var(--sc);text-align:right;font-variant-numeric:tabular-nums}
-.cmp-slot{display:flex;gap:12px;align-items:center;border:1px dashed var(--hair);border-radius:14px;padding:11px 13px;margin-bottom:9px;min-height:76px}
+.cmp-slot{display:flex;gap:12px;align-items:flex-start;border:1px dashed var(--hair);border-radius:14px;padding:11px 13px;margin-bottom:9px;min-height:90px}
 .cmp-slot.full{border-style:solid;border-color:color-mix(in srgb,var(--sc) 45%,transparent);background:color-mix(in srgb,var(--sc) 7%,transparent)}
 .cmp-slot .e{font-size:29px}
 .cmp-slot .nm{font-size:13.5px;font-weight:700}
 .cmp-slot .idx{font:700 22px var(--serif);color:var(--sc)}
 .cmp-slot .ph{font-size:12.5px;color:var(--faint)}
-.drv{display:flex;gap:9px;margin-top:3px}
+.comp-facts{font-size:11px;color:var(--faint);margin-top:5px;line-height:1.45}
+.drv{display:flex;gap:9px;margin-top:5px}
 .drv span{font-size:10px;color:var(--faint);display:flex;align-items:center;gap:3px}
 .drv i{width:6px;height:6px;border-radius:50%;background:rgba(242,234,217,.15)}
 .drv i.on{background:var(--sc)}
 .cmp-ratio{border-top:1px dashed var(--hair);padding-top:12px;margin-top:4px}
 .cmp-ratio .x{font:900 34px/1 var(--serif);color:var(--leaf)}
 .cmp-ratio p{font-size:13px;color:var(--dim);margin:6px 0 0}
-
-/* ============ СЛАЙД 5: БЕЛОК ============ */
 .prot-grid{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:18px;align-items:stretch;margin-bottom:18px}
 .prot-out-top{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:8px}
 #massNote,#ageNote{font-size:12.5px;color:var(--warn);margin:0 0 6px}
@@ -320,8 +274,7 @@ kbd{border:1px solid var(--hair);border-bottom-width:2px;border-radius:6px;paddi
 .prot-meal b{color:var(--cream)}
 .prot-safe{font-size:12px;color:var(--faint);border-top:1px dashed var(--hair);margin-top:14px;padding-top:10px}
 .two-ctl{display:grid;grid-template-columns:1fr 1fr;gap:14px;align-items:end}
-
-/* ============ СЛАЙД 6: ЖИРЫ ============ */
+.age-hint{font-size:11px;color:var(--faint);margin-top:4px}
 .fat-grid{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:18px;align-items:start;margin-bottom:16px}
 .fat-chips{display:grid;grid-template-columns:1fr 1fr;gap:7px;margin-bottom:16px}
 .fat-chip{display:flex;align-items:center;gap:8px;border:1px solid var(--hair);background:var(--panel);border-radius:12px;padding:8px 11px;font-size:12.5px;font-weight:600;cursor:pointer;transition:.18s;text-align:left;color:var(--dim)}
@@ -332,8 +285,6 @@ kbd{border:1px solid var(--hair);border-bottom-width:2px;border-radius:6px;paddi
 .fat-disp .e{font-size:52px;line-height:1}
 .fat-disp .nm{font:700 22px var(--serif)}
 .fat-disp .vd{font-size:13px;color:var(--dim);margin-top:3px}
-.fat-disp.swap{animation:fadein .45s ease}
-@keyframes fadein{from{opacity:0;transform:translateY(8px)}}
 .fat-bar{display:flex;height:28px;border-radius:12px;overflow:hidden;border:1px solid var(--hair);background:rgba(0,0,0,.3);margin:6px 0 14px}
 .fat-bar i{transition:width .55s cubic-bezier(.3,.8,.3,1)}
 #fatBarS{background:linear-gradient(180deg,#FF8266,var(--coral))}
@@ -348,8 +299,6 @@ kbd{border:1px solid var(--hair);border-bottom-width:2px;border-radius:6px;paddi
 .rules{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
 .rule{background:var(--panel);border:1px solid var(--hair);border-radius:13px;padding:11px 13px;font-size:12.5px;color:var(--dim);line-height:1.45}
 .rule b{color:var(--amber);display:block;font-size:13px;margin-bottom:2px}
-
-/* ============ СЛАЙД 7: УГЛЕВОДЫ ============ */
 .gi-grid{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:18px;align-items:start;margin-bottom:18px}
 .gi-chips{display:flex;gap:7px;flex-wrap:wrap;margin-bottom:10px}
 .gi-svg{width:100%;height:auto;display:block}
@@ -364,38 +313,22 @@ kbd{border:1px solid var(--hair);border-bottom-width:2px;border-radius:6px;paddi
 .smooth{display:flex;gap:11px;align-items:flex-start;font-size:13.5px;color:var(--dim);line-height:1.45}
 .smooth .e{font-size:19px;flex:none}
 .smooth b{color:var(--cream)}
-
-/* ============ СЛАЙД 8: ВОДА ============ */
 .water-grid{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:18px;align-items:center;margin-bottom:18px}
 .water-big{font:900 40px/1.1 var(--serif);color:var(--sky);font-variant-numeric:tabular-nums}
 .water-big small{font:600 14px var(--sans);color:var(--dim)}
 .water-sub{font-size:13.5px;color:var(--dim);margin-top:4px}
 .glasses{display:flex;gap:7px;flex-wrap:wrap;align-items:center;margin-bottom:12px}
-.glass{width:26px;height:26px;color:rgba(242,234,217,.14);transition:color .3s,filter .3s}
+.glass{width:26px;height:26px;color:rgba(242,234,217,.14);transition:color .3s}
 .glass.on{color:var(--sky);filter:drop-shadow(0 0 7px rgba(84,200,240,.6))}
-#glassExtra{font-size:13px;font-weight:700;color:var(--sky)}
 .water-notes{display:flex;gap:7px;flex-wrap:wrap}
 .wnote{font-size:11.5px;color:var(--dim);border:1px solid var(--hair);border-radius:999px;padding:5px 11px;background:var(--panel)}
-.micro-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
-.micro{background:var(--panel);border:1px solid var(--hair);border-radius:15px;padding:15px;transition:.2s;min-width:0}
-.micro:hover{transform:translateY(-3px);border-color:color-mix(in srgb,var(--mc) 50%,transparent);box-shadow:0 10px 26px rgba(0,0,0,.35)}
-.micro-top{display:flex;align-items:center;gap:9px;margin-bottom:8px}
-.micro-top .e{font-size:23px}
-.micro-top b{font:700 16.5px var(--serif)}
-.micro-top .tag{margin-left:auto;--acc:var(--mc)}
-.micro p{font-size:12.5px;color:var(--dim);line-height:1.5;margin:0 0 8px}
-.micro .src{font-size:11.5px;color:var(--faint)}
-.micro .src b{color:var(--mc);font-weight:600}
-
-/* ============ СЛАЙД 9: КВИЗ ============ */
 .quiz-shell{max-width:680px;margin:0 auto}
-.quiz-card{background:var(--panel);border:1px solid var(--hair);border-radius:22px;padding:26px;animation:rise .5s cubic-bezier(.2,.75,.25,1) both}
+.quiz-card{background:var(--panel);border:1px solid var(--hair);border-radius:22px;padding:26px}
 .quiz-meta{display:flex;align-items:center;gap:12px;margin-bottom:16px}
-.quiz-meta .badge{--acc:var(--berry)}
 .qdots{display:flex;gap:6px;margin-left:auto}
 .qdots i{width:8px;height:8px;border-radius:50%;background:rgba(242,234,217,.15)}
 .qdots i.done{background:var(--berry)}
-.qdots i.cur{background:var(--cream);box-shadow:0 0 8px rgba(242,234,217,.6)}
+.qdots i.cur{background:var(--cream)}
 .quiz-q{font:700 clamp(20px,2.6vw,27px)/1.3 var(--serif);min-height:96px;margin:0 0 20px}
 .quiz-ans{display:grid;grid-template-columns:1fr 1fr;gap:12px}
 .qbtn{padding:15px;border-radius:15px;font-size:16px;font-weight:700;cursor:pointer;border:1.5px solid;transition:.2s;background:none}
@@ -403,22 +336,19 @@ kbd{border:1px solid var(--hair);border-bottom-width:2px;border-radius:6px;paddi
 .qbtn.fact{border-color:color-mix(in srgb,var(--success) 60%,transparent);color:var(--success)}
 .qbtn:hover:not(:disabled){transform:translateY(-2px);background:var(--panel2)}
 .qbtn:disabled{cursor:default;opacity:.45}
-.qbtn.is-right{background:var(--success);border-color:var(--success);color:var(--ink);opacity:1;animation:pulseok .5s ease}
-.qbtn.is-wrong{background:var(--danger);border-color:var(--danger);color:#fff;opacity:1;animation:shake .45s ease}
-@keyframes pulseok{0%{transform:scale(1)}40%{transform:scale(1.05)}100%{transform:scale(1)}}
-@keyframes shake{0%,100%{transform:translateX(0)}25%{transform:translateX(-7px)}50%{transform:translateX(6px)}75%{transform:translateX(-4px)}}
-.quiz-expl{margin-top:16px;border-top:1px dashed var(--hair);padding-top:14px;animation:rise .45s ease both}
+.qbtn.is-right{background:var(--success);border-color:var(--success);color:var(--ink);opacity:1}
+.qbtn.is-wrong{background:var(--danger);border-color:var(--danger);color:#fff;opacity:1}
+.quiz-expl{margin-top:16px;border-top:1px dashed var(--hair);padding-top:14px}
 .quiz-expl .vt{font-weight:700;font-size:15px;margin-bottom:5px}
 .quiz-expl .vt.ok{color:var(--success)}.quiz-expl .vt.no{color:var(--danger)}
-.quiz-expl p{font-size:14px;color:var(--dim);margin:0 0 14px;line-height:1.55}
-.quiz-next{display:flex;justify-content:flex-end}
+.quiz-expl p{font-size:14px;color:var(--dim);margin:0 0 8px;line-height:1.55}
+.quiz-expl .src{font-size:11.5px;color:var(--faint)}
+.quiz-next{display:flex;justify-content:flex-end;margin-top:12px}
 .quiz-end{text-align:center;padding:10px 0}
 .quiz-score{font:900 74px/1 var(--serif);color:var(--berry)}
 .quiz-score small{font:700 26px var(--serif);color:var(--faint)}
 .quiz-end .vd{font-size:15.5px;color:var(--dim);max-width:420px;margin:12px auto 22px}
 .quiz-end .row{display:flex;gap:12px;justify-content:center;flex-wrap:wrap}
-
-/* ============ СЛАЙД 10: ШПАРГАЛКА ============ */
 .sum-grid{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:18px;align-items:start;margin-bottom:16px}
 .plate-box{display:grid;place-items:center;padding:8px 0 14px}
 .plate-box svg{width:min(260px,75%)}
@@ -432,12 +362,15 @@ kbd{border:1px solid var(--hair);border-bottom-width:2px;border-radius:6px;paddi
 .sources b{color:var(--dim);font-size:12px}
 .sources ol{margin:6px 0 10px;padding-left:18px}
 .disclaimer{font-size:12px;color:var(--faint);font-style:italic;border-top:1px dashed var(--hair);padding-top:10px}
-
-/* ============ МЕНЮ ============ */
+.dict-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.dict-item{background:var(--panel);border:1px solid var(--hair);border-radius:14px;padding:13px 15px}
+.dict-item dt{font:700 15px var(--serif);color:var(--leaf);margin-bottom:3px}
+.dict-item dd{margin:0;font-size:12.5px;color:var(--dim);line-height:1.5}
+.dict-item dd b{color:var(--cream)}
 .menu{position:fixed;inset:0;z-index:50;display:flex;justify-content:flex-end}
 .menu[hidden]{display:none}
-.menu-scrim{position:absolute;inset:0;background:rgba(4,16,12,.62);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);opacity:0;transition:opacity .35s}
-.menu-panel{position:relative;width:min(432px,94vw);height:100%;background:linear-gradient(165deg,#0F3123,#081F18 70%);border-left:1px solid var(--hair);transform:translateX(103%);transition:transform .45s cubic-bezier(.22,.9,.26,1);display:flex;flex-direction:column;box-shadow:-30px 0 80px rgba(0,0,0,.5)}
+.menu-scrim{position:absolute;inset:0;background:rgba(4,16,12,.62);backdrop-filter:blur(6px);opacity:0;transition:opacity .35s}
+.menu-panel{position:relative;width:min(432px,94vw);height:100%;background:linear-gradient(165deg,#0F3123,#081F18 70%);border-left:1px solid var(--hair);transform:translateX(103%);transition:transform .45s cubic-bezier(.22,.9,.26,1);display:flex;flex-direction:column}
 .menu.open .menu-scrim{opacity:1}
 .menu.open .menu-panel{transform:none}
 .menu-head{display:flex;align-items:center;padding:18px 20px;border-bottom:1px solid var(--hair)}
@@ -455,18 +388,30 @@ kbd{border:1px solid var(--hair);border-bottom-width:2px;border-radius:6px;paddi
 .m-item .st.done{color:var(--faint);font-size:13px}
 .menu-foot{padding:14px 20px;border-top:1px solid var(--hair);display:flex;align-items:center;gap:10px;flex-wrap:wrap;font-size:12px;color:var(--faint)}
 #menuProgress{margin-left:auto;color:var(--dim);font-weight:600}
-
-/* ============ АДАПТИВ ============ */
+.pdf-sheet{display:none}
+@media print{
+  body{overflow:visible;background:#fff;color:#000}
+  .bg,.topbar,.bottombar,.menu,#fx,.ghost,.ticker,.hero-vis,.sum-actions{display:none!important}
+  .stage{overflow:visible;position:static}
+  .slide{position:static;opacity:1;visibility:visible;transform:none;padding:0;overflow:visible}
+  .slide:not(.is-active){display:none}
+  .pdf-sheet{display:block;font-family:Georgia,serif;color:#000;padding:20mm}
+  .pdf-sheet h1{font-size:26px;margin:0 0 6px}
+  .pdf-sheet .sub{color:#555;margin:0 0 22px;font-size:13px}
+  .pdf-sheet h2{font-size:17px;margin:20px 0 6px;border-bottom:1px solid #ccc;padding-bottom:4px}
+  .pdf-sheet table{width:100%;border-collapse:collapse;font-size:12.5px;margin:6px 0}
+  .pdf-sheet td{padding:4px 6px;border-bottom:1px solid #eee}
+  .pdf-sheet td:last-child{text-align:right;font-weight:bold}
+  .pdf-sheet .foot{margin-top:26px;font-size:11px;color:#666;font-style:italic}
+}
 @media (max-width:980px){
   .hero{grid-template-columns:1fr;gap:8px}
-  .hero-vis{height:330px;order:-1;margin-top:-6px}
+  .hero-vis{height:330px;order:-1}
   .cards3{grid-template-columns:1fr}
   .flip{height:280px}
   .mini-strip,.rules{grid-template-columns:1fr 1fr}
   .energy-grid{grid-template-columns:1fr 1fr}
-  .grid2,.sat-wrap,.prot-grid,.fat-grid,.gi-grid,.water-grid,.sum-grid{grid-template-columns:1fr}
-  .micro-grid{grid-template-columns:1fr 1fr}
-  .b-chips{grid-template-columns:repeat(4,minmax(0,1fr))}
+  .grid2,.sat-wrap,.prot-grid,.fat-grid,.gi-grid,.water-grid,.sum-grid,.dict-grid{grid-template-columns:1fr}
   .slide{padding:26px 24px 42px}
 }
 @media (max-width:640px){
@@ -482,7 +427,7 @@ kbd{border:1px solid var(--hair);border-bottom-width:2px;border-radius:6px;paddi
   .btn{padding:10px 15px;font-size:13.5px}
   #btnPrev .bl{display:none}
   .b-chips{grid-template-columns:1fr 1fr}
-  .micro-grid,.mini-strip,.rules,.energy-grid,.fat-chips,.quiz-ans{grid-template-columns:1fr}
+  .mini-strip,.rules,.energy-grid,.fat-chips,.quiz-ans{grid-template-columns:1fr}
   .energy-grid{grid-template-columns:1fr 1fr}
   .quiz-ans{grid-template-columns:1fr 1fr}
   .tef-row{grid-template-columns:96px 1fr auto;gap:8px;font-size:12px}
@@ -504,164 +449,6 @@ kbd{border:1px solid var(--hair);border-bottom-width:2px;border-radius:6px;paddi
 </style>
 </head>
 <body>
-<script>
-/* Резервный контур: листание и меню, независимые от основного скрипта */
-(function(){
-'use strict';
-var errs=[];
-window.addEventListener('error',function(e){if(e&&e.message)errs.push(e.message+(e.lineno?' · строка '+e.lineno:''))},true);
-function start(){
-setTimeout(function(){
-var app=document.getElementById('app');
-if(!app||!app.classList.contains('boot'))return;
-app.classList.remove('boot');
-function $(id){return document.getElementById(id)}
-var slides=[].slice.call(document.querySelectorAll('.slide')),N=slides.length;
-if(!N)return;
-var T=['Приветствие','Карта нутриентов','Энергия','Термический эффект','Сытость','Белок','Жиры','Углеводы и клетчатка','Вода и микронутриенты','Миф или факт?','Шпаргалка'];
-var S=['с чего начнём','кто за что отвечает','калории и объём еды','сколько сгорает при переваривании','индекс сытости продуктов','калькулятор вашей нормы','качество вместо страха','скорость и клетчатка','невидимый фундамент','проверьте себя','итоги и скачать'];
-var E=['👋','🍽️','⚖️','🔥','🥔','🥩','🥑','🌾','💧','🧐','📌'];
-var A=['#A5E063','#A5E063','#FFB03A','#FF6B4A','#A5E063','#FF6B4A','#FFB03A','#A5E063','#54C8F0','#EE7FB8','#6FE3A5'];
-var cur=0,seen={},menuOpen=false,menuTimer=null,btnMenu=null,ts=null;
-function pad(n){return (n<10?'0':'')+n}
-function title(i){return T[i]||('Глава '+(i+1))}
-function renderMenu(){
-var list=$('menuList');if(!list)return;
-list.innerHTML='';
-for(var i=0;i<N;i++)(function(i){
-var b=document.createElement('button');
-b.type='button';b.className='m-item'+(i===cur?' cur':'');
-b.style.setProperty('--mc',A[i]||'#A5E063');
-b.innerHTML='<span class="num">'+pad(i+1)+'</span><span class="em">'+(E[i]||'📄')+'</span><span class="tt">'+title(i)+'<span class="sb">'+(S[i]||'')+'</span></span><span class="st'+(seen[i]&&i!==cur?' done':'')+'">'+(i===cur?'сейчас':(seen[i]?'✓':''))+'</span>';
-b.addEventListener('click',function(){go(i);closeMenu()});
-list.appendChild(b);
-})(i);
-var mp=$('menuProgress');if(mp)mp.textContent='Глава '+(cur+1)+' из '+N;
-}
-function go(n){
-n=Math.max(0,Math.min(N-1,n));cur=n;seen[n]=true;
-for(var k=0;k<N;k++){
-var s=slides[k];
-if(k===n)s.scrollTop=0;
-s.classList.toggle('is-active',k===n);
-s.classList.toggle('before',k<n);
-s.classList.toggle('after',k>n);
-try{s.inert=k!==n}catch(_){}
-s.setAttribute('aria-hidden',k!==n?'true':'false');
-}
-document.documentElement.style.setProperty('--cur',A[n]||'#A5E063');
-var c=$('counterTop');if(c)c.textContent=pad(n+1)+' / '+N;
-var f=$('fracBottom');if(f)f.textContent=(n+1)+' / '+N;
-var t=$('slideTitle');if(t)t.textContent=title(n);
-var p=$('progressLine');if(p)p.style.width=(n/(N-1)*100)+'%';
-var bp=$('btnPrev');if(bp)bp.disabled=n===0;
-var bt=$('btnPrevTop');if(bt)bt.disabled=n===0;
-var bnt=$('btnNextTop');if(bnt)bnt.disabled=n===N-1;
-var bn=$('btnNext');if(bn)bn.classList.toggle('is-restart',n===N-1);
-var nl=$('nextLabel');if(nl)nl.textContent=n===N-1?'В начало':'Дальше';
-var dots=$('dots');
-if(dots)for(var d=0;d<dots.children.length;d++){
-dots.children[d].className='dot'+(d===n?' cur':(seen[d]?' done':''));
-if(d===n)dots.children[d].setAttribute('aria-current','true');else dots.children[d].removeAttribute('aria-current');
-}
-try{history.replaceState(null,'','#glava-'+(n+1))}catch(_){}
-renderMenu();
-var live=$('live');if(live)live.textContent='Глава '+(n+1)+' из '+N+': '+title(n);
-}
-function openMenu(){
-if(menuOpen)return;menuOpen=true;
-if(menuTimer){clearTimeout(menuTimer);menuTimer=null}
-renderMenu();
-var r=$('menuRoot');if(r){r.hidden=false;void r.offsetWidth;r.classList.add('open')}
-if(btnMenu){btnMenu.classList.add('is-open');btnMenu.setAttribute('aria-expanded','true')}
-['stage','bottombar','topnav'].forEach(function(id){var x=$(id);if(x){try{x.inert=true}catch(_){}}});
-var mc=$('menuClose');if(mc)mc.focus();
-}
-function closeMenu(){
-if(!menuOpen)return;menuOpen=false;
-var r=$('menuRoot');if(r)r.classList.remove('open');
-if(btnMenu){btnMenu.classList.remove('is-open');btnMenu.setAttribute('aria-expanded','false')}
-['stage','bottombar','topnav'].forEach(function(id){var x=$(id);if(x){try{x.inert=false}catch(_){}}});
-menuTimer=setTimeout(function(){var r=$('menuRoot');if(r)r.hidden=true;menuTimer=null},480);
-if(btnMenu)btnMenu.focus();
-}
-function rebind(id,fn){var b=$(id);if(!b)return null;var c=b.cloneNode(true);b.parentNode.replaceChild(c,b);c.addEventListener('click',fn);return c}
-rebind('btnPrev',function(){go(cur-1)});
-rebind('btnPrevTop',function(){go(cur-1)});
-rebind('btnNextTop',function(){go(cur+1)});
-rebind('btnNext',function(){cur===N-1?go(0):go(cur+1)});
-rebind('btnStart',function(){go(1)});
-rebind('btnRestart',function(){go(0)});
-btnMenu=rebind('btnMenu',function(){menuOpen?closeMenu():openMenu()});
-rebind('menuClose',closeMenu);
-var scrim=$('menuScrim');if(scrim)scrim.addEventListener('click',closeMenu);
-var dotsBox=$('dots');
-if(dotsBox){
-dotsBox.innerHTML='';
-for(var i=0;i<N;i++)(function(i){
-var b=document.createElement('button');
-b.type='button';b.className='dot';b.title=(i+1)+'. '+title(i);
-b.setAttribute('aria-label','Глава '+(i+1)+': '+title(i));
-b.addEventListener('click',function(){go(i)});
-dotsBox.appendChild(b);
-})(i);
-}
-var panel=$('menuPanel');
-if(panel)panel.addEventListener('keydown',function(e){
-if(e.key!=='Tab')return;
-var f=[].filter.call(panel.querySelectorAll('button'),function(b){return !b.disabled});
-if(!f.length)return;
-var first=f[0],last=f[f.length-1];
-if(e.shiftKey&&document.activeElement===first){e.preventDefault();last.focus()}
-else if(!e.shiftKey&&document.activeElement===last){e.preventDefault();first.focus()}
-});
-document.addEventListener('keydown',function(e){
-if(e.key==='Escape'&&menuOpen){e.preventDefault();e.stopImmediatePropagation();closeMenu();return}
-if(menuOpen)return;
-var t=e.target;
-if(t&&/^(INPUT|SELECT|TEXTAREA)$/.test(t.tagName))return;
-var hit=true;
-if(e.key==='ArrowRight'||e.key==='PageDown')go(cur+1);
-else if(e.key==='ArrowLeft'||e.key==='PageUp')go(cur-1);
-else if(e.key==='Home')go(0);
-else if(e.key==='End')go(N-1);
-else hit=false;
-if(hit){e.preventDefault();e.stopImmediatePropagation()}
-},true);
-var stage=$('stage');
-if(stage){
-stage.addEventListener('touchstart',function(e){
-if(menuOpen||e.touches.length>1){ts=null;return}
-if(e.target.closest('input,button,a,select,.no-swipe')){ts=null;return}
-ts={x:e.touches[0].clientX,y:e.touches[0].clientY,t:Date.now()};
-},{passive:true});
-stage.addEventListener('touchend',function(e){
-if(!ts)return;
-var dx=e.changedTouches[0].clientX-ts.x,dy=e.changedTouches[0].clientY-ts.y,dt=Date.now()-ts.t;ts=null;
-if(dt<650&&Math.abs(dx)>64&&Math.abs(dy)<80){dx<0?go(cur+1):go(cur-1)}
-},{passive:true});
-}
-window.addEventListener('hashchange',function(){
-var m=location.hash.match(/glava-(\d+)/);
-if(m){var n=Math.max(0,Math.min(N-1,+m[1]-1));if(n!==cur)go(n)}
-});
-var m0=location.hash.match(/glava-(\d+)/);
-go(m0?Math.max(0,Math.min(N-1,+m0[1]-1)):0);
-var ban=document.createElement('div');
-ban.style.cssText='position:fixed;left:12px;right:12px;bottom:84px;z-index:95;display:flex;gap:10px;align-items:flex-start;background:#2B1218;border:1px solid #FF5A6E;color:#F2EAD9;padding:10px 12px;border-radius:12px;font:12.5px/1.45 "Golos Text",sans-serif;box-shadow:0 10px 30px rgba(0,0,0,.4)';
-var msg=document.createElement('span');
-msg.textContent=errs.length?('Основной скрипт гида не запустился: '+errs[0]+'. Листание и меню работают в резервном режиме.'):'Основной скрипт гида не выполнился. Листание и меню работают в резервном режиме.';
-var x=document.createElement('button');
-x.type='button';x.textContent='✕';x.setAttribute('aria-label','Скрыть сообщение');
-x.style.cssText='margin-left:auto;flex:none;width:24px;height:24px;border-radius:50%;border:1px solid rgba(242,234,217,.3);background:none;color:#F2EAD9;cursor:pointer;line-height:1';
-x.addEventListener('click',function(){ban.remove()});
-ban.appendChild(msg);ban.appendChild(x);
-document.body.appendChild(ban);
-},400);
-}
-if(document.readyState==='loading'){document.addEventListener('DOMContentLoaded',start)}else{start()}
-})();
-</script>
 <div class="bg" aria-hidden="true">
   <div class="blob b1"></div><div class="blob b2"></div><div class="blob b3"></div><div class="blob b4"></div>
 </div>
@@ -675,7 +462,6 @@ if(document.readyState==='loading'){document.addEventListener('DOMContentLoaded'
 
 <div class="app boot" id="app">
 
-  <!-- ВЕРХНЯЯ ПАНЕЛЬ -->
   <header class="topbar">
     <div class="brand">
       <span class="brand-ico" aria-hidden="true">
@@ -687,7 +473,7 @@ if(document.readyState==='loading'){document.addEventListener('DOMContentLoaded'
       <button class="icon-btn" id="btnPrevTop" type="button" aria-label="Предыдущая глава">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M15 6l-6 6 6 6"/></svg>
       </button>
-      <span class="counter" id="counterTop">01 / 11</span>
+      <span class="counter" id="counterTop">01 / 12</span>
       <button class="icon-btn" id="btnNextTop" type="button" aria-label="Следующая глава">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l6 6-6 6"/></svg>
       </button>
@@ -697,7 +483,6 @@ if(document.readyState==='loading'){document.addEventListener('DOMContentLoaded'
     </button>
   </header>
 
-  <!-- СЦЕНА -->
   <main class="stage" id="stage">
 
     <!-- ===== 0 · ПРИВЕТСТВИЕ ===== -->
@@ -708,11 +493,11 @@ if(document.readyState==='loading'){document.addEventListener('DOMContentLoaded'
           <div>
             <div class="kicker" data-reveal style="--d:0">Врачебный гид · без диет-догм</div>
             <h1 data-reveal style="--d:1">Смотрим на еду<br><span class="grad">с разных сторон</span></h1>
-            <p class="lead" data-reveal style="--d:2">Один и тот же бутерброд можно оценить как калории, как сытость, как строительный материал и как удовольствие. Здесь — <b>шесть углов зрения</b>, живые калькуляторы и честная наука без запугивания. Листайте, двигайте ползунки и собирайте свою норму белка.</p>
+            <p class="lead" data-reveal style="--d:2">Один и тот же бутерброд можно оценить как калории, как сытость, как строительный материал и как удовольствие. Здесь — <b>шесть углов зрения</b>, живые калькуляторы, словарь терминов и честная наука без запугивания.</p>
             <div class="hero-meta" data-reveal style="--d:3">
-              <span class="meta-chip">📖 11 глав · ~10 минут</span>
-              <span class="meta-chip">🎛 9 интерактивов</span>
-              <span class="meta-chip">🧮 калькулятор нормы белка</span>
+              <span class="meta-chip">📖 12 глав · ~12 минут</span>
+              <span class="meta-chip">🎛 8 интерактивов</span>
+              <span class="meta-chip">📚 словарь терминов</span>
             </div>
             <div class="hero-cta" data-reveal style="--d:4">
               <button class="btn btn-big" id="btnStart" type="button">Начать знакомство
@@ -721,8 +506,8 @@ if(document.readyState==='loading'){document.addEventListener('DOMContentLoaded'
               <span class="hero-hint"><kbd>←</kbd> <kbd>→</kbd> — листать · свайп на телефоне · «Меню» — все главы</span>
             </div>
           </div>
-          <div class="hero-vis layer" id="heroVis" data-reveal style="--d:2" aria-hidden="true">
-            <svg class="hero-plate layer" viewBox="0 0 220 220">
+          <div class="hero-vis" id="heroVis" data-reveal style="--d:2" aria-hidden="true">
+            <svg class="hero-plate" viewBox="0 0 220 220">
               <circle class="spin" cx="110" cy="110" r="104" fill="none" stroke="rgba(242,234,217,.14)" stroke-width="1" stroke-dasharray="3 8"/>
               <g transform="rotate(-90 110 110)">
                 <circle class="plate-arc" cx="110" cy="110" r="84" fill="none" stroke="#A5E063" stroke-width="26" style="--da:256 272;stroke-dashoffset:-268"/>
@@ -733,10 +518,10 @@ if(document.readyState==='loading'){document.addEventListener('DOMContentLoaded'
               <text x="110" y="104" text-anchor="middle" font-size="34">🍽️</text>
               <text x="110" y="132" text-anchor="middle" fill="rgba(242,234,217,.6)" font-size="11" font-family="Golos Text,sans-serif">тарелка баланса</text>
             </svg>
-            <div class="fbadge fb1 layer"><span class="e">🥦</span><span>½ тарелки<small>овощи и фрукты</small></span></div>
-            <div class="fbadge fb2 layer"><span class="e">🥩</span><span>белок · 4 ккал/г<small>сытость ★★★</small></span></div>
-            <div class="fbadge fb3 layer"><span class="e">🍚</span><span>углеводы · 4 ккал/г<small>скорость бывает разной</small></span></div>
-            <div class="fbadge fb4 layer"><span class="e">🥑</span><span>жиры · 9 ккал/г<small>плотная энергия</small></span></div>
+            <div class="fbadge fb1"><span class="e">🥦</span><span>½ тарелки<small>овощи и фрукты</small></span></div>
+            <div class="fbadge fb2"><span class="e">🥩</span><span>белок · 4 ккал/г<small>сытость ★★★</small></span></div>
+            <div class="fbadge fb3"><span class="e">🍚</span><span>углеводы · 4 ккал/г<small>скорость бывает разной</small></span></div>
+            <div class="fbadge fb4"><span class="e">🥑</span><span>жиры · 9 ккал/г<small>плотная энергия</small></span></div>
           </div>
         </div>
         <div class="ticker" data-reveal style="--d:5" aria-hidden="true">
@@ -753,22 +538,22 @@ if(document.readyState==='loading'){document.addEventListener('DOMContentLoaded'
         <h2 data-reveal style="--d:1">Из чего состоит <em>тарелка</em></h2>
         <p class="lead" data-reveal style="--d:2">Всё, что мы едим, распадается на три больших группы с энергией и «служебный персонал» без калорий. Нажмите на карточку, чтобы перевернуть её и посмотреть, кто за что отвечает.</p>
         <div class="cards3" data-reveal style="--d:3">
-          <button class="flip" type="button" style="--fc:#FF6B4A" aria-pressed="false" aria-label="Карточка «Белки»: нажмите, чтобы перевернуть">
+          <button class="flip" type="button" style="--fc:#FF6B4A" aria-pressed="false" aria-label="Карточка «Белки»">
             <div class="flip-in">
               <div class="face front"><span class="e">🥩</span><span class="nm">Белки</span><span class="kc">4 <small>ккал/г</small></span><span class="tl">Строители и ремонтная бригада: мышцы, ферменты, иммунитет, транспорт.</span><span class="hint">↻ нажмите, чтобы перевернуть</span></div>
-              <div class="face back"><h4>Зачем нужны</h4><ul><li>Материал для мышц, кожи, ферментов и антител</li><li>Самые сытные из трёх — дольше держат аппетит</li><li>Дорогие в «обслуживании»: до 30% калорий сгорает при переваривании</li></ul><h4>Где искать</h4><div class="src"><i>🍗 птица</i><i>🐟 рыба</i><i>🥚 яйца</i><i>🥛 творог</i><i>🍲 бобовые</i></div><div class="min">Нижняя планка: <b>0,8 г/кг</b> — это минимум, а не оптимум.</div></div>
+              <div class="face back"><h4>Зачем нужны</h4><ul><li>Материал для мышц, кожи, ферментов и антител</li><li>Самые сытные из трёх — дольше держат аппетит</li><li>20–30% калорий сгорает при переваривании (TEF)</li></ul><h4>Где искать</h4><div class="src"><i>🍗 птица</i><i>🐟 рыба</i><i>🥚 яйца</i><i>🥛 творог</i><i>🍲 бобовые</i></div><div class="min">Нижняя планка: <b>0,8 г/кг</b> — это минимум, а не оптимум.</div></div>
             </div>
           </button>
-          <button class="flip" type="button" style="--fc:#FFB03A" aria-pressed="false" aria-label="Карточка «Жиры»: нажмите, чтобы перевернуть">
+          <button class="flip" type="button" style="--fc:#FFB03A" aria-pressed="false" aria-label="Карточка «Жиры»">
             <div class="flip-in">
               <div class="face front"><span class="e">🥑</span><span class="nm">Жиры</span><span class="kc">9 <small>ккал/г</small></span><span class="tl">Инфраструктура: мембраны, гормоны, усвоение витаминов A, D, E, K.</span><span class="hint">↻ нажмите, чтобы перевернуть</span></div>
-              <div class="face back"><h4>Зачем нужны</h4><ul><li>Каркас клеточных мембран и сырьё для гормонов</li><li>Переносят жирорастворимые витамины</li><li>Самая плотная энергия: легко перебрать калорий незаметно</li></ul><h4>Где искать</h4><div class="src"><i>🫒 масла</i><i>🐟 жирная рыба</i><i>🥜 орехи</i><i>🥑 авокадо</i></div><div class="min">Важно не «меньше жира», а <b>качество жира</b> — об этом глава 6.</div></div>
+              <div class="face back"><h4>Зачем нужны</h4><ul><li>Каркас клеточных мембран и сырьё для гормонов</li><li>Переносят жирорастворимые витамины</li><li>Самая плотная энергия: легко перебрать калорий незаметно</li></ul><h4>Где искать</h4><div class="src"><i>🫒 масла</i><i>🐟 жирная рыба</i><i>🥜 орехи</i><i>🥑 авокадо</i></div><div class="min">Важно не «меньше жира», а <b>качество жира</b> — глава 6.</div></div>
             </div>
           </button>
-          <button class="flip" type="button" style="--fc:#A5E063" aria-pressed="false" aria-label="Карточка «Углеводы»: нажмите, чтобы перевернуть">
+          <button class="flip" type="button" style="--fc:#A5E063" aria-pressed="false" aria-label="Карточка «Углеводы»">
             <div class="flip-in">
               <div class="face front"><span class="e">🌾</span><span class="nm">Углеводы</span><span class="kc">4 <small>ккал/г</small></span><span class="tl">Быстрое и удобное топливо — особенно для мозга и активных мышц.</span><span class="hint">↻ нажмите, чтобы перевернуть</span></div>
-              <div class="face back"><h4>Зачем нужны</h4><ul><li>Основное топливо для мозга и интенсивной работы</li><li>Бывают «быстрые» и «медленные» — решает качество</li><li>Цельные источники приносят клетчатку и витамины группы B</li></ul><h4>Где искать</h4><div class="src"><i>🥣 крупы</i><i>🍞 цельный хлеб</i><i>🍲 бобовые</i><i>🍎 фрукты</i></div><div class="min">Демонизировать не надо: <b>сахар и рафинация</b> — вот где собака зарыта.</div></div>
+              <div class="face back"><h4>Зачем нужны</h4><ul><li>Основное топливо для мозга и интенсивной работы</li><li>Бывают «быстрые» и «медленные» — решает качество (ГИ)</li><li>Цельные источники приносят клетчатку и витамины группы B</li></ul><h4>Где искать</h4><div class="src"><i>🥣 крупы</i><i>🍞 цельный хлеб</i><i>🍲 бобовые</i><i>🍎 фрукты</i></div><div class="min">Демонизировать не надо: <b>сахар и рафинация</b> — вот где собака зарыта.</div></div>
             </div>
           </button>
         </div>
@@ -807,7 +592,7 @@ if(document.readyState==='loading'){document.addEventListener('DOMContentLoaded'
         <div class="ghost" aria-hidden="true">04</div>
         <div class="kicker" data-reveal style="--d:0">Взгляд №2 · Термический эффект</div>
         <h2 data-reveal style="--d:1">Часть калорий <em>сгорает при переваривании</em></h2>
-        <p class="lead" data-reveal style="--d:2">Организм тратит энергию, чтобы разобрать еду на детали. Это называется термическим эффектом пищи (TEF). У белка он самый большой — <b>20–30%</b>, у углеводов 5–10%, у жира всего 0–3%. Соберите приём пищи и посмотрите на «налог» вживую.</p>
+        <p class="lead" data-reveal style="--d:2">Организм тратит энергию, чтобы разобрать еду на детали. Это <b>TEF</b> (термический эффект пищи). У белка он самый большой — <b>20–30%</b>, у углеводов 5–10%, у жира 0–3%. Соберите приём пищи и посмотрите на «налог» вживую.</p>
         <div class="grid2">
           <div class="panel no-swipe" data-reveal style="--d:3">
             <h3>Соберите приём пищи</h3>
@@ -834,26 +619,24 @@ if(document.readyState==='loading'){document.addEventListener('DOMContentLoaded'
             <div class="tef-bar" aria-hidden="true"><div class="net" id="barNet" style="width:87%"></div><div class="burn" id="barBurn" style="width:13%"></div></div>
             <div class="tef-legend"><span class="dotleg"><i style="background:var(--leaf)"></i>доступно организму</span><span class="dotleg"><i style="background:linear-gradient(90deg,var(--coral),var(--amber))"></i>ушло на переваривание</span></div>
             <div id="tefRows"></div>
-            <p class="note">В расчёте — средние значения: <b>25% / 7,5% / 2%</b>. На смешанном рационе TEF ≈ 10% суточных калорий. Это приятный бонус белка, но <b>не «лайфхак похудения»</b>: съеденное всё равно решает больше, чем сэкономленное.</p>
+            <p class="note">В расчёте — средние значения диапазонов: <b>25% / 7,5% / 2%</b>. На смешанном рационе TEF ≈ 10% суточных калорий. Это приятный бонус белка, но <b>не «лайфхак похудения»</b>: съеденное всё равно решает больше, чем сэкономленное.</p>
           </div>
         </div>
       </div>
     </section>
-
     <!-- ===== 4 · СЫТОСТЬ ===== -->
     <section class="slide" style="--acc:#A5E063" aria-label="Индекс сытости">
       <div class="slide-inner">
         <div class="ghost" aria-hidden="true">05</div>
         <div class="kicker" data-reveal style="--d:0">Взгляд №3 · Насыщение</div>
         <h2 data-reveal style="--d:1">Сытость — <em>не про силу воли</em></h2>
-        <p class="lead" data-reveal style="--d:2">В известном исследовании люди ели порции разных продуктов <b>по 240 ккал</b> и два часа отмечали сытость. Белый хлеб приняли за 100%. Разброс оказался огромным. Выберите <b>два продукта</b> в списке, чтобы сравнить их между собой.</p>
+        <p class="lead" data-reveal style="--d:2">В известном исследовании люди ели порции разных продуктов <b>по 240 ккал</b> и два часа отмечали сытость. Белый хлеб приняли за 100%. Разброс оказался огромным. Выберите <b>два продукта</b> в списке — и сравните не только индекс, но и состав порции.</p>
         <div class="sat-wrap">
           <div class="panel no-swipe" data-reveal style="--d:3">
             <div class="sat-legend">
               <span class="dotleg"><i style="background:#FF6B4A"></i>белковые</span>
               <span class="dotleg"><i style="background:#A5E063"></i>растительные</span>
               <span class="dotleg"><i style="background:#FFB03A"></i>зерновые</span>
-              <span class="dotleg"><i style="background:#54C8F0"></i>молочные</span>
               <span class="dotleg"><i style="background:#EE7FB8"></i>сладкое</span>
             </div>
             <div id="satChart"></div>
@@ -863,13 +646,13 @@ if(document.readyState==='loading'){document.addEventListener('DOMContentLoaded'
             <h3>Сравнение</h3>
             <div id="cmpSlots"></div>
             <div class="cmp-ratio" id="cmpRatio"></div>
-            <p class="note">Что двигает сытость: <b>Б</b> — белок, <b>К</b> — клетчатка, <b>В</b> — вода, <b>О</b> — объём порции. Точки — качественная оценка «сколько этого фактора в продукте», от · до ●●●.</p>
+            <p class="note">Что двигает сытость: <b>Б</b> — белок, <b>К</b> — клетчатка, <b>В</b> — вода, <b>О</b> — объём порции. Точки — качественная оценка «сколько этого фактора в продукте», от · до ●●●. Состав порции — ориентировочный, на 240 ккал.</p>
           </div>
         </div>
       </div>
     </section>
 
-    <!-- ===== 5 · БЕЛОК + КАЛЬКУЛЯТОР ===== -->
+    <!-- ===== 5 · БЕЛОК ===== -->
     <section class="slide" style="--acc:#FF6B4A" aria-label="Калькулятор нормы белка">
       <div class="slide-inner">
         <div class="ghost" aria-hidden="true">06</div>
@@ -887,13 +670,10 @@ if(document.readyState==='loading'){document.addEventListener('DOMContentLoaded'
               <div class="ctl-row"><label for="hRange">Рост</label><span class="ctl-val"><span id="hVal">176</span> <small>см</small></span></div>
               <input type="range" id="hRange" min="140" max="210" step="1" value="176" aria-label="Рост, сантиметры">
             </div>
-            <div class="two-ctl" style="margin-bottom:14px">
-              <div><div class="ctl-row"><span class="ctl-name">Пол</span></div>
-                <div class="seg" id="segSex"><button type="button" data-v="m" aria-pressed="true">Мужской</button><button type="button" data-v="f" aria-pressed="false">Женский</button></div>
-              </div>
-              <div><div class="ctl-row"><span class="ctl-name">Возраст</span></div>
-                <div class="stepper"><button type="button" id="ageMinus" aria-label="Уменьшить возраст">−</button><b id="ageVal">35</b><button type="button" id="agePlus" aria-label="Увеличить возраст">+</button></div>
-              </div>
+            <div class="ctl" style="margin-bottom:14px">
+              <div class="ctl-row"><span class="ctl-name">Возраст</span></div>
+              <div class="stepper"><button type="button" id="ageMinus" aria-label="Уменьшить возраст">−</button><b id="ageVal">35</b><button type="button" id="agePlus" aria-label="Увеличить возраст">+</button></div>
+              <p class="age-hint" id="ageHint">После 65 лет нижняя планка белка выше — это профилактика саркопении.</p>
             </div>
             <div class="ctl">
               <div class="ctl-row"><span class="ctl-name">Активность</span></div>
@@ -951,7 +731,6 @@ if(document.readyState==='loading'){document.addEventListener('DOMContentLoaded'
         </div>
       </div>
     </section>
-
     <!-- ===== 7 · УГЛЕВОДЫ И КЛЕТЧАТКА ===== -->
     <section class="slide" style="--acc:#A5E063" aria-label="Углеводы и клетчатка">
       <div class="slide-inner">
@@ -959,8 +738,14 @@ if(document.readyState==='loading'){document.addEventListener('DOMContentLoaded'
         <div class="kicker" data-reveal style="--d:0">Взгляд №6 · Скорость</div>
         <h2 data-reveal style="--d:1">Углеводы: <em>скорость и клетчатка</em></h2>
         <p class="lead" data-reveal style="--d:2">Одинаковые 50 г углеводов могут прийти в кровь «взрывом» или спокойной волной. Включайте продукты на графике и сравните. А ниже — соберите дневную норму клетчатки: большинство людей едят 12–15 г вместо <b>25–35 г</b>.</p>
+
+        <div class="panel" data-reveal style="--d:3" style="margin-bottom:14px">
+          <p style="font-size:13.5px;color:var(--dim);margin:0 0 8px"><b style="color:var(--cream)">ГИ (гликемический индекс)</b> — насколько быстро продукт с 50 г доступных углеводов повышает глюкозу крови по сравнению с эталоном (глюкоза или белый хлеб = 100). Это <b>качество</b> углеводов.</p>
+          <p style="font-size:13.5px;color:var(--dim);margin:0"><b style="color:var(--cream)">ГН (гликемическая нагрузка)</b> — ГИ × количество углеводов в реальной порции / 100. Это <b>качество × количество</b>. Арбуз с высоким ГИ, но маленькой порцией даёт низкую ГН; батончик с низким ГИ, но съеденный пачкой — высокую.</p>
+        </div>
+
         <div class="gi-grid">
-          <div class="panel no-swipe" data-reveal style="--d:3">
+          <div class="panel no-swipe" data-reveal style="--d:4">
             <div class="gi-chips" id="giChips">
               <button class="chip" type="button" data-gi="bread" aria-pressed="true" style="--acc:#FF6B4A">🍞 Белый хлеб · ГИ ≈ 75</button>
               <button class="chip" type="button" data-gi="buck" aria-pressed="false" style="--acc:#FFB03A">🥣 Гречка · ГИ ≈ 55</button>
@@ -989,9 +774,9 @@ if(document.readyState==='loading'){document.addEventListener('DOMContentLoaded'
               </g>
             </svg>
             <div id="giEmpty">Включите хотя бы один продукт, чтобы увидеть кривую.</div>
-            <p class="note">ГИ — не приговор: на реальную реакцию влияют <b>размер порции и сочетание</b> с белком, жирами и клетчаткой.</p>
+            <p class="note">ГИ — не приговор: на реальную реакцию влияют <b>размер порции и сочетание</b> с белком, жирами и клетчаткой. EFSA отмечает, что роль ГИ/ГН в профилактике заболеваний пока не окончательна — это ориентир, а не диагноз.</p>
           </div>
-          <div class="panel" data-reveal style="--d:4">
+          <div class="panel" data-reveal style="--d:5">
             <h3>Что сглаживает пик</h3>
             <div class="smooth-list">
               <div class="smooth"><span class="e">🥩</span><span><b>Белок рядом.</b> Хлеб с яйцом или творогом даёт более пологую кривую, чем хлеб соло.</span></div>
@@ -1002,17 +787,17 @@ if(document.readyState==='loading'){document.addEventListener('DOMContentLoaded'
             </div>
           </div>
         </div>
-        <div class="panel no-swipe" data-reveal style="--d:5" id="fiberBuilder"></div>
+        <div class="panel no-swipe" data-reveal style="--d:6" id="fiberBuilder"></div>
       </div>
     </section>
 
-    <!-- ===== 8 · ВОДА И МИКРОНУТРИЕНТЫ ===== -->
-    <section class="slide" style="--acc:#54C8F0" aria-label="Вода и микронутриенты">
+    <!-- ===== 8 · ВОДА ===== -->
+    <section class="slide" style="--acc:#54C8F0" aria-label="Вода">
       <div class="slide-inner">
         <div class="ghost" aria-hidden="true">09</div>
         <div class="kicker" data-reveal style="--d:0">Невидимый фундамент</div>
-        <h2 data-reveal style="--d:1">Вода и <em>микронутриенты</em></h2>
-        <p class="lead" data-reveal style="--d:2">Калорий не дают, но без них вся стройка встаёт. Начнём с простого ориентира по воде, а потом — шесть нутриентов, за которыми в России стоит следить внимательнее.</p>
+        <h2 data-reveal style="--d:1">Вода: <em>простой ориентир</em></h2>
+        <p class="lead" data-reveal style="--d:2">Калорий не даёт, но без неё не работает ничего. Начнём с простого ориентира — и не будем превращать его в приказ пить через силу.</p>
         <div class="panel no-swipe water-grid" data-reveal style="--d:3;--acc:#54C8F0">
           <div>
             <div class="ctl" style="--rc:#54C8F0;margin-bottom:8px">
@@ -1029,11 +814,9 @@ if(document.readyState==='loading'){document.addEventListener('DOMContentLoaded'
               <span class="wnote">🚰 ориентир — жажда и светлая моча</span>
               <span class="wnote">⚕️ при сердечной и почечной недостаточности режим — с врачом</span>
             </div>
-            <p class="note">Ориентир ~30 мл/кг суммарной жидкости (EFSA: около 2,0–2,5 л/день для взрослых, включая воду в пище). Это не приказ выпивать через силу.</p>
+            <p class="note">Ориентир ~30 мл/кг суммарной жидкости (EFSA: около 2,0–2,5 л/день для взрослых, включая воду в пище; рекомендация действует). Это не приказ выпивать через силу.</p>
           </div>
         </div>
-        <div class="micro-grid" id="microGrid" data-reveal style="--d:4"></div>
-        <p class="note" data-reveal style="--d:5">Анализы — <b>по показаниям</b>, а не «панель на всё подряд». Добавки — инструмент точечный: сначала еда и дефицит, подтверждённый врачом.</p>
       </div>
     </section>
 
@@ -1088,7 +871,7 @@ if(document.readyState==='loading'){document.addEventListener('DOMContentLoaded'
         <div class="sum-actions" data-reveal style="--d:5">
           <button class="btn btn-acc" id="btnDownload" type="button">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v11m0 0l4-4m-4 4l-4-4M5 20h14"/></svg>
-            Скачать шпаргалку с вашими расчётами
+            Скачать шпаргалку с вашими расчётами (PDF)
           </button>
           <button class="btn" id="btnRestart" type="button">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 12a8 8 0 1 1-2.34-5.66"/><path d="M20 4v4h-4"/></svg>
@@ -1099,18 +882,46 @@ if(document.readyState==='loading'){document.addEventListener('DOMContentLoaded'
           <b>На чём это основано</b>
           <ol>
             <li>Holt S.H. et al. A satiety index of common foods. Eur J Clin Nutr, 1995.</li>
-            <li>ВОЗ. Healthy diet: НЖК &lt;10% и свободные сахара &lt;10% калорийности (обновление 2023).</li>
+            <li>WHO. Saturated fatty acid and trans-fatty acid intake for adults and children, 2023.</li>
             <li>Bauer J. et al. PROT-AGE Study Group: белок у пожилых. J Am Med Dir Assoc, 2013.</li>
             <li>Morton R.W. et al. Метаанализ белка и мышечной массы. Br J Sports Med, 2018.</li>
-            <li>EFSA. Dietary Reference Values for water, 2010; RDA (IOM) — 0,8 г/кг как минимум для взрослых.</li>
+            <li>EFSA. Dietary Reference Values for water, 2010 (действует).</li>
+            <li>EFSA. Dietary Reference Values for carbohydrates and dietary fibre, 2010 (действует).</li>
+            <li>RDA (IOM): 0,8 г/кг белка — минимум для взрослых.</li>
           </ol>
           <div class="disclaimer">Материал носит образовательный характер и не заменяет очную консультацию. При хронических заболеваниях норму белка, воды и любые добавки обсуждайте со своим врачом.</div>
         </div>
       </div>
     </section>
 
-  </main>
+    <!-- ===== 11 · СЛОВАРЬ ===== -->
+    <section class="slide" style="--acc:#54C8F0" aria-label="Словарь терминов">
+      <div class="slide-inner">
+        <div class="ghost" aria-hidden="true">12</div>
+        <div class="kicker" data-reveal style="--d:0">Справочник</div>
+        <h2 data-reveal style="--d:1">Словарь <em>терминов</em></h2>
+        <p class="lead" data-reveal style="--d:2">Все аббревиатуры и определения из гида — в одном месте. Можно возвращаться сюда, если что-то забылось.</p>
+        <div class="dict-grid" data-reveal style="--d:3">
+          <div class="dict-item"><dl><dt>БЖУ</dt><dd><b>Белки, жиры, углеводы.</b> Три макронутриента, которые дают организму энергию: 4, 9 и 4 ккал на грамм соответственно.</dd></dl></div>
+          <div class="dict-item"><dl><dt>TEF</dt><dd><b>Термический эффект пищи.</b> Доля калорий, которую организм тратит на переваривание. Белок 20–30%, углеводы 5–10%, жиры 0–3%.</dd></dl></div>
+          <div class="dict-item"><dl><dt>ГИ</dt><dd><b>Гликемический индекс.</b> Насколько быстро продукт с 50 г углеводов повышает глюкозу крови по сравнению с эталоном (100). Это качество углеводов.</dd></dl></div>
+          <div class="dict-item"><dl><dt>ГН</dt><dd><b>Гликемическая нагрузка.</b> ГИ × количество углеводов в реальной порции / 100. Показывает и качество, и количество.</dd></dl></div>
+          <div class="dict-item"><dl><dt>НЖК</dt><dd><b>Насыщенные жирные кислоты.</b> «Твёрдые» жиры (масло, сыр, кокос). ВОЗ: <b>менее 10%</b> калорийности рациона.</dd></dl></div>
+          <div class="dict-item"><dl><dt>МНЖК</dt><dd><b>Мононенасыщенные жирные кислоты.</b> Оливковое масло, авокадо, орехи. Хорошая основа рациона.</dd></dl></div>
+          <div class="dict-item"><dl><dt>ПНЖК</dt><dd><b>Полиненасыщенные жирные кислоты.</b> Омега-3 и омега-6. Часть из них незаменима — организм не синтезирует их сам.</dd></dl></div>
+          <div class="dict-item"><dl><dt>EPA / DHA</dt><dd><b>Эйкозапентаеновая и докозагексаеновая кислоты.</b> Омега-3 из жирной рыбы. Нужны для сердца, сосудов и мозга.</dd></dl></div>
+          <div class="dict-item"><dl><dt>ХБП</dt><dd><b>Хроническая болезнь почек.</b> При тяжёлой ХБП количество белка ограничивают — это решение врача, а не калькулятора.</dd></dl></div>
+          <div class="dict-item"><dl><dt>ИМТ</dt><dd><b>Индекс массы тела.</b> Вес (кг) / рост² (м²). Ориентир, а не диагноз. Норма 18,5–24,9; 25–29,9 — избыток; ≥30 — ожирение.</dd></dl></div>
+          <div class="dict-item"><dl><dt>Саркопения</dt><dd><b>Возрастная потеря мышечной массы.</b> После 65 лет белок в рационе помогает её тормозить.</dd></dl></div>
+          <div class="dict-item"><dl><dt>EFSA</dt><dd><b>Европейское агентство по безопасности продуктов питания.</b> Устанавливает нормы потребления (DRV) для ЕС.</dd></dl></div>
+          <div class="dict-item"><dl><dt>ВОЗ / WHO</dt><dd><b>Всемирная организация здравоохранения.</b> Глобальные рекомендации по питанию и профилактике заболеваний.</dd></dl></div>
+          <div class="dict-item"><dl><dt>RDA</dt><dd><b>Recommended Dietary Allowance.</b> Рекомендуемая суточная норма потребления. Для белка — 0,8 г/кг как минимум для взрослых.</dd></dl></div>
+        </div>
+        <p class="note" data-reveal style="--d:4">Если встретили в гиде незнакомое слово — вернитесь сюда через «Меню» → «Словарь терминов».</p>
+      </div>
+    </section>
 
+  </main>
   <!-- НИЖНЯЯ ПАНЕЛЬ -->
   <footer class="bottombar" id="bottombar">
     <div id="progressLine" aria-hidden="true"></div>
@@ -1121,7 +932,7 @@ if(document.readyState==='loading'){document.addEventListener('DOMContentLoaded'
     <div class="nav-center">
       <span id="slideTitle">Приветствие</span>
       <div class="dots" id="dots" role="tablist" aria-label="Главы"></div>
-      <span id="fracBottom">1 / 11</span>
+      <span id="fracBottom">1 / 12</span>
     </div>
     <button class="btn btn-acc" id="btnNext" type="button">
       <span id="nextLabel">Дальше</span>
@@ -1146,608 +957,1081 @@ if(document.readyState==='loading'){document.addEventListener('DOMContentLoaded'
   </div>
 </div>
 
+<!-- PDF-ШАБЛОН (виден только при печати) -->
+<div class="pdf-sheet" id="pdfSheet" aria-hidden="true"></div>
+
 <div class="sr" aria-live="polite" id="live"></div>
 <div id="fx" aria-hidden="true"></div>
 <noscript><div style="position:fixed;inset:0;z-index:99;background:#081F18;color:#F2EAD9;display:grid;place-items:center;padding:30px;text-align:center;font-family:sans-serif">Для интерактивного гида нужен включённый JavaScript.</div></noscript>
+
 <script>
+/* ============================================================
+   ГЛАВНЫЙ СКРИПТ ГИДА
+   ============================================================ */
 (function(){
 'use strict';
-/* ================= ХЕЛПЕРЫ ================= */
-var $=function(id){return document.getElementById(id)};
-var RM=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
-function clamp(v,a,b){return Math.min(b,Math.max(a,v))}
-function pad(n){return (n<10?'0':'')+n}
-function fmtInt(v){return String(Math.round(v))}
-function fmt1(v){return (Math.round(v*10)/10).toFixed(1).replace('.',',')}
-function setNum(el,v,fmt){if(!el)return;fmt=fmt||fmtInt;if(el._tw){cancelAnimationFrame(el._tw);el._tw=null}el._cur=v;el.textContent=fmt(v)}
-function tween(el,to,fmt,dur){if(!el)return;fmt=fmt||fmtInt;if(RM){setNum(el,to,fmt);return}
-  if(el._tw)cancelAnimationFrame(el._tw);
-  var from=(el._cur==null)?to:el._cur,t0=performance.now();dur=dur||450;
-  var step=function(t){var k=Math.min(1,(t-t0)/dur),e=1-Math.pow(1-k,3),v=from+(to-from)*e;
-    el._cur=v;el.textContent=fmt(v);
-    if(k<1){el._tw=requestAnimationFrame(step)}else{el._cur=to;el._tw=null}};
-  el._tw=requestAnimationFrame(step)}
-function num(el,to,fmt,anim){anim?tween(el,to,fmt):setNum(el,to,fmt)}
-function fill(inp){var p=(inp.value-inp.min)/(inp.max-inp.min)*100;inp.style.setProperty('--fill',p+'%')}
-var FX=['#A5E063','#FFB03A','#FF6B4A','#54C8F0','#EE7FB8','#6FE3A5'];
-function burst(x,y){if(RM)return;var fx=$('fx');
-  for(var i=0;i<14;i++){var s=document.createElement('span');s.className='p';
-    var a=Math.random()*Math.PI*2,d=40+Math.random()*80;
-    s.style.left=x+'px';s.style.top=y+'px';
-    s.style.setProperty('--dx',(Math.cos(a)*d)+'px');
-    s.style.setProperty('--dy',(Math.sin(a)*d-50)+'px');
-    s.style.setProperty('--rot',(Math.random()*360-180)+'deg');
-    s.style.setProperty('--dur',(0.6+Math.random()*0.4)+'s');
-    s.style.background=FX[i%FX.length];
-    fx.appendChild(s);setTimeout(function(n){return function(){n.remove()}}(s),1100)}}
 
-/* ================= ДАННЫЕ ================= */
-var CH=[
- {t:'Приветствие',s:'с чего начнём',e:'👋',acc:'#A5E063'},
- {t:'Карта нутриентов',s:'кто за что отвечает',e:'🍽️',acc:'#A5E063'},
- {t:'Энергия',s:'калории и объём еды',e:'⚖️',acc:'#FFB03A'},
- {t:'Термический эффект',s:'сколько сгорает при переваривании',e:'🔥',acc:'#FF6B4A'},
- {t:'Сытость',s:'индекс сытости продуктов',e:'🥔',acc:'#A5E063'},
- {t:'Белок',s:'калькулятор вашей нормы',e:'🥩',acc:'#FF6B4A'},
- {t:'Жиры',s:'качество вместо страха',e:'🥑',acc:'#FFB03A'},
- {t:'Углеводы и клетчатка',s:'скорость и конструктор 30 г',e:'🌾',acc:'#A5E063'},
- {t:'Вода и микронутриенты',s:'невидимый фундамент',e:'💧',acc:'#54C8F0'},
- {t:'Миф или факт?',s:'проверьте себя',e:'🧐',acc:'#EE7FB8'},
- {t:'Шпаргалка',s:'итоги и скачать',e:'📌',acc:'#6FE3A5'}
+var $ = function(id){ return document.getElementById(id); };
+var RM = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
+var clamp = function(v,a,b){ return Math.max(a, Math.min(b, v)); };
+var fmt = function(n,d){ d = d==null?1:d;
+  var m = Math.pow(10,d);
+  return (Math.round(n*m)/m).toString().replace('.', ',');
+};
+
+/* ======================= ДАННЫЕ ======================= */
+
+/* ЭНЕРГИЯ: ккал/100 г (справочные таблицы, округлено) */
+var ENERGY_FOODS = [
+  {e:'🥒', n:'Огурец',          k:15,  c:'#54C8F0'},
+  {e:'🍎', n:'Яблоко',          k:52,  c:'#A5E063'},
+  {e:'🥦', n:'Брокколи',        k:34,  c:'#A5E063'},
+  {e:'🍗', n:'Куриная грудка',  k:165, c:'#FF6B4A'},
+  {e:'🍚', n:'Рис отварной',    k:130, c:'#FFB03A'},
+  {e:'🍞', n:'Хлеб белый',      k:265, c:'#FFB03A'},
+  {e:'🧀', n:'Сыр твёрдый',     k:402, c:'#FF6B4A'},
+  {e:'🥜', n:'Орехи',           k:607, c:'#FFB03A'},
+  {e:'🫒', n:'Масло оливковое', k:884, c:'#FF6B4A'}
 ];
-var N=CH.length;
-var TICK=['🥩 <b>белок</b> · 4 ккал/г · сытость ★★★','🥑 <b>жир</b> · 9 ккал/г · плотная энергия','🌾 <b>углеводы</b> · 4 ккал/г · скорость бывает разной','🥦 <b>клетчатка</b> · ~2 ккал/г · корм для микробиоты','💧 <b>вода</b> · 0 ккал · без неё ничего не работает','🔥 <b>TEF белка</b> · до 30% калорий сгорает при переваривании','🥔 <b>картофель</b> · чемпион индекса сытости','🍷 <b>алкоголь</b> · 7 ккал/г · энергия без пользы'];
-var EFOODS=[
- {e:'🫒',n:'Оливковое масло',k:884,u:'ст. ложки',per:14},
- {e:'🍫',n:'Тёмный шоколад',k:550,u:'дольки',per:5},
- {e:'🧀',n:'Твёрдый сыр',k:400,u:'ломтики',per:20},
- {e:'🍞',n:'Хлеб',k:265,u:'ломтики',per:30},
- {e:'🍚',n:'Рис отварной',k:130,u:'порции',per:150},
- {e:'🍗',n:'Куриная грудка',k:165,u:'порции',per:120},
- {e:'🍎',n:'Яблоко',k:52,u:'штуки',per:180},
- {e:'🥒',n:'Огурцы',k:15,u:'штуки',per:100}
+
+/* СЫТОСТЬ: Holt et al., 1995 + примерный состав порции на 240 ккал */
+var SATIETY_FOODS = [
+  {e:'🥔', n:'Картофель отварной', si:323, c:'#A5E063',
+   d:{Б:1,К:2,В:3,О:3},
+   comp:{p:'~5 г', f:'~0 г', c:'~55 г', fib:'~4 г', w:'~180 г', wt:'~200 г'}},
+  {e:'🐟', n:'Рыба',               si:225, c:'#FF6B4A',
+   d:{Б:3,К:0,В:2,О:2},
+   comp:{p:'~50 г', f:'~10 г', c:'0 г', fib:'0 г', w:'~120 г', wt:'~150 г'}},
+  {e:'🥣', n:'Овсянка',            si:209, c:'#FFB03A',
+   d:{Б:1,К:3,В:3,О:3},
+   comp:{p:'~8 г', f:'~5 г', c:'~40 г', fib:'~7 г', w:'~200 г', wt:'~250 г'}},
+  {e:'🍊', n:'Апельсин',           si:202, c:'#A5E063',
+   d:{Б:0,К:3,В:3,О:2},
+   comp:{p:'~2 г', f:'~0 г', c:'~55 г', fib:'~5 г', w:'~180 г', wt:'~500 г'}},
+  {e:'🍎', n:'Яблоко',             si:197, c:'#A5E063',
+   d:{Б:0,К:3,В:3,О:2},
+   comp:{p:'~1 г', f:'~0 г', c:'~55 г', fib:'~5 г', w:'~170 г', wt:'~450 г'}},
+  {e:'🍝', n:'Макароны',           si:119, c:'#FFB03A',
+   d:{Б:1,К:1,В:1,О:2},
+   comp:{p:'~8 г', f:'~2 г', c:'~45 г', fib:'~2 г', w:'~130 г', wt:'~180 г'}},
+  {e:'🍞', n:'Хлеб белый',         si:100, c:'#FFB03A',
+   d:{Б:1,К:1,В:1,О:1},
+   comp:{p:'~8 г', f:'~3 г', c:'~45 г', fib:'~2 г', w:'~30 г', wt:'~90 г'}},
+  {e:'🍬', n:'Батончик шоколадный',si:70,  c:'#EE7FB8',
+   d:{Б:0,К:0,В:0,О:0},
+   comp:{p:'~3 г', f:'~12 г', c:'~30 г', fib:'~1 г', w:'~2 г', wt:'~45 г'}},
+  {e:'🥐', n:'Круассан',           si:47,  c:'#EE7FB8',
+   d:{Б:0,К:0,В:0,О:0},
+   comp:{p:'~5 г', f:'~15 г', c:'~25 г', fib:'~1 г', w:'~10 г', wt:'~50 г'}}
 ];
-function densColor(k){return k>400?'#FF6B4A':k>150?'#FFB03A':k>60?'#A5E063':'#54C8F0'}
-var TEF_PRESETS=[
- {n:'🍳 Омлет с сыром',p:22,f:24,c:3},
- {n:'🥣 Овсянка + банан',p:12,f:8,c:62},
- {n:'🍗 Курица с гречкой',p:42,f:9,c:48},
- {n:'🥐 Круассан',p:5,f:12,c:27}
+
+/* TEF: средние значения диапазонов 20–30 / 5–10 / 0–3 */
+var TEF_COEF = { p:0.25, c:0.075, f:0.02 };
+
+var TEF_PRESETS = [
+  {n:'Белковый перекус',   p:30, c:5,  f:3},
+  {n:'Смешанный обед',     p:35, c:60, f:20},
+  {n:'Углеводный завтрак', p:8,  c:70, f:10},
+  {n:'Высокожировой',      p:10, c:15, f:45}
 ];
-var SAT=[
- {e:'🥔',n:'Картофель отварной',v:323,c:'#A5E063',d:[1,2,3,3]},
- {e:'🐟',n:'Рыба',v:225,c:'#FF6B4A',d:[3,0,2,2]},
- {e:'🥣',n:'Овсяная каша',v:209,c:'#FFB03A',d:[1,3,3,2]},
- {e:'🍎',n:'Яблоки',v:197,c:'#A5E063',d:[0,2,3,2]},
- {e:'🥩',n:'Говядина',v:176,c:'#FF6B4A',d:[3,0,1,1]},
- {e:'🥚',n:'Яйца',v:150,c:'#FF6B4A',d:[3,0,1,1]},
- {e:'🧀',n:'Сыр',v:146,c:'#54C8F0',d:[2,0,0,0]},
- {e:'🍚',n:'Белый рис',v:138,c:'#FFB03A',d:[1,0,2,2]},
- {e:'🍲',n:'Чечевица',v:133,c:'#A5E063',d:[2,3,2,2]},
- {e:'🍞',n:'Белый хлеб',v:100,c:'#FFB03A',d:[1,0,0,1]},
- {e:'🍦',n:'Мороженое',v:96,c:'#EE7FB8',d:[1,0,2,1]},
- {e:'🥐',n:'Круассан',v:47,c:'#EE7FB8',d:[1,0,0,1]}
+
+/* ЖИРЫ: доля типов ЖК в жире продукта, % (округлено) */
+var FAT_FOODS = [
+  {id:'olive',     e:'🫒', n:'Оливковое масло',     S:14, M:73, P:11, tag:'база рациона',
+   v:'Высокая доля МНЖК. Хорошая основа для салатов и готовки.'},
+  {id:'butter',    e:'🧈', n:'Сливочное масло',     S:63, M:26, P:3,  tag:'умеренно',
+   v:'Много насыщенных жиров — держим в рамках <10% калорий.'},
+  {id:'fish',      e:'🐟', n:'Жирная рыба',         S:20, M:40, P:40, tag:'2× в неделю',
+   v:'Главный источник EPA/DHA — омега-3, которые нужны организму.'},
+  {id:'nuts',      e:'🥜', n:'Орехи',               S:9,  M:60, P:31, tag:'горсть ~30 г',
+   v:'МНЖК плюс клетчатка. Плотные по калориям — следим за порцией.'},
+  {id:'coconut',   e:'🥥', n:'Кокосовое масло',     S:87, M:6,  P:7,  tag:'ограничивать',
+   v:'Рекордно много НЖК. Не «суперфуд», несмотря на моду.'},
+  {id:'sunflower', e:'🌻', n:'Подсолнечное масло',  S:10, M:20, P:70, tag:'чередовать',
+   v:'Много омега-6. Чередуйте с оливковым, не делайте единственным.'}
 ];
-var PFOODS=[
- {e:'🥚',n:'Яйцо',s:'1 шт',g:6.5},{e:'🥛',n:'Творог 5%',s:'100 г',g:16},
- {e:'🍗',n:'Куриная грудка',s:'100 г готовой',g:29},{e:'🐟',n:'Лосось / скумбрия',s:'100 г',g:20},
- {e:'🥩',n:'Говядина',s:'100 г готовой',g:26},{e:'🍶',n:'Греческий йогурт',s:'150 г',g:13},
- {e:'🍲',n:'Чечевица варёная',s:'150 г',g:13},{e:'🧀',n:'Сыр',s:'30 г',g:7}
+
+/* БЕЛОК: диапазоны г/кг (Morton 2018, PROT-AGE 2013, RDA 0.8) */
+var PROTEIN_COEF = {
+  lose: {lo:1.2, hi:1.6},
+  keep: {lo:1.0, hi:1.4},
+  gain: {lo:1.6, hi:2.2}
+};
+
+var PROTEIN_FOODS = [
+  {e:'🍗', n:'Курица',   s:'100 г', g:23},
+  {e:'🐟', n:'Рыба',     s:'100 г', g:20},
+  {e:'🥚', n:'Яйцо',     s:'1 шт',  g:6},
+  {e:'🥛', n:'Творог',   s:'100 г', g:18},
+  {e:'🍲', n:'Чечевица', s:'100 г', g:9},
+  {e:'🧀', n:'Сыр',      s:'30 г',  g:7},
+  {e:'🥩', n:'Говядина', s:'100 г', g:26},
+  {e:'🫘', n:'Тофу',     s:'100 г', g:8}
 ];
-var FFOODS=[
- {e:'🥣',n:'Овсянка',s:'60 г сухой',g:6},{e:'🍲',n:'Чечевица варёная',s:'150 г',g:12},
- {e:'🥫',n:'Фасоль варёная',s:'150 г',g:9},{e:'🌾',n:'Отруби',s:'20 г',g:8},
- {e:'🍎',n:'Яблоко с кожурой',s:'1 шт',g:3},{e:'🫐',n:'Ягоды',s:'150 г',g:4},
- {e:'🥦',n:'Брокколи',s:'200 г',g:5},{e:'🍞',n:'Хлеб цельнозерновой',s:'2 ломтика',g:4}
+
+/* КЛЕТЧАТКА: цель EFSA 25 г; содержание — справочно */
+var FIBER_TARGET = 25;
+var FIBER_FOODS = [
+  {e:'🥦', n:'Брокколи', s:'100 г',   g:2.6},
+  {e:'🍎', n:'Яблоко',   s:'1 шт',    g:2.4},
+  {e:'🥣', n:'Овсянка',  s:'50 г',    g:5.0},
+  {e:'🍲', n:'Чечевица', s:'100 г',   g:7.9},
+  {e:'🫘', n:'Фасоль',   s:'100 г',   g:6.4},
+  {e:'🥕', n:'Морковь',  s:'100 г',   g:2.8},
+  {e:'🍞', n:'Цельнозерновой хлеб', s:'1 ломтик', g:2.0},
+  {e:'🥑', n:'Авокадо',  s:'½ шт',    g:3.4}
 ];
-var FATS=[
- {e:'🫒',n:'Оливковое масло',s:14,m:73,p:11,v:'База для салатов и умеренной готовки: почти три четверти жира — мононенасыщенные кислоты.',t:'МНЖК-база'},
- {e:'🧈',n:'Сливочное масло',s:63,m:26,p:4,v:'Не яд, но дозируйте: почти две трети жира — насыщенные кислоты. Бутерброд каждый день — уже перебор.',t:'много НЖК'},
- {e:'🌻',n:'Подсолнечное масло',s:11,m:20,p:66,v:'Обычное (не высокоолеиновое) — источник омега-6. Само по себе не «вредное», но чередуйте с оливковым.',t:'омега-6'},
- {e:'🐟',n:'Жир лосося',s:22,m:38,p:35,v:'Значимая часть ПНЖК — омега-3 EPA и DHA, которые плохо получаются из растительных источников.',t:'EPA/DHA · 2×/нед'},
- {e:'🥜',n:'Грецкие орехи',s:9,m:23,p:67,v:'Растительная омега-3 (ALA) плюс клетчатка. Горсть ~30 г в день — разумная порция.',t:'ALA + клетчатка'},
- {e:'🥑',n:'Авокадо',s:15,m:67,p:13,v:'МНЖК почти как у оливкового масла, только вместе с клетчаткой и калием. Калорийный — помните про 9 ккал/г.',t:'МНЖК + клетчатка'}
+
+var QUIZ = [
+  {q:'Белок нужно есть только спортсменам, обычному человеку хватает 0,8 г/кг.',
+   fact:false,
+   ok:'0,8 г/кг — это минимум, чтобы не было дефицита. Для активного человека, при снижении веса и после 65 лет оптимум выше.',
+   src:'Morton 2018; PROT-AGE 2013'},
+  {q:'Жиры полезны: важнее не «меньше жира», а какие именно жирные кислоты.',
+   fact:true,
+   ok:'Да. НЖК менее 10% калорий, трансжиры — к минимуму, а основу лучше делать из МНЖК и ПНЖК.',
+   src:'WHO 2023'},
+  {q:'Клетчатка нужна только чтобы «было регулярно».',
+   fact:false,
+   ok:'Кишечник — только часть. Клетчатка влияет на сытость, липиды, микробиоту. Ориентир EFSA — 25 г в день.',
+   src:'EFSA 2010'},
+  {q:'Углеводы надо максимально урезать — они «полнят».',
+   fact:false,
+   ok:'Полнят избыток калорий, а не углеводы как класс. Цельные источники с клетчаткой — нормальная часть рациона.',
+   src:'EFSA 2010'},
+  {q:'Часть калорий белка сгорает при переваривании, поэтому белок «не считается» полностью.',
+   fact:true,
+   ok:'TEF белка 20–30% — самый высокий. Это реальный эффект, но он не отменяет общую калорийность.',
+   src:'TEF'},
+  {q:'После 65 лет белка нужно меньше, чтобы «не грузить почки».',
+   fact:false,
+   ok:'Наоборот: PROT-AGE рекомендует не ниже 1,0–1,2 г/кг для профилактики саркопении. Ограничение — только при тяжёлой ХБП, по решению врача.',
+   src:'PROT-AGE 2013'}
 ];
-var MICRO=[
- {e:'☀️',n:'Витамин D',c:'#FFB03A',tag:'обсудить с врачом',p:'С октября по март кожа почти не синтезирует витамин D на широте большей части России. Еда редко покрывает потребность.',src:'жирная рыба, желток; доза и анализ 25(OH)D — по показаниям'},
- {e:'🥩',n:'Железо',c:'#FF6B4A',tag:'группы риска',p:'Гемовое железо из мяса усваивается в разы лучше растительного. Риск: женщины с обильными менструациями, вегетарианцы.',src:'красное мясо, печень; проверяем ферритин, а не «железо наугад»'},
- {e:'🥚',n:'Витамин B12',c:'#EE7FB8',tag:'контроль',p:'Есть только в животной пище. Веганам добавка обязательна; после 50 и на метформине — периодический контроль.',src:'мясо, рыба, яйца, молочные; дефицит маскируется под усталость'},
- {e:'🧂',n:'Йод',c:'#54C8F0',tag:'простое решение',p:'Большая часть России — регион дефицита йода в почве и воде. Беременность — отдельный разговор с врачом.',src:'йодированная соль дома, морская рыба и капуста'},
- {e:'🧀',n:'Кальций',c:'#A5E063',tag:'~1000 мг/день',p:'30 г твёрдого сыра ≈ 250–300 мг, стакан молока ≈ 300 мг. Творог — про белок, а не про кальций: частая путаница.',src:'молочные, сардины с костями, тофу, обогащённые напитки'},
- {e:'🥜',n:'Магний',c:'#6FE3A5',tag:'без паники',p:'Рекламный «дефицит у всех» преувеличен: разнообразный рацион обычно закрывает потребность. Судороги ≠ автоматический дефицит.',src:'орехи, семечки, бобовые, зелень, цельные крупы'}
-];
-var QUIZ=[
- {q:'«За один приём пищи усваивается не больше 30 г белка — остальное пропадает».',fact:false,ex:'Усвоится практически весь белок — «лишний» не выбрасывается. Равномерные 25–40 г за приём — про удобство для мышц, а не про предел усвоения.'},
- {q:'«Граммы жира дают больше чем вдвое больше калорий, чем граммы белка».',fact:true,ex:'9 ккал/г у жира против 4 у белка и углеводов. Поэтому масло так легко и незаметно добавляет калории любому блюду.'},
- {q:'«Картофель — один из самых сытных продуктов на 240 ккал».',fact:true,ex:'В исследовании индекса сытости отварной картофель обогнал белый хлеб втрое. Дело в объёме, воде и крахмале — а не во «вреде картошки».'},
- {q:'«Организм тратит одинаково энергии на переваривание белка, жира и углеводов».',fact:false,ex:'На переваривание белка уходит 20–30% его калорий, углеводов — 5–10%, жира — 0–3%. Источник калорий имеет значение.'},
- {q:'«Клетчатка почти не переваривается, но влияет на сытость и микробиоту».',fact:true,ex:'Она почти не даёт калорий, зато замедляет опорожнение желудка, кормит кишечные бактерии и сглаживает подъём сахара крови.'},
- {q:'«Углеводы после 18:00 автоматически запасаются в жир».',fact:false,ex:'Запасает избыток калорий за сутки, а не стрелка часов. Поздний плотный ужин мешает скорее сну, чем талии.'}
-];
-var GOALS={lose:[1.4,1.8],keep:[1.0,1.4],gain:[1.6,2.2]};
 
-/* ================= СОСТОЯНИЕ ================= */
-var state={i:-1,visited:{},menu:false,
-  prot:{w:78,h:176,sex:'m',age:35,act:'mid',goal:'keep',out:[78,109]},
-  water:{w:70}};
-var slides=Array.prototype.slice.call(document.querySelectorAll('.slide'));
+/* ======================= НАВИГАЦИЯ ======================= */
 
-/* ================= ТИКЕР ================= */
-(function(){var g='<div class="ticker-group">'+TICK.map(function(t){return '<span>'+t+'</span>'}).join('')+'</div>';
-$('tickerTrack').innerHTML=g+g})();
+var slides = [].slice.call(document.querySelectorAll('.slide'));
+var N = slides.length;
+var TITLES = ['Приветствие','Карта нутриентов','Энергия','Термический эффект','Сытость','Белок','Жиры','Углеводы и клетчатка','Вода','Миф или факт?','Шпаргалка','Словарь терминов'];
+var SUBS = ['с чего начнём','кто за что отвечает','калории и объём еды','сколько сгорает при переваривании','индекс сытости продуктов','калькулятор вашей нормы','качество вместо страха','скорость и клетчатка','простой ориентир','проверьте себя','итоги и скачать','расшифровки'];
+var ICONS = ['👋','🍽️','⚖️','🔥','🥔','🥩','🥑','🌾','💧','🧐','📌','📚'];
+var ACCENTS = ['#A5E063','#A5E063','#FFB03A','#FF6B4A','#A5E063','#FF6B4A','#FFB03A','#A5E063','#54C8F0','#EE7FB8','#6FE3A5','#54C8F0'];
+var cur = 0, seen = {}, menuOpen = false, menuTimer = null, btnMenu = null, ts = null;
 
-/* ================= ФЛИП-КАРТОЧКИ ================= */
-Array.prototype.forEach.call(document.querySelectorAll('.flip'),function(c){
-  c.addEventListener('click',function(){var f=c.classList.toggle('flipped');c.setAttribute('aria-pressed',f)})});
+function pad(n){ return (n<10?'0':'')+n; }
+function title(i){ return TITLES[i] || ('Глава '+(i+1)); }
 
-/* ================= ЭНЕРГИЯ ================= */
-(function(){
-  var grid=$('energyGrid');
-  grid.innerHTML=EFOODS.map(function(f,i){
-    return '<div class="e-card" style="--ec:'+densColor(f.k)+'"><div class="e-top"><span class="e">'+f.e+'</span><span class="n">'+f.n+'</span></div>'+
-    '<div class="e-g"><span id="eg'+i+'">0</span> <small>г</small></div><div class="e-u" id="eu'+i+'"></div><div class="e-bar"><i id="eb'+i+'"></i></div></div>'}).join('');
-  var inp=$('kcalRange');
-  function upd(){
-    var kcal=+inp.value;fill(inp);
-    $('kcalVal').textContent=kcal;
-    inp.setAttribute('aria-valuetext',kcal+' килокалорий');
-    var maxG=kcal*100/15;
-    EFOODS.forEach(function(f,i){
-      var g=kcal*100/f.k;
-      setNum($('eg'+i),g,function(v){return v<10?fmt1(v):fmtInt(v)});
-      var u=g/f.per,us=u<3?fmt1(u):fmtInt(u);
-      $('eu'+i).textContent='≈ '+us+' '+f.u;
-      $('eb'+i).style.width=(Math.sqrt(g/maxG)*100)+'%';
-    });
-  }
-  inp.addEventListener('input',upd);upd();
-})();
-
-/* ================= TEF ================= */
-(function(){
-  var pr=$('tefPresets');
-  pr.innerHTML=TEF_PRESETS.map(function(p,i){return '<button class="chip" type="button" data-preset="'+i+'" aria-pressed="'+(i===2)+'">'+p.n+'</button>'}).join('');
-  var rows=[{n:'Белок',c:'#FF6B4A',r:0.25,b:'20–30%'},{n:'Жиры',c:'#FFB03A',r:0.02,b:'0–3%'},{n:'Углеводы',c:'#A5E063',r:0.075,b:'5–10%'}];
-  $('tefRows').innerHTML=rows.map(function(r,i){
-    return '<div class="tef-row"><span class="nm"><i style="background:'+r.c+'"></i>'+r.n+'</span>'+
-    '<span class="calc"><span id="tr'+i+'">0</span> <span class="pct">· TEF '+r.b+'</span></span>'+
-    '<span class="minus">−<span id="tm'+i+'">0</span> ккал</span></div>'}).join('');
-  var rP=$('rP'),rF=$('rF'),rC=$('rC');
-  function upd(anim){
-    var p=+rP.value,f=+rF.value,c=+rC.value;
-    [rP,rF,rC].forEach(fill);
-    setNum($('vP'),p);setNum($('vF'),f);setNum($('vC'),c);
-    var kp=p*4,kf=f*9,kc=c*4,kcal=kp+kf+kc;
-    var bp=kp*0.25,bf=kf*0.02,bc=kc*0.075,burn=bp+bf+bc,net=kcal-burn;
-    num($('tefKcal'),kcal,fmtInt,anim);num($('tefBurn'),burn,fmtInt,anim);num($('tefNet'),net,fmtInt,anim);
-    num($('tefPct'),kcal?burn/kcal*100:0,fmtInt,anim);
-    var bpct=kcal?burn/kcal*100:0;
-    $('barBurn').style.width=bpct+'%';$('barNet').style.width=(100-bpct)+'%';
-    var ks=[kp,kf,kc],bs=[bp,bf,bc];
-    for(var i=0;i<3;i++){
-      setNum($('tr'+i),ks[i],function(v){return fmtInt(v)+' ккал'});
-      num($('tm'+i),bs[i],fmtInt,anim);
-    }
-  }
-  function clearPresets(){Array.prototype.forEach.call(pr.children,function(b){b.setAttribute('aria-pressed','false')})}
-  [rP,rF,rC].forEach(function(r){r.addEventListener('input',function(){clearPresets();upd(false)})});
-  pr.addEventListener('click',function(e){
-    var b=e.target.closest('[data-preset]');if(!b)return;
-    var p=TEF_PRESETS[+b.dataset.preset];
-    rP.value=p.p;rF.value=p.f;rC.value=p.c;
-    clearPresets();b.setAttribute('aria-pressed','true');upd(true);
-  });
-  upd(false);
-})();
-
-/* ================= СЫТОСТЬ ================= */
-(function(){
-  var sel=[0,11];
-  $('satChart').innerHTML=SAT.map(function(f,i){
-    return '<button class="sat-row" type="button" data-sat="'+i+'" style="--sc:'+f.c+';--d:'+i+';--w:'+(f.v/323*100)+'%" aria-pressed="false">'+
-    '<span class="e">'+f.e+'</span><span class="n">'+f.n+'</span><span class="sat-track"><i class="sat-fill"></i></span><span class="v">'+f.v+'%</span></button>'}).join('');
-  function drv(f){var L=['Б','К','В','О'];return '<div class="drv">'+L.map(function(l,k){
-    var dots='';for(var j=0;j<3;j++)dots+='<i class="'+(j<f.d[k]?'on':'')+'"></i>';
-    return '<span>'+l+dots+'</span>'}).join('')+'</div>'}
-  function render(){
-    Array.prototype.forEach.call($('satChart').children,function(b,i){
-      var on=sel.indexOf(i)>=0;b.classList.toggle('sel',on);b.setAttribute('aria-pressed',on)});
-    var html='';
-    for(var s=0;s<2;s++){
-      if(sel[s]!=null){var f=SAT[sel[s]];
-        html+='<div class="cmp-slot full" style="--sc:'+f.c+'"><span class="e">'+f.e+'</span><div><div class="nm">'+f.n+'</div><div class="idx">'+f.v+'%</div>'+drv(f)+'</div></div>';
-      }else html+='<div class="cmp-slot"><span class="ph">Выберите продукт в списке слева…</span></div>';
-    }
-    $('cmpSlots').innerHTML=html;
-    if(sel.length===2){
-      var a=SAT[sel[0]],b=SAT[sel[1]],hi=a.v>=b.v?a:b,lo=a.v>=b.v?b:a;
-      var r=Math.round(hi.v/lo.v*10)/10;
-      $('cmpRatio').innerHTML='<div class="x">×'+fmt1(r)+'</div><p>Настолько <b style="color:var(--cream)">'+hi.n.toLowerCase()+'</b> сытнее, чем '+lo.n.toLowerCase()+' — при одинаковых 240 ккал. Сытость можно «купить» объёмом, белком и клетчаткой, а не силой воли.</p>';
-    }else{
-      $('cmpRatio').innerHTML='<p style="font-size:13px;color:var(--faint);margin:0">Выберите два продукта, чтобы увидеть разницу.</p>';
-    }
-  }
-  $('satChart').addEventListener('click',function(e){
-    var b=e.target.closest('[data-sat]');if(!b)return;
-    var i=+b.dataset.sat,at=sel.indexOf(i);
-    if(at>=0)sel.splice(at,1);else{sel.push(i);if(sel.length>2)sel.shift()}
-    render();
-  });
-  render();
-})();
-
-/* ================= КОНСТРУКТОР ДНЯ ================= */
-function makeBuilder(rootId,cfg){
-  var root=$(rootId),counts=cfg.foods.map(function(){return 0}),wasIn=false;
-  root.innerHTML='<div class="builder-head"><h3>'+cfg.title+'</h3><span class="builder-target" id="'+rootId+'Target"></span>'+
-  '<button class="btn builder-reset" type="button" data-reset>↺ Сбросить</button></div>'+
-  '<div class="b-chips">'+cfg.foods.map(function(f,i){
-    return '<button class="b-chip" type="button" data-add="'+i+'"><span class="e">'+f.e+'</span><span class="n">'+f.n+'</span><span class="s">'+f.s+'</span><span class="g">+'+fmt1(f.g)+' '+cfg.unit+'</span><span class="cnt" id="'+rootId+'c'+i+'" hidden>×1</span></button>'}).join('')+'</div>'+
-  '<div class="b-day" id="'+rootId+'Day"></div>'+
-  '<div class="b-track"><div class="b-band" id="'+rootId+'Band"></div><div class="b-fill" id="'+rootId+'Fill"></div></div>'+
-  '<div class="b-meta"><span class="b-total"><span id="'+rootId+'Total">0</span> <small>/ <span id="'+rootId+'Goal'></span> '+cfg.unit+'</small></span><span class="badge info" id="'+rootId+'Status"></span></div>';
-  var elT=$(rootId+'Total'),elS=$(rootId+'Status'),elF=$(rootId+'Fill'),elB=$(rootId+'Band'),elD=$(rootId+'Day'),elG=$(rootId+'Goal'),elTg=$(rootId+'Target');
-  function total(){return cfg.foods.reduce(function(s,f,i){return s+f.g*counts[i]},0)}
-  function refresh(anim,newIdx){
-    var t=cfg.target(),lo=t[0],hi=t[1],tot=total();
-    var scale=Math.max(hi*1.25,tot*1.08,10);
-    elTg.textContent='цель: '+Math.round(lo)+'–'+Math.round(hi)+' '+cfg.unit+' · нажимайте на продукты';
-    elG.textContent=Math.round(lo)+'–'+Math.round(hi);
-    elB.style.left=(lo/scale*100)+'%';elB.style.width=((hi-lo)/scale*100)+'%';
-    elF.style.width=Math.min(100,tot/scale*100)+'%';
-    num(elT,tot,function(v){return fmt1(v)},anim!==false);
-    cfg.foods.forEach(function(f,i){var c=$(rootId+'c'+i);
-      if(counts[i]>0){c.hidden=false;c.textContent='×'+counts[i]}else c.hidden=true});
-    var pills='';
-    cfg.foods.forEach(function(f,i){if(counts[i]>0){
-      pills+='<span class="pill'+(i===newIdx?' new':'')+'">'+f.e+' '+f.n+(counts[i]>1?' ×'+counts[i]:'')+'<button type="button" data-del="'+i+'" aria-label="Убрать '+f.n+'">✕</button></span>'}});
-    elD.innerHTML=pills||'<span class="empty">Пока пусто — добавьте первый продукт ↑</span>';
-    var inZone=tot>=lo&&tot<=hi;
-    if(tot<lo){elS.className='badge info';elS.textContent='пока недобор: ещё '+fmt1(lo-tot)+' '+cfg.unit}
-    else if(inZone){elS.className='badge ok';elS.textContent='в цели 🎯'}
-    else{elS.className='badge warn';elS.textContent='выше цели — не ошибка, но помните про калории'}
-    if(inZone&&!wasIn){var r=elS.getBoundingClientRect();burst(r.left+r.width/2,r.top+r.height/2)}
-    wasIn=inZone;
-  }
-  root.addEventListener('click',function(e){
-    var a=e.target.closest('[data-add]');
-    if(a){var i=+a.dataset.add;if(counts[i]<9){counts[i]++;refresh(true,i)}return}
-    var d=e.target.closest('[data-del]');
-    if(d){var j=+d.dataset.del;if(counts[j]>0){counts[j]--;refresh(true)}return}
-    if(e.target.closest('[data-reset]')){counts=counts.map(function(){return 0});wasIn=false;refresh(true)}
-  });
-  refresh(false);
-  return {refresh:function(){refresh(false)}};
-}
-
-/* ================= КАЛЬКУЛЯТОР БЕЛКА ================= */
-var protBuilderRef=null;
-(function(){
-  var w=$('wRange'),h=$('hRange');
-  function calc(){
-    var p=state.prot;
-    var bmi=p.w/Math.pow(p.h/100,2);
-    var W=p.w,adj=false;
-    if(bmi>=30){
-      var inch=p.h/2.54,over=Math.max(0,inch-60);
-      var ibw=(p.sex==='m'?50:45.5)+2.3*over;
-      W=Math.min(p.w,ibw+0.4*(p.w-ibw));adj=true;
-    }
-    var g=GOALS[p.goal],lo=g[0],hi=g[1];
-    if(p.act==='low'){lo-=0.1;hi-=0.1}
-    if(p.act==='high'){lo+=0.1;hi+=0.1}
-    lo=Math.max(0.8,lo);hi=Math.min(2.2,Math.max(hi,lo+0.2));
-    if(p.age>=65){lo=Math.max(lo,1.2);hi=Math.max(hi,1.4)}
-    return {bmi:bmi,W:W,adj:adj,lo:Math.round(lo*W),hi:Math.round(hi*W)};
-  }
-  function upd(anim){
-    var p=state.prot,r=calc();
-    p.out=[r.lo,r.hi];
-    [w,h].forEach(fill);
-    setNum($('wVal'),p.w);setNum($('hVal'),p.h);setNum($('ageVal'),p.age);
-    w.setAttribute('aria-valuetext',p.w+' килограмм');h.setAttribute('aria-valuetext',p.h+' сантиметров');
-    var chip=$('bmiChip'),b=r.bmi,cls,txt;
-    if(b<18.5){cls='info';txt='дефицит'}else if(b<25){cls='ok';txt='норма'}else if(b<30){cls='warn';txt='избыток'}else{cls='bad';txt='ожирение'}
-    chip.className='badge '+cls;chip.textContent='ИМТ '+fmt1(b)+' · '+txt;
-    var mn=$('massNote');
-    if(r.adj){mn.hidden=false;mn.textContent='ИМТ ≥ 30: считаем по скорректированной массе ≈ '+Math.round(r.W)+' кг, чтобы не завысить норму.'}
-    else if(b<18.5){mn.hidden=false;mn.textContent='При дефиците массы норму лучше обсудить очно — калькулятор даёт лишь ориентир.'}
-    else mn.hidden=true;
-    $('ageNote').hidden=p.age<65;
-    num($('protLo'),r.lo,fmtInt,anim);num($('protHi'),r.hi,fmtInt,anim);
-    $('protMeal').innerHTML='≈ <b>'+Math.round(r.lo/3)+'–'+Math.round(r.hi/3)+' г</b> на приём при трёхразовом питании';
-    if(protBuilderRef)protBuilderRef.refresh();
-  }
-  w.addEventListener('input',function(){state.prot.w=+w.value;upd(false)});
-  h.addEventListener('input',function(){state.prot.h=+h.value;upd(false)});
-  function seg(id,key){$(id).addEventListener('click',function(e){
-    var b=e.target.closest('[data-v]');if(!b)return;
-    state.prot[key]=b.dataset.v;
-    Array.prototype.forEach.call($(id).children,function(x){x.setAttribute('aria-pressed',x===b)});
-    upd(true)})}
-  seg('segSex','sex');seg('segAct','act');seg('segGoal','goal');
-  $('ageMinus').addEventListener('click',function(){state.prot.age=clamp(state.prot.age-1,18,85);upd(true)});
-  $('agePlus').addEventListener('click',function(){state.prot.age=clamp(state.prot.age+1,18,85);upd(true)});
-  upd(false);
-  protBuilderRef=makeBuilder('protBuilder',{title:'Соберите свой день по белку',unit:'г',foods:PFOODS,target:function(){return state.prot.out}});
-  upd(false);
-})();
-
-/* ================= ЖИРЫ ================= */
-(function(){
-  $('fatChips').innerHTML=FATS.map(function(f,i){
-    return '<button class="fat-chip" type="button" data-fat="'+i+'" aria-pressed="'+(i===0)+'"><span class="e">'+f.e+'</span>'+f.n+'</button>'}).join('');
-  function sel(i,anim){
-    var f=FATS[i];
-    Array.prototype.forEach.call($('fatChips').children,function(b,j){b.setAttribute('aria-pressed',j===i)});
-    var d=$('fatDisp');d.classList.remove('swap');void d.offsetWidth;d.classList.add('swap');
-    $('fatEmoji').textContent=f.e;$('fatName').textContent=f.n;$('fatVerdict').textContent=f.v;$('fatTag').textContent=f.t;
-    var rest=Math.max(0,100-f.s-f.m-f.p);
-    $('fatBarS').style.width=f.s+'%';$('fatBarM').style.width=f.m+'%';$('fatBarP').style.width=f.p+'%';$('fatBarR').style.width=rest+'%';
-    num($('fatValS'),f.s,fmtInt,anim);num($('fatValM'),f.m,fmtInt,anim);num($('fatValP'),f.p,fmtInt,anim);
-  }
-  $('fatChips').addEventListener('click',function(e){
-    var b=e.target.closest('[data-fat]');if(b)sel(+b.dataset.fat,true)});
-  sel(0,false);
-})();
-
-/* ================= ГЛИКЕМИЯ + КЛЕТЧАТКА ================= */
-(function(){
-  var on={bread:true,buck:false,lent:true};
-  function render(){
-    var any=false;
-    Object.keys(on).forEach(function(k){
-      $('g-'+k).classList.toggle('on',on[k]);if(on[k])any=true});
-    $('giEmpty').style.display=any?'none':'block';
-    Array.prototype.forEach.call($('giChips').children,function(b){b.setAttribute('aria-pressed',!!on[b.dataset.gi])});
-  }
-  $('giChips').addEventListener('click',function(e){
-    var b=e.target.closest('[data-gi]');if(!b)return;
-    on[b.dataset.gi]=!on[b.dataset.gi];render()});
-  render();
-  makeBuilder('fiberBuilder',{title:'Соберите 25–35 г клетчатки за день',unit:'г',foods:FFOODS,target:function(){return [25,35]}});
-})();
-
-/* ================= ВОДА + МИКРО ================= */
-(function(){
-  var inp=$('waterRange');
-  $('glasses').innerHTML=(function(){var s='';for(var i=0;i<10;i++)s+='<svg class="glass" id="gl'+i+'"><use href="#cup"/></svg>';return s})()+'<span id="glassExtra"></span>';
-  function upd(){
-    var wgt=+inp.value;state.water.w=wgt;fill(inp);
-    setNum($('waterVal'),wgt);
-    inp.setAttribute('aria-valuetext',wgt+' килограмм');
-    var total=wgt*0.03,drinks=total*0.8,glasses=Math.round(drinks*1000/250);
-    $('waterTotal').textContent=fmt1(total);
-    $('waterDrinks').textContent=fmt1(drinks)+' л · '+glasses+' стаканов по 250 мл';
-    for(var i=0;i<10;i++)$('gl'+i).classList.toggle('on',i<Math.min(10,glasses));
-    $('glassExtra').textContent=glasses>10?('+'+(glasses-10)):'';
-  }
-  inp.addEventListener('input',upd);upd();
-  $('microGrid').innerHTML=MICRO.map(function(m){
-    return '<div class="micro" style="--mc:'+m.c+'"><div class="micro-top"><span class="e">'+m.e+'</span><b>'+m.n+'</b><span class="tag">'+m.tag+'</span></div><p>'+m.p+'</p><div class="src"><b>Где:</b> '+m.src+'</div></div>'}).join('');
-})();
-
-/* ================= КВИЗ ================= */
-(function(){
-  var box=$('quizBox'),qi=0,score=0,locked=false;
-  function dots(){var s='';for(var i=0;i<QUIZ.length;i++)s+='<i class="'+(i<qi?'done':i===qi?'cur':'')+'"></i>';return s}
-  function round(){
-    locked=false;var q=QUIZ[qi];
-    box.innerHTML='<div class="quiz-card"><div class="quiz-meta"><span class="badge" style="color:var(--berry);border-color:color-mix(in srgb,var(--berry) 45%,transparent);background:color-mix(in srgb,var(--berry) 12%,transparent)">Утверждение '+(qi+1)+' / '+QUIZ.length+'</span><div class="qdots">'+dots()+'</div></div>'+
-    '<p class="quiz-q">'+q.q+'</p><div class="quiz-ans">'+
-    '<button class="qbtn myth" type="button" data-ans="myth">🚫 Миф</button>'+
-    '<button class="qbtn fact" type="button" data-ans="fact">✅ Факт</button></div><div id="qAfter"></div></div>';
-  }
-  function answer(v){
-    if(locked)return;locked=true;
-    var q=QUIZ[qi],pick=v==='fact',ok=pick===q.fact;
-    if(ok)score++;
-    var btns=box.querySelectorAll('.qbtn');
-    Array.prototype.forEach.call(btns,function(b){
-      b.disabled=true;
-      var isFact=b.dataset.ans==='fact';
-      if(isFact===q.fact)b.classList.add('is-right');
-      else if(isFact===pick)b.classList.add('is-wrong');
-    });
-    var last=qi===QUIZ.length-1;
-    $('qAfter').innerHTML='<div class="quiz-expl"><div class="vt '+(ok?'ok':'no')+'">'+(ok?'Верно! ':'Не совсем. ')+(q.fact?'Это факт.':'Это миф.')+'</div><p>'+q.ex+'</p><div class="quiz-next"><button class="btn btn-acc" type="button" data-qnext>'+(last?'Показать результат':'Дальше')+' →</button></div></div>';
-  }
-  function end(){
-    var vd=score===6?'Безупречно. Можно смело спорить с фитнес-мифами — аргументы у вас есть.':
-      score>=4?'Крепкая база. Пара нюансов ещё ускользает — загляните в шпаргалку.':
-      'Хороший повод пролистать гид ещё раз: стрелки сверху и снизу помогут.';
-    box.innerHTML='<div class="quiz-card"><div class="quiz-end"><div class="quiz-score" id="qScore">'+score+'<small> / '+QUIZ.length+'</small></div><p class="vd">'+vd+'</p><div class="row">'+
-    '<button class="btn" type="button" data-qrestart>↺ Ещё раз</button>'+
-    '<button class="btn btn-acc" type="button" data-qgo>К шпаргалке →</button></div></div></div>';
-    if(score===6){var r=$('qScore').getBoundingClientRect();burst(r.left+r.width/2,r.top+r.height/2)}
-  }
-  box.addEventListener('click',function(e){
-    var a=e.target.closest('[data-ans]');if(a){answer(a.dataset.ans);return}
-    if(e.target.closest('[data-qnext]')){qi++;qi<QUIZ.length?round():end();return}
-    if(e.target.closest('[data-qrestart]')){qi=0;score=0;round();return}
-    if(e.target.closest('[data-qgo]'))goTo(10);
-  });
-  round();
-})();
-
-/* ================= НАВИГАЦИЯ ================= */
-var dotsBox=$('dots');
-dotsBox.innerHTML=CH.map(function(c,i){return '<button class="dot" type="button" data-ch="'+i+'" title="'+(i+1)+'. '+c.t+'" aria-label="Глава '+(i+1)+': '+c.t+'"></button>'}).join('');
-function updateNav(){
-  var i=state.i,c=CH[i];
-  document.documentElement.style.setProperty('--cur',c.acc);
-  $('counterTop').textContent=pad(i+1)+' / '+N;
-  $('fracBottom').textContent=(i+1)+' / '+N;
-  $('slideTitle').textContent=c.t;
-  $('progressLine').style.width=(i/(N-1)*100)+'%';
-  Array.prototype.forEach.call(dotsBox.children,function(d,j){
-    d.classList.toggle('cur',j===i);d.classList.toggle('done',!!state.visited[j]&&j!==i);
-    if(j===i)d.setAttribute('aria-current','true');else d.removeAttribute('aria-current')});
-  $('btnPrev').disabled=i===0;$('btnPrevTop').disabled=i===0;$('btnNextTop').disabled=i===N-1;
-  var last=i===N-1;
-  $('btnNext').classList.toggle('is-restart',last);
-  $('nextLabel').textContent=last?'В начало':'Дальше';
-  $('live').textContent='Глава '+(i+1)+' из '+N+': '+c.t;
-  try{history.replaceState(null,'','#glava-'+(i+1))}catch(err){}
-}
-function goTo(i){
-  i=clamp(i,0,N-1);
-  if(i===state.i)return;
-  state.i=i;state.visited[i]=true;
-  slides.forEach(function(s,j){
-    if(j===i)s.scrollTop=0;
-    s.classList.toggle('is-active',j===i);
-    s.classList.toggle('before',j<i);
-    s.classList.toggle('after',j>i);
-    s.inert=j!==i;
-    s.setAttribute('aria-hidden',j!==i);
-  });
-  updateNav();
-  if(state.menu)renderMenu();
-}
-$('btnPrev').addEventListener('click',function(){goTo(state.i-1)});
-$('btnPrevTop').addEventListener('click',function(){goTo(state.i-1)});
-$('btnNextTop').addEventListener('click',function(){goTo(state.i+1)});
-$('btnNext').addEventListener('click',function(){state.i===N-1?goTo(0):goTo(state.i+1)});
-$('btnStart').addEventListener('click',function(){goTo(1)});
-$('btnRestart').addEventListener('click',function(){goTo(0)});
-dotsBox.addEventListener('click',function(e){var b=e.target.closest('[data-ch]');if(b)goTo(+b.dataset.ch)});
-window.addEventListener('hashchange',function(){
-  var m=location.hash.match(/glava-(\d+)/);if(m){var i=clamp(+m[1]-1,0,N-1);if(i!==state.i)goTo(i)}});
-
-/* клавиатура */
-document.addEventListener('keydown',function(e){
-  if(e.key==='Escape'&&state.menu){closeMenu();return}
-  if(state.menu)return;
-  var t=e.target;
-  if(t&&/^(INPUT|SELECT|TEXTAREA)$/.test(t.tagName))return;
-  if(e.key==='ArrowRight'||e.key==='PageDown'){e.preventDefault();goTo(state.i+1)}
-  else if(e.key==='ArrowLeft'||e.key==='PageUp'){e.preventDefault();goTo(state.i-1)}
-  else if(e.key==='Home'){e.preventDefault();goTo(0)}
-  else if(e.key==='End'){e.preventDefault();goTo(N-1)}
-});
-
-/* свайпы */
-(function(){
-  var st=$('stage'),ts=null;
-  st.addEventListener('touchstart',function(e){
-    if(state.menu||e.touches.length>1){ts=null;return}
-    if(e.target.closest('input,button,a,select,.no-swipe')){ts=null;return}
-    ts={x:e.touches[0].clientX,y:e.touches[0].clientY,t:Date.now()};
-  },{passive:true});
-  st.addEventListener('touchend',function(e){
-    if(!ts)return;
-    var dx=e.changedTouches[0].clientX-ts.x,dy=e.changedTouches[0].clientY-ts.y,dt=Date.now()-ts.t;ts=null;
-    if(dt<650&&Math.abs(dx)>64&&Math.abs(dy)<80){dx<0?goTo(state.i+1):goTo(state.i-1)}
-  },{passive:true});
-})();
-
-/* ================= МЕНЮ ================= */
-var menuRoot=$('menuRoot'),menuPanel=$('menuPanel'),btnMenu=$('btnMenu'),menuTimer=null;
 function renderMenu(){
-  $('menuList').innerHTML=CH.map(function(c,i){
-    var cur=i===state.i,seen=!!state.visited[i]&&!cur;
-    return '<button class="m-item'+(cur?' cur':'')+'" type="button" data-ch="'+i+'" style="--mc:'+c.acc+'">'+
-    '<span class="num">'+pad(i+1)+'</span><span class="em">'+c.e+'</span>'+
-    '<span class="tt">'+c.t+'<span class="sb">'+c.s+'</span></span>'+
-    '<span class="st'+(seen?' done':'')+'">'+(cur?'сейчас':seen?'✓':'')+'</span></button>'}).join('');
-  $('menuProgress').textContent='Глава '+(state.i+1)+' из '+N;
+  var list = $('menuList'); if(!list) return;
+  list.innerHTML = '';
+  for(var i=0;i<N;i++)(function(i){
+    var b = document.createElement('button');
+    b.type = 'button';
+    b.className = 'm-item' + (i===cur ? ' cur' : '');
+    b.style.setProperty('--mc', ACCENTS[i] || '#A5E063');
+    b.innerHTML =
+      '<span class="num">'+pad(i+1)+'</span>'+
+      '<span class="em">'+(ICONS[i]||'📄')+'</span>'+
+      '<span class="tt">'+title(i)+'<span class="sb">'+(SUBS[i]||'')+'</span></span>'+
+      '<span class="st'+(seen[i]&&i!==cur?' done':'')+'">'+(i===cur?'сейчас':(seen[i]?'✓':''))+'</span>';
+    b.addEventListener('click', function(){ go(i); closeMenu(); });
+    list.appendChild(b);
+  })(i);
+  var mp = $('menuProgress'); if(mp) mp.textContent = 'Глава '+(cur+1)+' из '+N;
 }
-function openMenu(){
-  if(state.menu)return;state.menu=true;
-  if(menuTimer){clearTimeout(menuTimer);menuTimer=null}
-  renderMenu();
-  menuRoot.hidden=false;void menuRoot.offsetWidth;menuRoot.classList.add('open');
-  btnMenu.classList.add('is-open');btnMenu.setAttribute('aria-expanded','true');
-  $('stage').inert=true;$('bottombar').inert=true;$('topnav').inert=true;
-  $('menuClose').focus();
-}
-function closeMenu(){
-  if(!state.menu)return;state.menu=false;
-  menuRoot.classList.remove('open');
-  btnMenu.classList.remove('is-open');btnMenu.setAttribute('aria-expanded','false');
-  $('stage').inert=false;$('bottombar').inert=false;$('topnav').inert=false;
-  menuTimer=setTimeout(function(){menuRoot.hidden=true;menuTimer=null},480);
-  btnMenu.focus();
-}
-btnMenu.addEventListener('click',function(){state.menu?closeMenu():openMenu()});
-$('menuClose').addEventListener('click',closeMenu);
-$('menuScrim').addEventListener('click',closeMenu);
-$('menuList').addEventListener('click',function(e){
-  var b=e.target.closest('[data-ch]');if(!b)return;
-  goTo(+b.dataset.ch);closeMenu();
-});
-menuPanel.addEventListener('keydown',function(e){
-  if(e.key!=='Tab')return;
-  var f=Array.prototype.filter.call(menuPanel.querySelectorAll('button'),function(b){return !b.disabled});
-  if(!f.length)return;
-  var first=f[0],last=f[f.length-1];
-  if(e.shiftKey&&document.activeElement===first){e.preventDefault();last.focus()}
-  else if(!e.shiftKey&&document.activeElement===last){e.preventDefault();first.focus()}
-});
 
-/* ================= ПАРАЛЛАКС ГЕРОЯ ================= */
-(function(){
-  var hv=$('heroVis');
-  if(!hv||RM||!matchMedia('(hover:hover)').matches)return;
-  var raf=null;
-  hv.addEventListener('pointermove',function(e){
-    if(raf)return;
-    raf=requestAnimationFrame(function(){
-      raf=null;
-      var r=hv.getBoundingClientRect();
-      hv.style.setProperty('--mx',((e.clientX-r.left)/r.width*2-1).toFixed(3));
-      hv.style.setProperty('--my',((e.clientY-r.top)/r.height*2-1).toFixed(3));
+function go(n){
+  n = clamp(n, 0, N-1);
+  cur = n; seen[n] = true;
+  for(var k=0;k<N;k++){
+    var s = slides[k];
+    if(k===n) s.scrollTop = 0;
+    s.classList.toggle('is-active', k===n);
+    s.classList.toggle('before', k<n);
+    s.classList.toggle('after', k>n);
+    try{ s.inert = (k!==n); }catch(_){}
+    s.setAttribute('aria-hidden', k!==n ? 'true' : 'false');
+  }
+  document.documentElement.style.setProperty('--cur', ACCENTS[n] || '#A5E063');
+  var c = $('counterTop'); if(c) c.textContent = pad(n+1)+' / '+N;
+  var f = $('fracBottom'); if(f) f.textContent = (n+1)+' / '+N;
+  var t = $('slideTitle'); if(t) t.textContent = title(n);
+  var p = $('progressLine'); if(p) p.style.width = (n/(N-1)*100)+'%';
+  var bp = $('btnPrev'); if(bp) bp.disabled = (n===0);
+  var bt = $('btnPrevTop'); if(bt) bt.disabled = (n===0);
+  var bnt = $('btnNextTop'); if(bnt) bnt.disabled = (n===N-1);
+  var bn = $('btnNext'); if(bn) bn.classList.toggle('is-restart', n===N-1);
+  var nl = $('nextLabel'); if(nl) nl.textContent = (n===N-1) ? 'В начало' : 'Дальше';
+  var dots = $('dots');
+  if(dots) for(var d=0; d<dots.children.length; d++){
+    dots.children[d].className = 'dot' + (d===n?' cur':(seen[d]?' done':''));
+    if(d===n) dots.children[d].setAttribute('aria-current','true');
+    else dots.children[d].removeAttribute('aria-current');
+  }
+  try{ history.replaceState(null, '', '#glava-'+(n+1)); }catch(_){}
+  renderMenu();
+  var live = $('live'); if(live) live.textContent = 'Глава '+(n+1)+' из '+N+': '+title(n);
+}
+
+function openMenu(){
+  if(menuOpen) return;
+  menuOpen = true;
+  if(menuTimer){ clearTimeout(menuTimer); menuTimer = null; }
+  renderMenu();
+  var r = $('menuRoot');
+  if(r){ r.hidden = false; void r.offsetWidth; r.classList.add('open'); }
+  if(btnMenu){ btnMenu.classList.add('is-open'); btnMenu.setAttribute('aria-expanded','true'); }
+  ['stage','bottombar','topnav'].forEach(function(id){ var x=$(id); if(x){ try{ x.inert=true; }catch(_){} } });
+  var mc = $('menuClose'); if(mc) mc.focus();
+}
+
+function closeMenu(){
+  if(!menuOpen) return;
+  menuOpen = false;
+  var r = $('menuRoot'); if(r) r.classList.remove('open');
+  if(btnMenu){ btnMenu.classList.remove('is-open'); btnMenu.setAttribute('aria-expanded','false'); }
+  ['stage','bottombar','topnav'].forEach(function(id){ var x=$(id); if(x){ try{ x.inert=false; }catch(_){} } });
+  menuTimer = setTimeout(function(){ var r=$('menuRoot'); if(r) r.hidden=true; menuTimer=null; }, 480);
+  if(btnMenu) btnMenu.focus();
+}
+
+function initNav(){
+  $('btnPrev').addEventListener('click', function(){ go(cur-1); });
+  $('btnNext').addEventListener('click', function(){ if(cur===N-1) go(0); else go(cur+1); });
+  $('btnPrevTop').addEventListener('click', function(){ go(cur-1); });
+  $('btnNextTop').addEventListener('click', function(){ go(cur+1); });
+  $('btnStart').addEventListener('click', function(){ go(1); });
+  $('btnRestart').addEventListener('click', function(){ go(0); });
+  btnMenu = $('btnMenu');
+  btnMenu.addEventListener('click', function(){ menuOpen ? closeMenu() : openMenu(); });
+  $('menuClose').addEventListener('click', closeMenu);
+  $('menuScrim').addEventListener('click', closeMenu);
+
+  var dotsBox = $('dots');
+  if(dotsBox){
+    dotsBox.innerHTML = '';
+    for(var i=0;i<N;i++)(function(i){
+      var b = document.createElement('button');
+      b.type = 'button';
+      b.className = 'dot';
+      b.title = (i+1)+'. '+title(i);
+      b.setAttribute('aria-label','Глава '+(i+1)+': '+title(i));
+      b.addEventListener('click', function(){ go(i); });
+      dotsBox.appendChild(b);
+    })(i);
+  }
+
+  var panel = $('menuPanel');
+  if(panel) panel.addEventListener('keydown', function(e){
+    if(e.key !== 'Tab') return;
+    var f = [].filter.call(panel.querySelectorAll('button'), function(b){ return !b.disabled; });
+    if(!f.length) return;
+    var first = f[0], last = f[f.length-1];
+    if(e.shiftKey && document.activeElement === first){ e.preventDefault(); last.focus(); }
+    else if(!e.shiftKey && document.activeElement === last){ e.preventDefault(); first.focus(); }
+  });
+
+  document.addEventListener('keydown', function(e){
+    if(e.key === 'Escape' && menuOpen){ e.preventDefault(); closeMenu(); return; }
+    if(menuOpen) return;
+    var t = e.target;
+    if(t && /^(INPUT|SELECT|TEXTAREA)$/.test(t.tagName)) return;
+    var hit = true;
+    if(e.key==='ArrowRight' || e.key==='PageDown') go(cur+1);
+    else if(e.key==='ArrowLeft' || e.key==='PageUp') go(cur-1);
+    else if(e.key==='Home') go(0);
+    else if(e.key==='End') go(N-1);
+    else hit = false;
+    if(hit){ e.preventDefault(); }
+  });
+
+  var stage = $('stage');
+  if(stage){
+    stage.addEventListener('touchstart', function(e){
+      if(menuOpen || e.touches.length>1){ ts = null; return; }
+      if(e.target.closest('input,button,a,select,.no-swipe')){ ts = null; return; }
+      ts = {x:e.touches[0].clientX, y:e.touches[0].clientY, t:Date.now()};
+    }, {passive:true});
+    stage.addEventListener('touchend', function(e){
+      if(!ts) return;
+      var dx = e.changedTouches[0].clientX - ts.x;
+      var dy = e.changedTouches[0].clientY - ts.y;
+      var dt = Date.now() - ts.t;
+      ts = null;
+      if(dt<650 && Math.abs(dx)>64 && Math.abs(dy)<80){ dx<0 ? go(cur+1) : go(cur-1); }
+    }, {passive:true});
+  }
+
+  window.addEventListener('hashchange', function(){
+    var m = location.hash.match(/glava-(\d+)/);
+    if(m){ var n = clamp(+m[1]-1, 0, N-1); if(n!==cur) go(n); }
+  });
+
+  var m0 = location.hash.match(/glava-(\d+)/);
+  go(m0 ? clamp(+m0[1]-1, 0, N-1) : 0);
+}
+
+/* ======================= ТИКЕР ======================= */
+
+function buildTicker(){
+  var box = $('tickerTrack'); if(!box) return;
+  var items = [
+    'белок · 4 ккал/г','жиры · 9 ккал/г','углеводы · 4 ккал/г',
+    'клетчатка · цель 25 г/день','вода · около 2,0–2,5 л суммарно',
+    'TEF белка · 20–30%','TEF углеводов · 5–10%','TEF жиров · 0–3%',
+    'сытость ≠ калории','НЖК < 10% калорий'
+  ];
+  var g1 = document.createElement('div'); g1.className = 'ticker-group';
+  var g2 = document.createElement('div'); g2.className = 'ticker-group';
+  items.forEach(function(t){
+    var s = document.createElement('span'); s.innerHTML = '<b>•</b> '+t;
+    g1.appendChild(s); g2.appendChild(s.cloneNode(true));
+  });
+  box.innerHTML = ''; box.appendChild(g1); box.appendChild(g2);
+}
+
+/* ======================= ЭНЕРГИЯ (фикс ползунка) ======================= */
+
+function syncFill(inp){
+  var min = +inp.min, max = +inp.max, v = +inp.value;
+  inp.style.setProperty('--fill', ((v-min)/(max-min)*100)+'%');
+}
+
+function initEnergy(){
+  var grid = $('energyGrid'); if(!grid) return;
+  var range = $('kcalRange'); if(!range) return;
+  var val = $('kcalVal');
+
+  function render(){
+    syncFill(range);
+    var kcal = +range.value;
+    if(val) val.textContent = kcal;
+    var maxVol = 0;
+    var rows = ENERGY_FOODS.map(function(f){
+      var grams = kcal / (f.k/100);
+      if(grams > maxVol) maxVol = grams;
+      return {f:f, grams:grams};
+    });
+    grid.innerHTML = '';
+    rows.forEach(function(r){
+      var pct = maxVol ? Math.sqrt(r.grams/maxVol)*100 : 0;
+      var d = document.createElement('div');
+      d.className = 'e-card';
+      d.style.setProperty('--ec', r.f.c);
+      d.innerHTML =
+        '<div class="e-top"><span class="e">'+r.f.e+'</span><span class="n">'+r.f.n+'</span></div>'+
+        '<div class="e-g">'+Math.round(r.grams)+' <small>г</small></div>'+
+        '<div class="e-u">чтобы получить '+kcal+' ккал</div>'+
+        '<div class="e-bar"><i style="width:'+pct.toFixed(1)+'%"></i></div>';
+      grid.appendChild(d);
+    });
+  }
+  range.addEventListener('input', render);
+  render();
+}
+
+/* ======================= TEF ======================= */
+
+function initTEF(){
+  var presets = $('tefPresets');
+  var rP = $('rP'), rF = $('rF'), rC = $('rC');
+  if(!rP || !rF || !rC) return;
+
+  function calc(){
+    var p = +rP.value, f = +rF.value, c = +rC.value;
+    var vP = $('vP'), vF = $('vF'), vC = $('vC');
+    if(vP) vP.textContent = p;
+    if(vF) vF.textContent = f;
+    if(vC) vC.textContent = c;
+    syncFill(rP); syncFill(rF); syncFill(rC);
+
+    var kP = p*4, kF = f*9, kC = c*4;
+    var total = kP + kF + kC;
+    var burnP = kP*TEF_COEF.p, burnF = kF*TEF_COEF.f, burnC = kC*TEF_COEF.c;
+    var burn = burnP + burnF + burnC;
+    var net = total - burn;
+    var pct = total ? burn/total*100 : 0;
+
+    var set = function(id,v){ var el=$(id); if(el) el.textContent = v; };
+    set('tefKcal', Math.round(total));
+    set('tefBurn', Math.round(burn));
+    set('tefPct',  Math.round(pct));
+    set('tefNet',  Math.round(net));
+
+    var barNet = $('barNet'), barBurn = $('barBurn');
+    if(barNet)  barNet.style.width  = (100-pct)+'%';
+    if(barBurn) barBurn.style.width = pct+'%';
+
+    var rows = $('tefRows');
+    if(rows){
+      var data = [
+        {n:'Белки',   e:'🥩', c:'#FF6B4A', k:kP, b:burnP, r:'20–30%'},
+        {n:'Жиры',    e:'🥑', c:'#FFB03A', k:kF, b:burnF, r:'0–3%'},
+        {n:'Углеводы',e:'🌾', c:'#A5E063', k:kC, b:burnC, r:'5–10%'}
+      ];
+      rows.innerHTML = data.map(function(d){
+        return '<div class="tef-row">'+
+          '<span class="nm"><i style="background:'+d.c+'"></i>'+d.e+' '+d.n+'</span>'+
+          '<span class="calc">'+Math.round(d.k)+' ккал · TEF '+d.r+'</span>'+
+          '<span class="minus">−'+Math.round(d.b)+' ккал <span class="pct">'+
+          (d.k ? Math.round(d.b/d.k*100) : 0)+'%</span></span></div>';
+      }).join('');
+    }
+  }
+
+  [rP, rF, rC].forEach(function(r){ r.addEventListener('input', calc); });
+
+  if(presets){
+    presets.innerHTML = '';
+    TEF_PRESETS.forEach(function(p){
+      var b = document.createElement('button');
+      b.type = 'button'; b.className = 'chip'; b.textContent = p.n;
+      b.addEventListener('click', function(){ rP.value=p.p; rF.value=p.f; rC.value=p.c; calc(); });
+      presets.appendChild(b);
+    });
+  }
+  calc();
+}
+
+/* ======================= СЫТОСТЬ (с составом) ======================= */
+
+function initSatiety(){
+  var chart = $('satChart'); if(!chart) return;
+  var slots = $('cmpSlots'), ratio = $('cmpRatio');
+  var MAX = 2;
+  var selected = [];
+
+  var list = SATIETY_FOODS.slice().sort(function(a,b){ return b.si - a.si; });
+  chart.innerHTML = '';
+
+  list.forEach(function(f, idx){
+    var row = document.createElement('button');
+    row.type = 'button'; row.className = 'sat-row';
+    row.style.setProperty('--sc', f.c);
+    var w = clamp(f.si/3.3, 0, 100);
+    row.innerHTML =
+      '<span class="e">'+f.e+'</span>'+
+      '<span class="n">'+f.n+'</span>'+
+      '<span class="sat-track"><span class="sat-fill" style="--w:'+w+'%;--d:'+(idx%5)+'"></span></span>'+
+      '<span class="v">'+f.si+'%</span>';
+    row.addEventListener('click', function(){
+      var i = selected.findIndex(function(x){ return x.f === f; });
+      if(i >= 0){
+        selected.splice(i,1); row.classList.remove('sel');
+      } else {
+        if(selected.length >= MAX){
+          var removed = selected.shift();
+          if(removed && removed.row) removed.row.classList.remove('sel');
+        }
+        selected.push({f:f, row:row}); row.classList.add('sel');
+      }
+      renderSlots();
+    });
+    chart.appendChild(row);
+  });
+
+  function renderSlots(){
+    if(!slots) return;
+    slots.innerHTML = '';
+    for(var i=0;i<MAX;i++){
+      var item = selected[i];
+      var d = document.createElement('div');
+      d.className = 'cmp-slot' + (item ? ' full' : '');
+      if(item){
+        d.style.setProperty('--sc', item.f.c);
+        var drv = item.f.d, comp = item.f.comp;
+        d.innerHTML =
+          '<span class="e">'+item.f.e+'</span>'+
+          '<div><div class="nm">'+item.f.n+'</div>'+
+          '<div class="idx">'+item.f.si+'%</div>'+
+          '<div class="comp-facts">'+
+            'Б '+comp.p+' · Ж '+comp.f+' · У '+comp.c+
+            '<br>Клетчатка '+comp.fib+' · Вода '+comp.w+' · Порция '+comp.wt+
+          '</div>'+
+          '<div class="drv">'+
+            ['Б','К','В','О'].map(function(k){
+              return '<span><i'+(drv[k] ? ' class="on"' : '')+'></i>'+k+'</span>';
+            }).join('')+
+          '</div></div>';
+      } else {
+        d.innerHTML = '<span class="ph">Выберите продукт слева</span>';
+      }
+      slots.appendChild(d);
+    }
+    if(ratio){
+      if(selected.length === 2){
+        var a = selected[0].f, b = selected[1].f;
+        var hi = a.si >= b.si ? a : b;
+        var lo = a.si >= b.si ? b : a;
+        var x = hi.si / Math.max(1, lo.si);
+        ratio.innerHTML =
+          '<div class="x">×'+fmt(x,1)+'</div>'+
+          '<p><b>'+hi.n+'</b> даёт примерно в '+fmt(x,1)+
+          ' раза больше сытости на те же 240 ккал, чем <b>'+lo.n+'</b>. '+
+          'Смотрите на состав: у более сытного обычно больше белка, клетчатки и воды на порцию.</p>';
+      } else {
+        ratio.innerHTML = '<p style="color:var(--faint)">Выберите два продукта, чтобы сравнить.</p>';
+      }
+    }
+  }
+  renderSlots();
+}
+
+/* ======================= БЕЛОК (без пола) ======================= */
+
+function initProtein(){
+  var wR = $('wRange'), hR = $('hRange'), wV = $('wVal'), hV = $('hVal');
+  if(!wR || !hR) return;
+
+  var state = { age:35, act:'mid', goal:'keep' };
+
+  function setSeg(id, val){
+    var seg = $(id); if(!seg) return;
+    [].forEach.call(seg.querySelectorAll('button'), function(b){
+      b.setAttribute('aria-pressed', b.dataset.v === val ? 'true' : 'false');
+    });
+  }
+
+  function bindSeg(id, key){
+    var seg = $(id); if(!seg) return;
+    seg.addEventListener('click', function(e){
+      var b = e.target.closest('button'); if(!b) return;
+      state[key] = b.dataset.v;
+      setSeg(id, state[key]);
+      calc();
+    });
+  }
+  bindSeg('segAct','act'); bindSeg('segGoal','goal');
+
+  var ageMinus = $('ageMinus'), agePlus = $('agePlus'), ageValEl = $('ageVal'), ageHint = $('ageHint');
+  function syncAge(){
+    if(ageValEl) ageValEl.textContent = state.age;
+    if(ageHint){
+      ageHint.style.color = state.age >= 65 ? 'var(--warn)' : 'var(--faint)';
+      ageHint.style.fontWeight = state.age >= 65 ? '600' : '400';
+    }
+  }
+  if(ageMinus) ageMinus.addEventListener('click', function(){
+    state.age = clamp(state.age-1, 14, 100); syncAge(); calc();
+  });
+  if(agePlus) agePlus.addEventListener('click', function(){
+    state.age = clamp(state.age+1, 14, 100); syncAge(); calc();
+  });
+
+  var builder = $('protBuilder');
+  var picked = [];
+
+  function renderBuilder(loG, hiG){
+    if(!builder) return;
+    var total = picked.reduce(function(s,x){ return s + x.g; }, 0);
+    var lo = loG, hi = hiG;
+    var span = Math.max(hi*1.4, total, 1);
+
+    builder.innerHTML =
+      '<div class="builder-head">'+
+        '<h3>Соберите день</h3>'+
+        '<span class="builder-target">цель: <b>'+lo+'–'+hi+' г</b></span>'+
+        '<button class="btn builder-reset" id="protReset" type="button">Сбросить</button>'+
+      '</div>'+
+      '<div class="b-chips" id="protChips"></div>'+
+      '<div class="b-day" id="protDay"></div>'+
+      '<div class="b-track"><div class="b-band" style="left:'+(lo/span*100)+'%;width:'+((hi-lo)/span*100)+'%"></div><div class="b-fill" id="protFill" style="width:'+(total/span*100)+'%"></div></div>'+
+      '<div class="b-meta"><span class="b-total">'+Math.round(total)+' <small>г белка</small></span>'+
+        '<span class="badge '+(total>=lo?'ok':'info')+'">'+
+          (total<lo ? 'ещё '+Math.round(lo-total)+' г до нижней планки'
+                    : (total<=hi ? 'в целевом диапазоне'
+                                 : 'выше верхней планки — ок, если так задумано'))+
+        '</span></div>';
+
+    var chips = $('protChips');
+    PROTEIN_FOODS.forEach(function(f){
+      var b = document.createElement('button');
+      b.type = 'button'; b.className = 'b-chip';
+      b.innerHTML = '<span class="e">'+f.e+'</span><span class="n">'+f.n+'</span>'+
+                    '<span class="s">'+f.s+'</span><span class="g">+'+f.g+' г</span>';
+      b.addEventListener('click', function(){
+        picked.push({f:f, g:f.g});
+        renderBuilder(loG, hiG);
+      });
+      chips.appendChild(b);
+    });
+
+    var day = $('protDay');
+    if(!picked.length){
+      day.innerHTML = '<span class="empty">Добавляйте продукты — они появятся здесь.</span>';
+    } else {
+      picked.forEach(function(p, i){
+        var pill = document.createElement('span');
+        pill.className = 'pill';
+        pill.innerHTML = p.f.e+' '+p.f.n+' · '+p.g+' г'+
+          '<button type="button" aria-label="Убрать">✕</button>';
+        pill.querySelector('button').addEventListener('click', function(){
+          picked.splice(i,1); renderBuilder(loG, hiG);
+        });
+        day.appendChild(pill);
+      });
+    }
+
+    var reset = $('protReset');
+    if(reset) reset.addEventListener('click', function(){ picked = []; renderBuilder(loG, hiG); });
+  }
+
+  function calc(){
+    var w = +wR.value, h = +hR.value;
+    if(wV) wV.textContent = w;
+    if(hV) hV.textContent = h;
+
+    var bmi = w / Math.pow(h/100, 2);
+    var bmiChip = $('bmiChip');
+    if(bmiChip){
+      var cls = 'ok', txt = '';
+      if(bmi < 18.5){ cls='warn'; txt='недостаток'; }
+      else if(bmi < 25){ cls='ok'; txt='норма'; }
+      else if(bmi < 30){ cls='warn'; txt='избыток'; }
+      else { cls='bad'; txt='ожирение'; }
+      bmiChip.className = 'badge '+cls;
+      bmiChip.textContent = 'ИМТ '+fmt(bmi,1)+' · '+txt;
+    }
+
+    var coef = PROTEIN_COEF[state.goal] || PROTEIN_COEF.keep;
+    var loC = coef.lo, hiC = coef.hi;
+
+    var note = $('massNote');
+    var refWeight = w;
+    if(bmi >= 30){
+      refWeight = 25 * Math.pow(h/100, 2);
+      if(note){
+        note.hidden = false;
+        note.textContent = 'При ИМТ ≥30 расчёт ведём по «идеальному» весу ('+Math.round(refWeight)+' кг), чтобы не завышать норму.';
+      }
+    } else if(note){ note.hidden = true; }
+
+    if(state.age >= 65 && loC < 1.2){ loC = 1.2; }
+    var ageNote = $('ageNote');
+    if(ageNote) ageNote.hidden = !(state.age >= 65);
+
+    if(state.act === 'high'){ loC += 0.1; hiC += 0.1; }
+    else if(state.act === 'low'){ loC = Math.max(0.8, loC-0.1); hiC = Math.max(loC, hiC-0.1); }
+
+    var lo = Math.round(refWeight * loC);
+    var hi = Math.round(refWeight * hiC);
+
+    var loEl = $('protLo'), hiEl = $('protHi');
+    if(loEl) loEl.textContent = lo;
+    if(hiEl) hiEl.textContent = hi;
+
+    var meal = $('protMeal');
+    if(meal){
+      var mlo = Math.round(lo/3), mhi = Math.round(hi/3);
+      meal.innerHTML = '≈ <b>'+mlo+'–'+mhi+' г</b> на приём при трёхразовом питании';
+    }
+
+    renderBuilder(lo, hi);
+  }
+
+  wR.addEventListener('input', calc);
+  hR.addEventListener('input', calc);
+  setSeg('segAct', state.act);
+  setSeg('segGoal', state.goal);
+  syncAge();
+  calc();
+}
+/* ======================= ЖИРЫ ======================= */
+
+function initFat(){
+  var chips = $('fatChips'); if(!chips) return;
+  var disp = $('fatDisp'), emoji = $('fatEmoji'), name = $('fatName'),
+      verdict = $('fatVerdict'), tag = $('fatTag');
+  var barS = $('fatBarS'), barM = $('fatBarM'), barP = $('fatBarP'), barR = $('fatBarR');
+  var vS = $('fatValS'), vM = $('fatValM'), vP = $('fatValP');
+
+  function paint(f){
+    if(emoji) emoji.textContent = f.e;
+    if(name) name.textContent = f.n;
+    if(verdict) verdict.textContent = f.v;
+    if(tag) tag.textContent = f.tag;
+    if(barS) barS.style.width = f.S+'%';
+    if(barM) barM.style.width = f.M+'%';
+    if(barP) barP.style.width = f.P+'%';
+    if(barR) barR.style.width = Math.max(0, 100 - f.S - f.M - f.P)+'%';
+    if(vS) vS.textContent = f.S;
+    if(vM) vM.textContent = f.M;
+    if(vP) vP.textContent = f.P;
+    if(disp){
+      disp.classList.remove('swap'); void disp.offsetWidth; disp.classList.add('swap');
+    }
+  }
+
+  chips.innerHTML = '';
+  FAT_FOODS.forEach(function(f, i){
+    var b = document.createElement('button');
+    b.type = 'button'; b.className = 'fat-chip';
+    b.setAttribute('aria-pressed', i===0 ? 'true' : 'false');
+    b.dataset.id = f.id;
+    b.innerHTML = '<span class="e">'+f.e+'</span><span>'+f.n+'</span>';
+    b.addEventListener('click', function(){
+      [].forEach.call(chips.querySelectorAll('.fat-chip'), function(x){
+        x.setAttribute('aria-pressed', x===b ? 'true' : 'false');
+      });
+      paint(f);
+    });
+    chips.appendChild(b);
+  });
+  paint(FAT_FOODS[0]);
+}
+
+/* ======================= ГИ ======================= */
+
+function initGI(){
+  var wrap = $('giChips'); if(!wrap) return;
+  var empty = $('giEmpty');
+  var chips = wrap.querySelectorAll('.chip[data-gi]');
+
+  function sync(){
+    var any = false;
+    [].forEach.call(chips, function(c){
+      var id = c.dataset.gi;
+      var g = document.getElementById('g-'+id);
+      var on = c.getAttribute('aria-pressed') === 'true';
+      if(g) g.classList.toggle('on', on);
+      if(on) any = true;
+    });
+    if(empty) empty.style.display = any ? 'none' : 'block';
+  }
+
+  [].forEach.call(chips, function(c){
+    c.addEventListener('click', function(){
+      var on = c.getAttribute('aria-pressed') === 'true';
+      c.setAttribute('aria-pressed', on ? 'false' : 'true');
+      sync();
     });
   });
-  hv.addEventListener('pointerleave',function(){hv.style.setProperty('--mx',0);hv.style.setProperty('--my',0)});
-})();
+  sync();
+}
 
-/* ================= СКАЧАТЬ ШПАРГАЛКУ ================= */
-$('btnDownload').addEventListener('click',function(){
-var p=state.prot,o=p.out,wtr=state.water.w;
-var goal={lose:'снижение веса',keep:'поддержание',gain:'набор мышц'}[p.goal];
-var CR=String.fromCharCode(13),LF=String.fromCharCode(10),BOM=String.fromCharCode(65279);
-var lines=[
-'НУТРИЕНТЫ: ШПАРГАЛКА НА ХОЛОДИЛЬНИК',
-'======================================',
-'',
-'ВАШИ РАСЧЁТЫ ИЗ ГИДА',
-'• Белок: '+o[0]+'–'+o[1]+' г/день (вес '+p.w+' кг, рост '+p.h+' см, возраст '+p.age+', цель — '+goal+').',
-'  Это ≈ '+Math.round(o[0]/3)+'–'+Math.round(o[1]/3)+' г за приём при трёхразовом питании.',
-'• Вода: ≈ '+fmt1(wtr*0.03)+' л всей жидкости в день, из напитков ≈ '+fmt1(wtr*0.024)+' л.',
-'• Клетчатка: 25–35 г в день.',
-'',
-'ПРАВИЛО ТАРЕЛКИ',
-'½ — овощи и фрукты · ¼ — белок · ¼ — сложные углеводы + вода.',
-'',
-'С ЭТОЙ НЕДЕЛИ',
-'1. Белок в каждый приём пищи.',
-'2. Овощи и фрукты от 400 г в день.',
-'3. Половина зерновых — цельные; сладкие напитки — редкость.',
-'4. Рыба 2 раза в неделю, горсть орехов (~30 г) в день.',
-'5. Йодированная соль; витамин D — обсудить на приёме.',
-'',
-'ПАМЯТКА ПО ФАКТАМ',
-'• Жиры 9 ккал/г, белки и углеводы — по 4.',
-'• На переваривание белка уходит 20–30% его калорий.',
-'• Сытость двигают белок, клетчатка, вода и объём.',
-'• Насыщенные жиры — менее 10% калорийности (ВОЗ).',
-'',
-'При болезнях почек, сердца и других хронических состояниях нормы',
-'обсуждайте со своим врачом. Материал образовательный и не заменяет консультацию.'
-];
-var blob=new Blob([BOM+lines.join(CR+LF)],{type:'text/plain;charset=utf-8'});
-var url=URL.createObjectURL(blob),a=document.createElement('a');
-a.href=url;a.download='nutrienty-shpargalka.txt';document.body.appendChild(a);a.click();a.remove();
-setTimeout(function(){URL.revokeObjectURL(url)},2000);
-});
-/* ================= СТАРТ ================= */
-var init=0,m=location.hash.match(/glava-(\d+)/);
-if(m)init=clamp(+m[1]-1,0,N-1);
-goTo(init);
-requestAnimationFrame(function(){requestAnimationFrame(function(){
-  $('app').classList.remove('boot')})});
+/* ======================= КЛЕТЧАТКА ======================= */
+
+function initFiber(){
+  var host = $('fiberBuilder'); if(!host) return;
+  var picked = [];
+
+  function render(){
+    var total = picked.reduce(function(s,x){ return s + x.g; }, 0);
+    var target = FIBER_TARGET;
+    var span = Math.max(target*1.6, total, 1);
+    var pct = total/span*100;
+    var inRange = total >= target*0.8 && total <= target*1.4;
+    var below = total < target*0.8;
+    var cls = inRange ? 'ok' : (below ? 'info' : 'warn');
+    var msg = below
+      ? 'ещё '+Math.round(target-total)+' г до ориентира'
+      : (inRange ? 'в целевом диапазоне' : 'выше — не страшно, если есть вода');
+
+    host.innerHTML =
+      '<div class="builder-head">'+
+        '<h3>Соберите клетчатку дня</h3>'+
+        '<span class="builder-target">ориентир EFSA: <b>'+target+' г</b></span>'+
+        '<button class="btn builder-reset" id="fiberReset" type="button">Сбросить</button>'+
+      '</div>'+
+      '<div class="b-chips" id="fiberChips"></div>'+
+      '<div class="b-day" id="fiberDay"></div>'+
+      '<div class="b-track"><div class="b-band" style="left:'+(target*0.8/span*100)+'%;width:'+((target*0.6)/span*100)+'%"></div>'+
+        '<div class="b-fill" id="fiberFill" style="width:'+pct+'%"></div></div>'+
+      '<div class="b-meta"><span class="b-total">'+fmt(total,1)+' <small>г клетчатки</small></span>'+
+        '<span class="badge '+cls+'">'+msg+'</span></div>';
+
+    var chips = $('fiberChips');
+    FIBER_FOODS.forEach(function(f){
+      var b = document.createElement('button');
+      b.type = 'button'; b.className = 'b-chip';
+      b.innerHTML = '<span class="e">'+f.e+'</span><span class="n">'+f.n+'</span>'+
+                    '<span class="s">'+f.s+'</span><span class="g">+'+fmt(f.g,1)+' г</span>';
+      b.addEventListener('click', function(){ picked.push({f:f, g:f.g}); render(); });
+      chips.appendChild(b);
+    });
+
+    var day = $('fiberDay');
+    if(!picked.length){
+      day.innerHTML = '<span class="empty">Добавляйте продукты — они появятся здесь.</span>';
+    } else {
+      picked.forEach(function(p, i){
+        var pill = document.createElement('span');
+        pill.className = 'pill';
+        pill.innerHTML = p.f.e+' '+p.f.n+' · '+fmt(p.g,1)+' г'+
+          '<button type="button" aria-label="Убрать">✕</button>';
+        pill.querySelector('button').addEventListener('click', function(){
+          picked.splice(i,1); render();
+        });
+        day.appendChild(pill);
+      });
+    }
+
+    var reset = $('fiberReset');
+    if(reset) reset.addEventListener('click', function(){ picked = []; render(); });
+  }
+  render();
+}
+
+/* ======================= ВОДА ======================= */
+
+function initWater(){
+  var range = $('waterRange'); if(!range) return;
+  var val = $('waterVal'), total = $('waterTotal'), drinks = $('waterDrinks'), glasses = $('glasses');
+  var WATER_PER_KG = 30;
+
+  function render(){
+    var w = +range.value;
+    if(val) val.textContent = w;
+    syncFill(range);
+    var ml = w * WATER_PER_KG;
+    var L = ml/1000;
+    if(total) total.textContent = fmt(L,1);
+    if(drinks) drinks.textContent = fmt(L*0.8,1)+' л';
+
+    if(glasses){
+      glasses.innerHTML = '';
+      var n = Math.max(4, Math.min(12, Math.round(L/0.25)));
+      var filled = Math.round(L/0.25);
+      for(var i=0;i<n;i++){
+        var svg = document.createElementNS('http://www.w3.org/2000/svg','svg');
+        svg.setAttribute('class','glass' + (i < filled ? ' on' : ''));
+        svg.setAttribute('viewBox','0 0 24 24');
+        svg.innerHTML = '<use href="#cup"/>';
+        glasses.appendChild(svg);
+      }
+    }
+  }
+  range.addEventListener('input', render);
+  render();
+}
+
+/* ======================= КВИЗ ======================= */
+
+function initQuiz(){
+  var box = $('quizBox'); if(!box) return;
+  var idx = 0, score = 0, answered = false;
+
+  function renderQ(){
+    answered = false;
+    var q = QUIZ[idx];
+    box.innerHTML =
+      '<div class="quiz-card">'+
+        '<div class="quiz-meta">'+
+          '<span class="badge info">Вопрос '+(idx+1)+' / '+QUIZ.length+'</span>'+
+          '<div class="qdots">'+
+            QUIZ.map(function(_,i){
+              var c = i<idx ? 'done' : (i===idx ? 'cur' : '');
+              return '<i class="'+c+'"></i>';
+            }).join('')+
+          '</div>'+
+        '</div>'+
+        '<p class="quiz-q">'+q.q+'</p>'+
+        '<div class="quiz-ans">'+
+          '<button class="qbtn myth" data-v="false" type="button">Миф</button>'+
+          '<button class="qbtn fact" data-v="true"  type="button">Факт</button>'+
+        '</div>'+
+        '<div id="quizExpl"></div>'+
+      '</div>';
+
+    [].forEach.call(box.querySelectorAll('.qbtn'), function(b){
+      b.addEventListener('click', function(){ answer(b); });
+    });
+  }
+
+  function answer(btn){
+    if(answered) return;
+    answered = true;
+    var q = QUIZ[idx];
+    var pick = btn.dataset.v === 'true';
+    var right = (pick === q.fact);
+    if(right) score++;
+
+    [].forEach.call(box.querySelectorAll('.qbtn'), function(b){
+      b.disabled = true;
+      var v = b.dataset.v === 'true';
+      if(v === q.fact) b.classList.add('is-right');
+      else if(b === btn) b.classList.add('is-wrong');
+    });
+
+    var expl = $('quizExpl');
+    if(expl){
+      expl.innerHTML =
+        '<div class="quiz-expl">'+
+          '<div class="vt '+(right?'ok':'no')+'">'+(right?'Верно':'Не совсем')+'</div>'+
+          '<p>'+q.ok+'</p>'+
+          '<div class="src">Источник: '+q.src+'</div>'+
+          '<div class="quiz-next"><button class="btn btn-acc" id="quizNext" type="button">'+
+            (idx < QUIZ.length-1 ? 'Следующий' : 'Итог')+
+          '</button></div>'+
+        '</div>';
+      var nx = $('quizNext');
+      if(nx) nx.addEventListener('click', function(){
+        if(idx < QUIZ.length-1){ idx++; renderQ(); }
+        else end();
+      });
+    }
+  }
+
+  function end(){
+    var msg;
+    if(score === QUIZ.length) msg = 'Идеально. Похоже, вы уже разбираетесь в нутриентах лучше среднего.';
+    else if(score >= QUIZ.length*0.67) msg = 'Хороший результат. Часть мифов ещё цепляет — перечитайте главы 2, 5 и 7.';
+    else msg = 'Есть над чем поработать. Ничего страшного: пройдите гид ещё раз — теперь с калькуляторами.';
+
+    box.innerHTML =
+      '<div class="quiz-card quiz-end">'+
+        '<div class="quiz-score">'+score+'<small> / '+QUIZ.length+'</small></div>'+
+        '<p class="vd">'+msg+'</p>'+
+        '<div class="row">'+
+          '<button class="btn btn-acc" id="quizRestart" type="button">Пройти ещё раз</button>'+
+          '<button class="btn" id="quizSources" type="button">К шпаргалке</button>'+
+        '</div>'+
+      '</div>';
+
+    var r = $('quizRestart');
+    if(r) r.addEventListener('click', function(){ idx = 0; score = 0; renderQ(); });
+    var s = $('quizSources');
+    if(s) s.addEventListener('click', function(){ go(10); });
+  }
+
+  renderQ();
+}
+
+/* ======================= PDF (печать) ======================= */
+
+function initDownload(){
+  var btn = $('btnDownload'); if(!btn) return;
+
+  btn.addEventListener('click', function(){
+    var sheet = $('pdfSheet'); if(!sheet) return;
+
+    var protLo = $('protLo') ? $('protLo').textContent : '—';
+    var protHi = $('protHi') ? $('protHi').textContent : '—';
+    var waterTotal = $('waterTotal') ? $('waterTotal').textContent : '—';
+    var waterDrinks = $('waterDrinks') ? $('waterDrinks').textContent : '—';
+    var bmi = $('bmiChip') ? $('bmiChip').textContent : '—';
+
+    var date = new Date();
+    var dateStr = date.getDate()+'.'+(date.getMonth()+1)+'.'+date.getFullYear();
+
+    sheet.innerHTML =
+      '<h1>Нутриенты: шпаргалка</h1>'+
+      '<p class="sub">Персональные ориентиры · '+dateStr+'</p>'+
+
+      '<h2>Белок</h2>'+
+      '<table>'+
+        '<tr><td>Ваша норма (диапазон)</td><td>'+protLo+'–'+protHi+' г/сутки</td></tr>'+
+        '<tr><td>На приём при трёхразовом питании</td><td>'+Math.round(protLo/3)+'–'+Math.round(protHi/3)+' г</td></tr>'+
+        '<tr><td>ИМТ</td><td>'+bmi+'</td></tr>'+
+      '</table>'+
+
+      '<h2>Вода</h2>'+
+      '<table>'+
+        '<tr><td>Суммарная жидкость (ориентир ~30 мл/кг)</td><td>'+waterTotal+' л/сутки</td></tr>'+
+        '<tr><td>Из напитков</td><td>'+waterDrinks+' л</td></tr>'+
+      '</table>'+
+
+      '<h2>Клетчатка</h2>'+
+      '<table>'+
+        '<tr><td>Ориентир EFSA</td><td>25 г/сутки</td></tr>'+
+        '<tr><td>Практический диапазон</td><td>25–35 г/сутки</td></tr>'+
+      '</table>'+
+
+      '<h2>Правило тарелки</h2>'+
+      '<table>'+
+        '<tr><td>Овощи и фрукты</td><td>½ тарелки</td></tr>'+
+        '<tr><td>Белок</td><td>¼ тарелки</td></tr>'+
+        '<tr><td>Сложные углеводы</td><td>¼ тарелки</td></tr>'+
+      '</table>'+
+
+      '<h2>Ключевые цифры</h2>'+
+      '<table>'+
+        '<tr><td>Энергия: белок / жиры / углеводы</td><td>4 / 9 / 4 ккал на грамм</td></tr>'+
+        '<tr><td>TEF (доля калорий на переваривание)</td><td>белок 20–30%, углеводы 5–10%, жиры 0–3%</td></tr>'+
+        '<tr><td>Насыщенные жиры</td><td>менее 10% калорийности</td></tr>'+
+        '<tr><td>Трансжиры</td><td>к минимуму</td></tr>'+
+        '<tr><td>Рыба (жирная, EPA/DHA)</td><td>2 раза в неделю</td></tr>'+
+        '<tr><td>Орехи</td><td>горсть ~30 г в день</td></tr>'+
+      '</table>'+
+
+      '<h2>С этой недели</h2>'+
+      '<table>'+
+        '<tr><td>Белок в каждый приём пищи</td><td>25–40 г за раз</td></tr>'+
+        '<tr><td>Овощи и фрукты</td><td>от 400 г в день</td></tr>'+
+        '<tr><td>Половина зерновых</td><td>цельные</td></tr>'+
+        '<tr><td>Йодированная соль</td><td>дома</td></tr>'+
+      '</table>'+
+
+      '<p class="foot">Источники: Holt et al., 1995; WHO Saturated and trans-fatty acid intake, 2023; PROT-AGE 2013; Morton 2018; EFSA DRV (вода; углеводы и клетчатка), 2010 (действуют); RDA (IOM) 0,8 г/кг.<br>'+
+      'Материал носит образовательный характер и не заменяет очную консультацию. При хронических заболеваниях норму белка, воды и любые добавки обсуждайте со своим врачом.</p>';
+
+    window.print();
+  });
+}
+
+/* ======================= FLIP-КАРТОЧКИ ======================= */
+
+function initFlip(){
+  [].forEach.call(document.querySelectorAll('.flip'), function(card){
+    card.addEventListener('click', function(){
+      var on = card.classList.toggle('flipped');
+      card.setAttribute('aria-pressed', on ? 'true' : 'false');
+    });
+  });
+}
+
+/* ======================= ПАРАЛЛАКС ======================= */
+
+function initHeroParallax(){
+  var vis = $('heroVis'); if(!vis || RM) return;
+  var hero = vis.closest('.hero'); if(!hero) return;
+  hero.addEventListener('mousemove', function(e){
+    var r = hero.getBoundingClientRect();
+    var mx = (e.clientX - r.left)/r.width - .5;
+    var my = (e.clientY - r.top)/r.height - .5;
+    vis.style.setProperty('--mx', mx.toFixed(3));
+    vis.style.setProperty('--my', my.toFixed(3));
+  });
+  hero.addEventListener('mouseleave', function(){
+    vis.style.setProperty('--mx', 0);
+    vis.style.setProperty('--my', 0);
+  });
+}
+
+/* ======================= BOOT ======================= */
+
+function boot(){
+  var app = $('app');
+  if(app) app.classList.remove('boot');
+  window.__hydMain = true;
+
+  try{
+    initNav();
+    buildTicker();
+    initEnergy();
+    initTEF();
+    initSatiety();
+    initProtein();
+    initFat();
+    initGI();
+    initFiber();
+    initWater();
+    initQuiz();
+    initDownload();
+    initFlip();
+    initHeroParallax();
+  }catch(e){
+    if(window.console && console.error) console.error(e);
+  }
+}
+
+if(document.readyState === 'loading'){
+  document.addEventListener('DOMContentLoaded', boot);
+} else {
+  boot();
+}
+
 })();
 </script>
 </body>
