@@ -1153,7 +1153,6 @@ if(document.readyState==='loading'){document.addEventListener('DOMContentLoaded'
 <script>
 (function(){
 'use strict';
-try{
 /* ================= ХЕЛПЕРЫ ================= */
 var $=function(id){return document.getElementById(id)};
 var RM=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -1629,7 +1628,7 @@ document.addEventListener('keydown',function(e){
   else if(e.key==='End'){e.preventDefault();goTo(N-1)}
 });
 
-/* свайпы (не задевают ползунки и кнопки) */
+/* свайпы */
 (function(){
   var st=$('stage'),ts=null;
   st.addEventListener('touchstart',function(e){
@@ -1750,39 +1749,6 @@ if(m)init=clamp(+m[1]-1,0,N-1);
 goTo(init);
 requestAnimationFrame(function(){requestAnimationFrame(function(){
   $('app').classList.remove('boot')})});
-}catch(err){
-  console.error('Нутриенты: ошибка инициализации',err);
-  var ss=document.querySelectorAll('.slide'),cur=0;
-  function paint(){
-    for(var k=0;k<ss.length;k++){
-      ss[k].classList.toggle('is-active',k===cur);
-      ss[k].classList.toggle('before',k<cur);
-      ss[k].classList.toggle('after',k>cur);
-      ss[k].inert=k!==cur;
-    }
-    var t=document.getElementById('slideTitle');if(t)t.textContent='Глава '+(cur+1)+' из '+ss.length;
-    var f=document.getElementById('fracBottom');if(f)f.textContent=(cur+1)+' / '+ss.length;
-    var c=document.getElementById('counterTop');if(c)c.textContent=(cur<9?'0':'')+(cur+1)+' / '+ss.length;
-    var p=document.getElementById('progressLine');if(p)p.style.width=(cur/(ss.length-1)*100)+'%';
-    var bp=document.getElementById('btnPrev');if(bp)bp.disabled=cur===0;
-    var bt=document.getElementById('btnPrevTop');if(bt)bt.disabled=cur===0;
-  }
-  function go(n){cur=Math.max(0,Math.min(ss.length-1,n));paint()}
-  [['btnNext',1],['btnNextTop',1],['btnPrev',-1],['btnPrevTop',-1]].forEach(function(pair){
-    var b=document.getElementById(pair[0]);
-    if(b)b.onclick=function(){
-      if(pair[0]==='btnNext'&&cur===ss.length-1){go(0)}else{go(cur+pair[1])}
-    };
-  });
-  var st=document.getElementById('btnStart');if(st)st.onclick=function(){go(1)};
-  var rs=document.getElementById('btnRestart');if(rs)rs.onclick=function(){go(0)};
-  var app=document.getElementById('app');if(app)app.classList.remove('boot');
-  paint();
-  var ban=document.createElement('div');
-  ban.style.cssText='position:fixed;left:12px;right:12px;bottom:86px;z-index:90;background:#3a1420;border:1px solid #FF5A6E;color:#F2EAD9;padding:10px 14px;border-radius:12px;font:13px/1.45 sans-serif';
-  ban.textContent='Часть интерактива не запустилась: '+(err&&err.message?err.message:err)+'. Листание работает; текст этой плашки укажет точную причину.';
-  document.body.appendChild(ban);
-}
 })();
 </script>
 </body>
