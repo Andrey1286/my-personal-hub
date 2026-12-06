@@ -272,6 +272,15 @@ kbd{border:1px solid var(--hair);border-bottom-width:2px;border-radius:6px;paddi
 .prot-big small{font:600 15px var(--sans);color:var(--dim)}
 .prot-meal{font-size:14px;color:var(--dim);margin-top:8px}
 .prot-meal b{color:var(--cream)}
+  .goal-hint{font-size:12.5px;color:var(--faint);line-height:1.5;margin:6px 0 0}
+.goal-bars{margin-top:12px;display:grid;gap:6px}
+.goal-bar{display:grid;grid-template-columns:96px 1fr 72px;gap:8px;align-items:center;font-size:11.5px;color:var(--faint)}
+.goal-bar .gb-name{white-space:nowrap}
+.goal-bar .gb-track{position:relative;height:9px;border-radius:5px;background:rgba(0,0,0,.32);overflow:hidden}
+.goal-bar .gb-fill{position:absolute;top:0;bottom:0;border-radius:5px;background:linear-gradient(90deg,color-mix(in srgb,var(--gc) 55%,#000),var(--gc));transition:width .3s,left .3s}
+.goal-bar .gb-val{text-align:right;font-variant-numeric:tabular-nums;color:var(--dim)}
+.goal-bar.is-active .gb-name{color:var(--cream);font-weight:600}
+.goal-bar.is-active .gb-val{color:var(--cream);font-weight:600}
 .prot-safe{font-size:12px;color:var(--faint);border-top:1px dashed var(--hair);margin-top:14px;padding-top:10px}
 .two-ctl{display:grid;grid-template-columns:1fr 1fr;gap:14px;align-items:end}
 .age-hint{font-size:11px;color:var(--faint);margin-top:4px}
@@ -658,7 +667,7 @@ kbd{border:1px solid var(--hair);border-bottom-width:2px;border-radius:6px;paddi
         <div class="ghost" aria-hidden="true">06</div>
         <div class="kicker" data-reveal style="--d:0">Взгляд №4 · Стройматериал</div>
         <h2 data-reveal style="--d:1">Белок: сколько нужно <em>именно вам</em></h2>
-        <p class="lead" data-reveal style="--d:2">0,8 г/кг — это минимум для выживания, а не оптимум. При снижении веса белок защищает мышцы, после 65 — тормозит саркопению, при наборе — даёт материал для роста. Настройте параметры под себя.</p>
+                <p class="lead" data-reveal style="--d:2">0,8 г/кг — это минимум для выживания, а не оптимум. <b>При снижении веса белка нужно больше, чем при поддержании</b> — он защищает мышцы, пока организм в дефиците калорий. После 65 лет норма выше — это профилактика саркопении, при наборе — материал для роста мышц. Настройте параметры под себя.</p>
         <div class="prot-grid">
           <div class="panel no-swipe" data-reveal style="--d:3">
             <h3>Ваши параметры</h3>
@@ -688,7 +697,9 @@ kbd{border:1px solid var(--hair);border-bottom-width:2px;border-radius:6px;paddi
             <div class="prot-out-top"><span class="badge ok" id="bmiChip">ИМТ 25.2 · избыток</span></div>
             <p id="massNote" hidden></p>
             <div class="prot-big"><span id="protLo">78</span>–<span id="protHi">109</span> <small>г белка в день</small></div>
-            <p class="prot-meal" id="protMeal">≈ <b>26–36 г</b> на приём при трёхразовом питании</p>
+                        <p class="prot-meal" id="protMeal">≈ <b>26–36 г</b> на приём при трёхразовом питании</p>
+            <p class="goal-hint" id="goalHint"></p>
+            <div class="goal-bars" id="goalBars" aria-hidden="true"></div>
             <p id="ageNote" hidden>После 65 нижняя планка выше — от 1,2 г/кг: это профилактика саркопении, возрастного таяния мышц.</p>
             <p class="prot-safe">⚕️ При болезнях почек количество белка согласуют с врачом — это отдельная история, и калькулятор её не решает.</p>
           </div>
@@ -1085,7 +1096,7 @@ var FIBER_FOODS = [
 var QUIZ = [
   {q:'Белок нужно есть только спортсменам, обычному человеку хватает 0,8 г/кг.',
    fact:false,
-   ok:'0,8 г/кг — это минимум, чтобы не было дефицита. Для активного человека, при снижении веса и после 65 лет оптимум выше.',
+      ok:'0,8 г/кг — это минимум, чтобы не было дефицита. При снижении веса белка нужно больше, чем при поддержании: он защищает мышцы в дефиците калорий. После 65 лет — тоже выше, для профилактики саркопении.',
    src:'Morton 2018; PROT-AGE 2013'},
   {q:'Жиры полезны: важнее не «меньше жира», а какие именно жирные кислоты.',
    fact:true,
@@ -1627,7 +1638,48 @@ function initProtein(){
       meal.innerHTML = '≈ <b>'+mlo+'–'+mhi+' г</b> на приём при трёхразовом питании';
     }
 
+       updateGoalUI(lo, hi);
     renderBuilder(lo, hi);
+  }
+
+  function updateGoalUI(lo, hi){
+    var hint = $('goalHint');
+    if(hint){
+      if(state.goal === 'lose'){
+        hint.textContent = 'При снижении веса белка больше, чем при поддержании: он защищает мышцы, пока организм в дефиците калорий.';
+      } else if(state.goal === 'gain'){
+        hint.textContent = 'При наборе мышц белок — и стройматериал, и сигнал для роста. Отсюда самый высокий диапазон.';
+      } else {
+        hint.textContent = 'При поддержании веса достаточно среднего диапазона: 1,0–1,4 г/кг.';
+      }
+    }
+
+    var bars = $('goalBars');
+    if(!bars) return;
+    var w = +wR.value, h = +hR.value;
+    var refW = w;
+    var bmi = w / Math.pow(h/100, 2);
+    if(bmi >= 30) refW = 25 * Math.pow(h/100, 2);
+
+    var rows = [
+      {key:'keep', name:'поддержание', c:'#6FE3A5'},
+      {key:'lose', name:'снижение веса', c:'#FF6B4A'},
+      {key:'gain', name:'набор мышц',   c:'#FFB03A'}
+    ];
+    var maxHi = 2.4;
+    bars.innerHTML = rows.map(function(r){
+      var coef = PROTEIN_COEF[r.key];
+      var loG = Math.round(refW * coef.lo);
+      var hiG = Math.round(refW * coef.hi);
+      var left = (coef.lo / maxHi * 100);
+      var width = ((coef.hi - coef.lo) / maxHi * 100);
+      var active = (state.goal === r.key) ? ' is-active' : '';
+      return '<div class="goal-bar'+active+'" style="--gc:'+r.c+'">'+
+        '<span class="gb-name">'+r.name+'</span>'+
+        '<span class="gb-track"><span class="gb-fill" style="left:'+left+'%;width:'+width+'%"></span></span>'+
+        '<span class="gb-val">'+loG+'–'+hiG+' г</span>'+
+      '</div>';
+    }).join('');
   }
 
   wR.addEventListener('input', calc);
