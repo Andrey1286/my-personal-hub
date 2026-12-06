@@ -958,7 +958,7 @@ if(document.readyState==='loading'){document.addEventListener('DOMContentLoaded'
         <div class="ghost" aria-hidden="true">08</div>
         <div class="kicker" data-reveal style="--d:0">Взгляд №6 · Скорость</div>
         <h2 data-reveal style="--d:1">Углеводы: <em>скорость и клетчатка</em></h2>
-        <p class="lead" data-reveal style="--d:2">Одинаковые 50 г углеводов могут прийти в кровь «взрывом» или спокойной волной. Включайте продукты на графике и сравните. А ниже — соберите дневную норму клетчатки: больщинство людей едят 12–15 г вместо <b>25–35 г</b>.</p>
+        <p class="lead" data-reveal style="--d:2">Одинаковые 50 г углеводов могут прийти в кровь «взрывом» или спокойной волной. Включайте продукты на графике и сравните. А ниже — соберите дневную норму клетчатки: большинство людей едят 12–15 г вместо <b>25–35 г</b>.</p>
         <div class="gi-grid">
           <div class="panel no-swipe" data-reveal style="--d:3">
             <div class="gi-chips" id="giChips">
@@ -1736,7 +1736,8 @@ $('btnDownload').addEventListener('click',function(){
   'При болезнях почек, сердца и других хронических состояниях нормы',
   'обсуждайте со своим врачом. Материал образовательный и не заменяет консультацию.'
   ];
-  var blob=new Blob(['\uFEFF'+lines.join('\r\n')],{type:'text/plain;charset=utf-8'});
+  var NL=String.fromCharCode(13)+String.fromCharCode(10);
+var blob=new Blob([String.fromCharCode(65279)+lines.join(NL)],{type:'text/plain;charset=utf-8'});
   var url=URL.createObjectURL(blob),a=document.createElement('a');
   a.href=url;a.download='nutrienty-shpargalka.txt';document.body.appendChild(a);a.click();a.remove();
   setTimeout(function(){URL.revokeObjectURL(url)},2000);
