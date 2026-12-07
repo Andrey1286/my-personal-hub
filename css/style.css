@@ -829,3 +829,28 @@ footer .offer-link { font-weight: 800 !important; font-size: 1em !important; col
 @media (min-width: 769px) and (max-width: 1024px) {
     .carousel-item { flex: 0 0 calc(50% - 10px); }
 }
+/* ===== ЭФФЕКТ ПЕЧАТАНИЯ НА КНОПКЕ ЗАПИСИ ===== */
+.type-button { position: relative; }
+.type-button .type-sizer { visibility: hidden; }
+.type-button .type-live {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+.type-cursor {
+    display: inline-block;
+    width: 2px;
+    height: 1.15em;
+    background: currentColor;
+    margin-left: 3px;
+    animation: type-blink 0.9s step-end infinite;
+}
+@keyframes type-blink {
+    0%, 100% { opacity: 1; }
+    50% { opacity: 0; }
+}
