@@ -854,3 +854,24 @@ footer .offer-link { font-weight: 800 !important; font-size: 1em !important; col
     0%, 100% { opacity: 1; }
     50% { opacity: 0; }
 }
+/* ===== НОВОГОДНИЙ ШАРИК (скрывается сам после 14 января;
+   чтобы убрать совсем — удалите этот блок и разметку nyBall в index.html) ===== */
+.ny-ball {
+    display: none;
+    position: absolute;
+    top: 0;
+    left: 12px;
+    width: 44px;
+    z-index: 50;
+    pointer-events: none;
+    transform-origin: top center;
+    animation: ny-sway 4.5s ease-in-out infinite alternate;
+}
+.ny-ball svg { display: block; width: 100%; height: auto; }
+@keyframes ny-sway {
+    from { transform: rotate(-4deg); }
+    to { transform: rotate(4deg); }
+}
+@media (max-width: 768px) {
+    .ny-ball { width: 34px; left: 8px; }
+}
