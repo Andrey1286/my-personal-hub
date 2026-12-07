@@ -207,14 +207,15 @@
         }
     </style>
         
-    <!-- НОВОГОДНИЙ ШАРИК: показывается с 1 декабря по 14 января, затем скрывается сам.
-         Чтобы убрать совсем — удалите этот блок и блок «НОВОГОДНИЙ ШАРИК» в css/style.css -->
-    <div class="ny-ball" id="nyBall" aria-hidden="true">
-        <svg viewBox="0 0 44 56" xmlns="http://www.w3.org/2000/svg">
+    <!-- НОВОГОДНИЙ ШАРИК: виден с 1 декабря по 14 января, кликабельный -->
+    <div id="nyBall" aria-hidden="true"
+         style="display:none; position:absolute; top:0; left:12px; width:44px; height:56px; z-index:50; cursor:pointer; transform-origin:top center;">
+        <svg width="44" height="56" viewBox="0 0 44 56" xmlns="http://www.w3.org/2000/svg"
+             style="display:block; width:100%; height:100%;">
             <line x1="22" y1="0" x2="22" y2="9" stroke="#90a4ae" stroke-width="1.5"/>
             <circle cx="22" cy="11" r="3" fill="none" stroke="#c9a227" stroke-width="1.5"/>
             <rect x="17" y="13" width="10" height="7" rx="1.5" fill="#c9a227"/>
-                       <circle cx="22" cy="36" r="20" fill="url(#nyGrad)"/>
+            <circle cx="22" cy="36" r="20" fill="url(#nyGrad)"/>
             <path d="M6 30 Q22 40 38 30" stroke="rgba(255,255,255,0.45)" stroke-width="2" fill="none"/>
             <path d="M8 43 Q22 51 36 43" stroke="rgba(255,255,255,0.28)" stroke-width="2" fill="none"/>
             <ellipse cx="15" cy="28" rx="5" ry="7" fill="rgba(255,255,255,0.5)" transform="rotate(-22 15 28)"/>
@@ -234,13 +235,84 @@
             </defs>
         </svg>
     </div>
+    
+    <!-- Модальное окно шарика -->
+    <div id="nyModal" style="display:none; position:fixed; top:0; left:0; width:100%; height:100%; background:rgba(0,0,0,0.5); z-index:1000; justify-content:center; align-items:center;">
+        <div style="background:#fff; border-radius:16px; padding:30px; max-width:400px; width:90%; text-align:center; position:relative; box-shadow:0 10px 40px rgba(0,0,0,0.3);">
+            <button id="nyModalClose" style="position:absolute; top:10px; right:15px; background:none; border:none; font-size:24px; cursor:pointer; color:#666;">×</button>
+            <div id="nyModalContent"></div>
+        </div>
+    </div>
+    
+    <style>
+        @keyframes ny-swing {
+            0%, 100% { transform: rotate(0deg); }
+            25% { transform: rotate(-15deg); }
+            75% { transform: rotate(15deg); }
+        }
+        #nyBall.swinging {
+            animation: ny-swing 1s ease-in-out;
+        }
+        #nyModal {
+            display: none;
+        }
+        #nyModal.show {
+            display: flex;
+        }
+        @media (max-width: 768px) {
+            #nyBall { width: 34px !important; height: 43px !important; left: 8px !important; }
+        }
+    </style>
+    
     <script>
         (function() {
             var d = new Date();
             var m = d.getMonth();
-            var show = (m === 11) || (m === 0 && d.getDate() <= 14);
+            var day = d.getDate();
+            var show = (m === 11) || (m === 0 && day <= 14);
             var ball = document.getElementById('nyBall');
             if (ball) ball.style.display = show ? 'block' : 'none';
+            
+            if (show) {
+                ball.addEventListener('click', function() {
+                    ball.classList.add('swinging');
+                    setTimeout(function() { ball.classList.remove('swinging'); }, 1000);
+                    showNyModal();
+                });
+            }
+            
+            function showNyModal() {
+                var modal = document.getElementById('nyModal');
+                var content = document.getElementById('nyModalContent');
+                var now = new Date();
+                var moscowOffset = 3 * 60;
+                var utc = now.getTime() + now.getTimezoneOffset() * 60000;
+                var moscowTime = new Date(utc + moscowOffset * 60000);
+                
+                if (m === 11 || (m === 0 && day <= 31)) {
+                    // До Нового года
+                    var newYear = new Date(moscowTime.getFullYear() + (m === 11 ? 1 : 0), 0, 1, 0, 0, 0);
+                    if (m === 0) newYear.setFullYear(newYear.getFullYear() + 1);
+                    var diff = newYear - moscowTime;
+                    var days = Math.floor(diff / (1000 * 60 * 60 * 24));
+                    var hours = Math.floor((diff % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+                    content.innerHTML = '<div style="font-size:48px; margin-bottom:15px;">🎄</div><h2 style="color:#e53935; margin:0 0 15px 0;">До Нового года осталось:</h2><div style="font-size:32px; font-weight:700; color:#2c5282; margin-bottom:10px;">' + days + ' дн. ' + hours + ' ч.</div><div style="font-size:14px; color:#666;">по московскому времени</div>';
+                } else {
+                    // Поздравление
+                    content.innerHTML = '<div style="font-size:48px; margin-bottom:15px;">🎉</div><h2 style="color:#e53935; margin:0 0 15px 0;">С Новым Годом!</h2><p style="font-size:16px; color:#2c5282; line-height:1.5;">Пусть новый год принесёт здоровье, счастье и исполнение всех желаний!</p>';
+                }
+                
+                modal.classList.add('show');
+            }
+            
+            var closeBtn = document.getElementById('nyModalClose');
+            var modal = document.getElementById('nyModal');
+            closeBtn.addEventListener('click', function() {
+                modal.classList.remove('show');
+            });
+            modal.addEventListener('click', function(e) {
+                if (e.target === modal) modal.classList.remove('show');
+            });
         })();
     </script>
     <div id="progress-bar"></div>
