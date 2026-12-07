@@ -206,30 +206,7 @@
             .ny-decor { width: 76px; height: 30px; }
         }
     </style>
-        <!-- НОВОГОДНЯЯ ВЕТКА (справа): видна с 1 декабря по 15 января, скрывается сама.
-         Чтобы убрать совсем — удалите этот блок целиком. -->
-    <div id="nyBranch" aria-hidden="true"
-         style="display:none; position:absolute; top:0; right:0; width:150px; z-index:45; pointer-events:none;">
-        <img src="images/vetka.png" alt="" style="display:block; width:100%; height:auto;">
-    </div>
-    <style>
-        @media (max-width: 768px) {
-            #nyBranch { width: 80px; }
-        }
-        @media (max-width: 400px) {
-            #nyBranch { width: 64px; }
-        }
-    </style>
-    <script>
-        (function() {
-            var d = new Date();
-            var m = d.getMonth();
-            var day = d.getDate();
-            var show = (m === 11 && day >= 1) || (m === 0 && day <= 15);
-            var br = document.getElementById('nyBranch');
-            if (br) br.style.display = show ? 'block' : 'none';
-        })();
-    </script>
+        
     <!-- НОВОГОДНИЙ ШАРИК: показывается с 1 декабря по 14 января, затем скрывается сам.
          Чтобы убрать совсем — удалите этот блок и блок «НОВОГОДНИЙ ШАРИК» в css/style.css -->
     <div class="ny-ball" id="nyBall" aria-hidden="true">
