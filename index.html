@@ -159,16 +159,7 @@
                     <path d="M0 -8 V8 M-6.9 -4 L6.9 4 M-6.9 4 L6.9 -4 M0 -8 L-2.2 -5.8 M0 -8 L2.2 -5.8 M0 8 L-2.2 5.8 M0 8 L2.2 5.8" stroke="currentColor" stroke-width="1.4" fill="none" stroke-linecap="round"/>
                 </g>
             </defs>
-            <g class="ny-branch b2">
-                <path d="M2 4 Q 20 22 34 38 Q 42 47 48 52"/>
-                <path d="M8 10 L18 12 M14 17 L24 19 M20 24 L30 26 M26 31 L36 33 M32 38 L42 40 M38 45 L48 47"/>
-                <path d="M8 10 L2 16 M14 17 L8 23 M20 24 L14 30 M26 31 L20 37 M32 38 L26 44 M38 45 L32 51"/>
-            </g>
-            <g class="ny-branch">
-                <path d="M0 8 Q 36 14 72 17 Q 104 19 132 18"/>
-                <path d="M8 9 L13 19 M16 10 L21 20 M24 11 L29 21 M32 12 L37 22 M40 13 L45 23 M48 14 L53 24 M56 15 L61 25 M64 16 L69 26 M72 17 L77 26 M80 17 L85 26 M88 18 L93 27 M96 18 L101 27 M104 18 L109 27 M112 18 L117 27 M120 18 L125 27"/>
-                <path d="M10 8 L14 1 M18 9 L22 2 M26 10 L30 3 M34 11 L38 4 M42 12 L46 5 M50 13 L54 6 M58 14 L62 7 M66 15 L70 8 M74 16 L78 9 M82 16 L86 9 M90 17 L94 10 M98 17 L102 10 M106 17 L110 10 M114 17 L118 10 M122 17 L126 10"/>
-            </g>
+           
             <g transform="translate(70,34)"><g class="ny-flake"><use href="#nyFlake"/></g></g>
             <g transform="translate(94,16) scale(0.7)"><g class="ny-flake"><use href="#nyFlake"/></g></g>
             <g transform="translate(106,42) scale(0.85)"><g class="ny-flake"><use href="#nyFlake"/></g></g>
@@ -215,6 +206,31 @@
             .ny-decor { width: 76px; height: 30px; }
         }
     </style>
+        <!-- НОВОГОДНЯЯ ВЕТКА (справа): видна с 1 декабря по 15 января, скрывается сама.
+         Чтобы убрать совсем — удалите этот блок целиком. -->
+    <div id="nyBranch" aria-hidden="true"
+         style="display:none; position:absolute; top:0; right:0; width:150px; z-index:45; pointer-events:none;">
+        <img src="images/vetka.png" alt=""
+             style="display:block; width:100%; height:auto; transform: scaleX(-1);">
+    </div>
+    <style>
+        @media (max-width: 768px) {
+            #nyBranch { width: 80px; }
+        }
+        @media (max-width: 400px) {
+            #nyBranch { width: 64px; }
+        }
+    </style>
+    <script>
+        (function() {
+            var d = new Date();
+            var m = d.getMonth();
+            var day = d.getDate();
+            var show = (m === 11 && day >= 1) || (m === 0 && day <= 15);
+            var br = document.getElementById('nyBranch');
+            if (br) br.style.display = show ? 'block' : 'none';
+        })();
+    </script>
     <!-- НОВОГОДНИЙ ШАРИК: показывается с 1 декабря по 14 января, затем скрывается сам.
          Чтобы убрать совсем — удалите этот блок и блок «НОВОГОДНИЙ ШАРИК» в css/style.css -->
     <div class="ny-ball" id="nyBall" aria-hidden="true">
