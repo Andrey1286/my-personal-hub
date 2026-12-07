@@ -1136,6 +1136,32 @@
             document.getElementById('calories-result').style.display = 'none';
         }
     </script>
-
+<script>
+(function() {
+    var el = document.getElementById('type-text');
+    if (!el) return;
+    var phrases = ['Записаться на консультацию'];
+    var TYPE_SPEED = 70;
+    var DELETE_SPEED = 35;
+    var HOLD_FULL = 2600;
+    var HOLD_EMPTY = 500;
+    var p = 0, i = 0, deleting = false;
+    function tick() {
+        var text = phrases[p];
+        if (!deleting) {
+            i++;
+            el.textContent = text.slice(0, i);
+            if (i === text.length) { deleting = true; setTimeout(tick, HOLD_FULL); return; }
+            setTimeout(tick, TYPE_SPEED);
+        } else {
+            i--;
+            el.textContent = text.slice(0, i);
+            if (i === 0) { deleting = false; p = (p + 1) % phrases.length; setTimeout(tick, HOLD_EMPTY); return; }
+            setTimeout(tick, DELETE_SPEED);
+        }
+    }
+    setTimeout(tick, 600);
+})();
+</script>
 </body>
 </html>
