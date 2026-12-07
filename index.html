@@ -24,6 +24,57 @@
             } catch(e) {}
         })();
     </script>
+
+    <style>
+        /* ===== ТОЧКА ОПОРЫ: стили раздела ===== */
+        .psy-tabs { display: flex; gap: 8px; flex-wrap: wrap; margin: 20px 0 25px; }
+        .psy-tab { padding: 10px 18px; border-radius: 30px; background: var(--card-bg); color: var(--text-secondary); border: 1px solid var(--border-color); cursor: pointer; font-size: 0.9rem; font-weight: 600; font-family: inherit; transition: all 0.2s; }
+        .psy-tab:hover { border-color: var(--accent-blue); color: var(--accent-blue); }
+        .psy-tab.active { background: var(--accent-blue); color: #fff; border-color: var(--accent-blue); }
+        .psy-tab-content { display: none; }
+        .psy-tab-content.active { display: block; animation: psyFade 0.4s ease; }
+        @keyframes psyFade { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: translateY(0); } }
+        .psy-buttons { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 10px; }
+        .psy-btn { padding: 16px 10px; border: 1px solid var(--border-color); border-radius: 12px; background: var(--card-bg); font-size: 0.95rem; font-weight: 600; cursor: pointer; color: var(--text-primary); font-family: inherit; transition: all 0.25s; box-shadow: 0 2px 8px rgba(0,0,0,0.03); }
+        .psy-btn:hover { transform: translateY(-2px); border-color: var(--accent-blue); box-shadow: 0 6px 18px rgba(49,130,206,0.15); color: var(--accent-blue); }
+        .psy-btn-icon { display: block; font-size: 1.6rem; margin-bottom: 8px; }
+        .psy-result { display: none; margin-top: 25px; background: var(--card-bg); border: 1px solid var(--border-color); border-left: 6px solid var(--accent-blue); border-radius: 12px; padding: 25px; }
+        .psy-result.active { display: block; animation: psyFade 0.5s ease; }
+        .psy-question { font-size: 1.15rem; font-weight: 600; color: var(--text-primary); line-height: 1.5; margin-bottom: 12px; }
+        .psy-technique { color: var(--text-secondary); font-size: 0.95rem; line-height: 1.6; margin-bottom: 18px; }
+        .psy-cbt { background: var(--callout-blue-bg); border-left: 4px solid var(--callout-blue-border); border-radius: 8px; padding: 15px 18px; }
+        .psy-cbt-label { font-size: 0.72rem; font-weight: 700; letter-spacing: 0.8px; text-transform: uppercase; color: var(--accent-blue); margin-bottom: 8px; }
+        .psy-cbt-text { color: var(--text-secondary); font-size: 0.92rem; line-height: 1.6; }
+        .psy-repeat { margin-top: 18px; background: transparent; border: 2px solid var(--accent-blue); color: var(--accent-blue); padding: 10px 22px; border-radius: 30px; cursor: pointer; font-size: 0.9rem; font-weight: 600; font-family: inherit; transition: all 0.2s; }
+        .psy-repeat:hover { background: var(--accent-blue); color: #fff; }
+        .psy-start { background: linear-gradient(135deg, var(--accent-blue) 0%, var(--accent-hover) 100%); color: #fff; border: none; padding: 12px 28px; border-radius: 8px; font-size: 1rem; font-weight: 600; cursor: pointer; font-family: inherit; transition: transform 0.2s, box-shadow 0.2s; box-shadow: 0 4px 6px rgba(49,130,206,0.2); }
+        .psy-start:hover { transform: translateY(-2px); box-shadow: 0 6px 12px rgba(49,130,206,0.3); }
+        .psy-breath { display: none; text-align: center; margin-top: 25px; padding: 10px 0 20px; }
+        .psy-breath.active { display: block; }
+        .psy-breath-circle { width: 140px; height: 140px; border-radius: 50%; background: linear-gradient(135deg, var(--accent-blue), var(--accent-hover)); margin: 0 auto 20px; display: flex; align-items: center; justify-content: center; color: #fff; font-size: 2rem; font-weight: 700; transition: transform 4s ease-in-out; box-shadow: 0 8px 24px rgba(49,130,206,0.35); }
+        .psy-breath-circle.inhale { transform: scale(1.4); transition: transform 4s ease-in-out; }
+        .psy-breath-circle.hold { transform: scale(1.4); transition: transform 0.3s ease; }
+        .psy-breath-circle.exhale { transform: scale(1); transition: transform 6s ease-in-out; }
+        .psy-breath-label { font-size: 1rem; color: var(--text-secondary); font-weight: 600; }
+        .psy-guide { background: var(--hero-bg); border-radius: 12px; padding: 25px; }
+        .psy-guide-item { margin-bottom: 16px; padding-left: 20px; position: relative; font-size: 0.95rem; color: var(--text-secondary); line-height: 1.6; }
+        .psy-guide-item:last-child { margin-bottom: 0; }
+        .psy-guide-item::before { content: ''; position: absolute; left: 0; top: 9px; width: 8px; height: 8px; background: var(--accent-blue); border-radius: 50%; }
+        .psy-guide-item b { color: var(--text-primary); }
+        .psy-emergency { background: var(--warning-bg); border: 1px solid var(--warning-border); border-radius: 12px; padding: 25px; }
+        .psy-emergency-step { background: var(--card-bg); padding: 14px 16px; border-radius: 8px; margin-bottom: 10px; font-size: 0.93rem; line-height: 1.55; border-left: 3px solid var(--warning-text); color: var(--text-secondary); }
+        .psy-emergency-step b { color: var(--warning-text); }
+        .psy-phones { margin-top: 20px; padding: 16px 18px; background: var(--card-bg); border-radius: 8px; font-size: 0.93rem; color: var(--text-secondary); }
+        .psy-phones b { color: var(--text-primary); display: block; margin-bottom: 8px; }
+        .psy-phones a { display: block; color: var(--warning-text); font-weight: 700; font-size: 1.05rem; text-decoration: none; margin: 8px 0; }
+        .psy-phones a:hover { text-decoration: underline; }
+        .psy-footer-note { margin-top: 30px; font-size: 0.85rem; color: var(--muted); text-align: center; font-style: italic; }
+        @media (max-width: 520px) {
+            .psy-buttons { grid-template-columns: repeat(2, 1fr); }
+            .psy-result { padding: 20px 16px; }
+            .psy-guide, .psy-emergency { padding: 20px 16px; }
+        }
+    </style>
     
     <script type="application/ld+json">
     {
@@ -82,7 +133,7 @@
       "aggregateRating": {
         "@type": "AggregateRating",
         "ratingValue": "4.9",
-        "reviewCount": "150",
+        "reviewCount": "35",
         "bestRating": "5",
         "worstRating": "1"
       }
@@ -121,6 +172,7 @@
             <a href="#about" class="menu-link" data-section="about">Обо мне</a>
             <a href="#services" class="menu-link" data-section="services">Услуги</a>
             <a href="#calculators" class="menu-link" data-section="calculators">Быстро посчитать</a>
+            <a href="#psy" class="menu-link" data-section="psy">Точка опоры</a>
         </div>
         <button class="theme-toggle" id="themeToggle" aria-label="Переключить тему" title="Переключить тему">
             <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
@@ -156,7 +208,7 @@
             <hr class="section-divider">
 
             <section class="materials fade-in">
-                <h2>Полезные материалы (регулярно пополняются)</h2>
+                <h2>Полезные материалы</h2>
                 <p>Статьи и памятки, которые я подготовил для вас.</p>
                 <div style="text-align: center; margin: -20px 0 35px 0;">
                     <a href="https://docs.google.com/forms/d/e/1FAIpQLScz9glhVyF7CM9WCYZD4um0A_pel-PAcffnVDs4xNWdxKIuzw/viewform?usp=header" target="_blank" rel="noopener" class="card-button" style="padding: 10px 22px; font-size: 0.95rem;">
@@ -531,8 +583,8 @@
 
                     <hr class="section-divider">
 
-                    <h3>Профессиональные медицинские калькуляторы</h3>
-                    <p>СКФ, FINDRISC, SCORE2, FIB-4 и другие</p>
+                    <h3>🧮 Профессиональные медицинские калькуляторы</h3>
+                    <p>Отдельный ресурс с калькуляторами для врачей: СКФ, FINDRISC, SCORE2, FIB-4, биологический возраст и другие.</p>
                     <div class="cards">
                         <div class="card-item">
                             <a href="https://andrey1286.github.io/MedCalculator/" target="_blank" class="card">
@@ -543,6 +595,86 @@
                         </div>
                     </div>
 
+                </div>
+            </section>
+        </div>
+
+        <div id="section-psy" class="page-section" style="display:none;">
+            <section class="materials fade-in">
+                <div class="about-text">
+                    <h3>Точка опоры</h3>
+                    <p>Выберите состояние, в котором вы сейчас находитесь. Вы получите вопрос, который поможет вернуться к себе, и конкретную практику из когнитивно-поведенческой терапии.</p>
+
+                    <div class="psy-tabs">
+                        <button class="psy-tab active" onclick="psyShowTab('states', event)">Состояния</button>
+                        <button class="psy-tab" onclick="psyShowTab('practice', event)">Дыхание</button>
+                        <button class="psy-tab" onclick="psyShowTab('guide', event)">Как пользоваться</button>
+                        <button class="psy-tab" onclick="psyShowTab('emergency', event)">Если совсем тяжело</button>
+                    </div>
+
+                    <div class="psy-tab-content active" id="psy-tab-states">
+                        <h3>Что вы сейчас чувствуете?</h3>
+                        <div class="psy-buttons">
+                            <button class="psy-btn" onclick="psyShowMessage('motivation')"><span class="psy-btn-icon">🔋</span>Нет мотивации</button>
+                            <button class="psy-btn" onclick="psyShowMessage('bored')"><span class="psy-btn-icon">🥱</span>Скучно</button>
+                            <button class="psy-btn" onclick="psyShowMessage('tired')"><span class="psy-btn-icon">😴</span>Устал</button>
+                            <button class="psy-btn" onclick="psyShowMessage('anxious')"><span class="psy-btn-icon">😰</span>Тревожно</button>
+                            <button class="psy-btn" onclick="psyShowMessage('angry')"><span class="psy-btn-icon">😠</span>Злюсь</button>
+                            <button class="psy-btn" onclick="psyShowMessage('sleep')"><span class="psy-btn-icon">🌙</span>Не могу уснуть</button>
+                            <button class="psy-btn" onclick="psyShowMessage('lonely')"><span class="psy-btn-icon">🤍</span>Одиноко</button>
+                        </div>
+                        <div class="psy-result" id="psy-result">
+                            <div class="psy-question" id="psy-question"></div>
+                            <div class="psy-technique" id="psy-technique"></div>
+                            <div class="psy-cbt">
+                                <div class="psy-cbt-label">Из практики КПТ</div>
+                                <div class="psy-cbt-text" id="psy-cbt"></div>
+                            </div>
+                            <button class="psy-repeat" onclick="psyRepeat()">Другой вариант</button>
+                        </div>
+                    </div>
+
+                    <div class="psy-tab-content" id="psy-tab-practice">
+                        <h3>Дыхание 4-4-6</h3>
+                        <p>Простая техника для снижения тревоги, злости и подготовки ко сну. Вдох 4 секунды, пауза 4 секунды, выдох 6 секунд.</p>
+                        <button class="psy-start" id="psy-breath-btn" onclick="psyToggleBreath()">Начать</button>
+                        <div class="psy-breath" id="psy-breath-container">
+                            <div class="psy-breath-circle" id="psy-breath-circle">4</div>
+                            <div class="psy-breath-label" id="psy-breath-label">Приготовьтесь</div>
+                        </div>
+                    </div>
+
+                    <div class="psy-tab-content" id="psy-tab-guide">
+                        <h3>Как пользоваться этим инструментом</h3>
+                        <div class="psy-guide">
+                            <div class="psy-guide-item"><b>Когда использовать.</b> В любой момент, когда вы чувствуете, что застряли в состоянии и не знаете, что с ним делать. Не нужно ждать — заходите сразу, как только заметили, что «что-то не так».</div>
+                            <div class="psy-guide-item"><b>Как выбрать кнопку.</b> Не думайте долго — нажимайте ту, что первая откликнулась. Если сомневаетесь между двумя — начните с любой. Часто одно состояние стоит за другим: за усталостью может быть одиночество, за злостью — тревога.</div>
+                            <div class="psy-guide-item"><b>Что делать с вопросом.</b> Не обязательно отвечать сразу. Прочитайте его и посидите с ним минуту. Если хотите — запишите ответ в заметки телефона. Если вопрос не попал в точку — нажмите «Другой вариант».</div>
+                            <div class="psy-guide-item"><b>Что такое КПТ-подсказка.</b> Под каждым ответом есть практика из когнитивно-поведенческой терапии — научного подхода, который работает с мыслями и поведением. Это то, что можно сделать прямо сейчас, без долгих размышлений.</div>
+                            <div class="psy-guide-item"><b>Дыхательная практика.</b> Работает даже тогда, когда вы не можете сформулировать, что чувствуете. Используйте её перед важным разговором, перед сном, в транспорте — везде, где нужно быстро успокоиться.</div>
+                            <div class="psy-guide-item"><b>Экстренная вкладка.</b> Если обычные вопросы не помогают и состояние становится тяжёлым — идите туда. Четыре простых шага работают на уровне тела, быстрее мыслей. Если и они не помогают — там есть телефоны, по которым можно позвонить прямо сейчас.</div>
+                            <div class="psy-guide-item"><b>Главное правило.</b> Этот инструмент — не замена разговору со специалистом, а поддержка между встречами. Если состояние повторяется каждый день — это сигнал, что пора обсудить это с врачом или психологом.</div>
+                        </div>
+                    </div>
+
+                    <div class="psy-tab-content" id="psy-tab-emergency">
+                        <h3>Когда совсем тяжело</h3>
+                        <p>Если обычные вопросы не помогают, сделайте четыре действия подряд. Они работают на уровне физиологии — нервная система переключается быстрее, чем мысли.</p>
+                        <div class="psy-emergency">
+                            <div class="psy-emergency-step"><b>Шаг 1. Заземление 5-4-3-2-1.</b> Назовите вслух: 5 вещей, которые видите. 4 звука, которые слышите. 3 ощущения в теле. 2 запаха. 1 вкус. Это вытаскивает из головы в реальность.</div>
+                            <div class="psy-emergency-step"><b>Шаг 2. Холодная вода.</b> Умойтесь ледяной водой или подержите запястья под струёй 30 секунд. Активирует ныряющий рефлекс — пульс падает, тревога отступает.</div>
+                            <div class="psy-emergency-step"><b>Шаг 3. Движение.</b> 30 приседаний, или быстрая ходьба по лестнице, или отжимания. Адреналин и кортизол должны быть «сожжены» мышцами.</div>
+                            <div class="psy-emergency-step"><b>Шаг 4. Контакт.</b> Если после этих трёх шагов не стало легче — позвоните тому, кому доверяете. Или на линию помощи. Это не слабость, это разумный шаг.</div>
+                            <div class="psy-phones">
+                                <b>Телефоны психологической помощи в России (бесплатно, круглосуточно):</b>
+                                <a href="tel:88002000122">8 800 2000 122 — для детей и взрослых</a>
+                                <a href="tel:051">051 — Московская служба психологической помощи (с мобильного 8 495 051)</a>
+                                <a href="tel:88003334434">8 800 333 44 34 — линия «Телефон доверия» МЧС</a>
+                            </div>
+                        </div>
+                    </div>
+
+                    <p class="psy-footer-note">Этот инструмент — часть пути. Он не заменяет разговор со специалистом, но может стать вашей опорой в сложный момент.</p>
                 </div>
             </section>
         </div>
@@ -580,12 +712,14 @@
 
     <button id="backToTop" title="Наверх">↑</button>
 
+    <script src="psy-data.js"></script>
     <script>
         const sections = {
             home: document.getElementById('section-home'),
             about: document.getElementById('section-about'),
             services: document.getElementById('section-services'),
-            calculators: document.getElementById('section-calculators')
+            calculators: document.getElementById('section-calculators'),
+            psy: document.getElementById('section-psy')
         };
         const menuLinks = document.querySelectorAll('.menu-link');
 
@@ -752,6 +886,105 @@
         });
 
         loadMaterials();
+
+        // ===== ТОЧКА ОПОРЫ =====
+        let psyLastCategory = null;
+        let psyLastIndex = null;
+
+        function psyShowMessage(category) {
+            if (typeof PSY_DATA === 'undefined') {
+                alert('Не удалось загрузить базу вопросов. Проверьте, что файл psy-data.js лежит рядом с index.html.');
+                return;
+            }
+            psyLastCategory = category;
+            const items = PSY_DATA[category];
+            let idx;
+            do {
+                idx = Math.floor(Math.random() * items.length);
+            } while (idx === psyLastIndex && items.length > 1);
+            psyLastIndex = idx;
+            const item = items[idx];
+            document.getElementById('psy-question').textContent = item.q;
+            document.getElementById('psy-technique').textContent = item.t;
+            document.getElementById('psy-cbt').textContent = item.cbt;
+            const r = document.getElementById('psy-result');
+            r.classList.remove('active');
+            void r.offsetWidth;
+            r.classList.add('active');
+            r.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+        }
+
+        function psyRepeat() {
+            if (psyLastCategory) psyShowMessage(psyLastCategory);
+        }
+
+        function psyShowTab(tab, event) {
+            document.querySelectorAll('.psy-tab-content').forEach(el => el.classList.remove('active'));
+            document.querySelectorAll('.psy-tab').forEach(el => el.classList.remove('active'));
+            document.getElementById('psy-tab-' + tab).classList.add('active');
+            event.target.classList.add('active');
+        }
+
+        let psyBreathInterval = null;
+        let psyBreathRunning = false;
+
+        function psyToggleBreath() {
+            const btn = document.getElementById('psy-breath-btn');
+            const container = document.getElementById('psy-breath-container');
+            if (psyBreathRunning) {
+                clearInterval(psyBreathInterval);
+                psyBreathRunning = false;
+                btn.textContent = 'Начать';
+                container.classList.remove('active');
+                return;
+            }
+            psyBreathRunning = true;
+            btn.textContent = 'Остановить';
+            container.classList.add('active');
+            psyRunBreathCycle();
+        }
+
+        function psyRunBreathCycle() {
+            if (!psyBreathRunning) return;
+            const circle = document.getElementById('psy-breath-circle');
+            const label = document.getElementById('psy-breath-label');
+            circle.className = 'psy-breath-circle inhale';
+            circle.textContent = '4';
+            label.textContent = 'Вдох через нос';
+            let count = 4;
+            psyBreathInterval = setInterval(() => {
+                count--;
+                if (count > 0) { circle.textContent = count; }
+                else { clearInterval(psyBreathInterval); }
+            }, 1000);
+            setTimeout(() => {
+                if (!psyBreathRunning) return;
+                circle.className = 'psy-breath-circle hold';
+                label.textContent = 'Задержка';
+                let hold = 4;
+                circle.textContent = hold;
+                psyBreathInterval = setInterval(() => {
+                    hold--;
+                    if (hold > 0) { circle.textContent = hold; }
+                    else { clearInterval(psyBreathInterval); }
+                }, 1000);
+                setTimeout(() => {
+                    if (!psyBreathRunning) return;
+                    circle.className = 'psy-breath-circle exhale';
+                    label.textContent = 'Выдох через рот';
+                    let exh = 6;
+                    circle.textContent = exh;
+                    psyBreathInterval = setInterval(() => {
+                        exh--;
+                        if (exh > 0) { circle.textContent = exh; }
+                        else { clearInterval(psyBreathInterval); }
+                    }, 1000);
+                    setTimeout(() => {
+                        if (psyBreathRunning) psyRunBreathCycle();
+                    }, 6000);
+                }, 4000);
+            }, 4000);
+        }
 
         // ===== КАЛЬКУЛЯТОРЫ =====
         function calculateBMI() {
