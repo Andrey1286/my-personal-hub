@@ -749,7 +749,6 @@
 
     <button id="backToTop" title="Наверх">↑</button>
 
-    <script src="psy-data.js"></script>
     <script>
         const sections = {
             home: document.getElementById('section-home'),
@@ -923,105 +922,6 @@
         });
 
         loadMaterials();
-
-        // ===== ТОЧКА ОПОРЫ =====
-        let psyLastCategory = null;
-        let psyLastIndex = null;
-
-        function psyShowMessage(category) {
-            if (typeof PSY_DATA === 'undefined') {
-                alert('Не удалось загрузить базу вопросов. Проверьте, что файл psy-data.js лежит рядом с index.html.');
-                return;
-            }
-            psyLastCategory = category;
-            const items = PSY_DATA[category];
-            let idx;
-            do {
-                idx = Math.floor(Math.random() * items.length);
-            } while (idx === psyLastIndex && items.length > 1);
-            psyLastIndex = idx;
-            const item = items[idx];
-            document.getElementById('psy-question').textContent = item.q;
-            document.getElementById('psy-technique').textContent = item.t;
-            document.getElementById('psy-cbt').textContent = item.cbt;
-            const r = document.getElementById('psy-result');
-            r.classList.remove('active');
-            void r.offsetWidth;
-            r.classList.add('active');
-            r.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
-        }
-
-        function psyRepeat() {
-            if (psyLastCategory) psyShowMessage(psyLastCategory);
-        }
-
-        function psyShowTab(tab, event) {
-            document.querySelectorAll('.psy-tab-content').forEach(el => el.classList.remove('active'));
-            document.querySelectorAll('.psy-tab').forEach(el => el.classList.remove('active'));
-            document.getElementById('psy-tab-' + tab).classList.add('active');
-            event.target.classList.add('active');
-        }
-
-        let psyBreathInterval = null;
-        let psyBreathRunning = false;
-
-        function psyToggleBreath() {
-            const btn = document.getElementById('psy-breath-btn');
-            const container = document.getElementById('psy-breath-container');
-            if (psyBreathRunning) {
-                clearInterval(psyBreathInterval);
-                psyBreathRunning = false;
-                btn.textContent = 'Начать';
-                container.classList.remove('active');
-                return;
-            }
-            psyBreathRunning = true;
-            btn.textContent = 'Остановить';
-            container.classList.add('active');
-            psyRunBreathCycle();
-        }
-
-        function psyRunBreathCycle() {
-            if (!psyBreathRunning) return;
-            const circle = document.getElementById('psy-breath-circle');
-            const label = document.getElementById('psy-breath-label');
-            circle.className = 'psy-breath-circle inhale';
-            circle.textContent = '4';
-            label.textContent = 'Вдох через нос';
-            let count = 4;
-            psyBreathInterval = setInterval(() => {
-                count--;
-                if (count > 0) { circle.textContent = count; }
-                else { clearInterval(psyBreathInterval); }
-            }, 1000);
-            setTimeout(() => {
-                if (!psyBreathRunning) return;
-                circle.className = 'psy-breath-circle hold';
-                label.textContent = 'Задержка';
-                let hold = 4;
-                circle.textContent = hold;
-                psyBreathInterval = setInterval(() => {
-                    hold--;
-                    if (hold > 0) { circle.textContent = hold; }
-                    else { clearInterval(psyBreathInterval); }
-                }, 1000);
-                setTimeout(() => {
-                    if (!psyBreathRunning) return;
-                    circle.className = 'psy-breath-circle exhale';
-                    label.textContent = 'Выдох через рот';
-                    let exh = 6;
-                    circle.textContent = exh;
-                    psyBreathInterval = setInterval(() => {
-                        exh--;
-                        if (exh > 0) { circle.textContent = exh; }
-                        else { clearInterval(psyBreathInterval); }
-                    }, 1000);
-                    setTimeout(() => {
-                        if (psyBreathRunning) psyRunBreathCycle();
-                    }, 6000);
-                }, 4000);
-            }, 4000);
-        }
 
         // ===== КАЛЬКУЛЯТОРЫ =====
         function calculateBMI() {
