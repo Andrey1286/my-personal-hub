@@ -197,15 +197,15 @@
         </div>
     </div>
     
-    <style>
-        @keyframes ny-swing {
-            0%, 100% { transform: rotate(0deg); }
-            25% { transform: rotate(-15deg); }
-            75% { transform: rotate(15deg); }
-        }
-        #nyBall.swinging {
-            animation: ny-swing 1s ease-in-out;
-        }
+   <style>
+    @keyframes ny-swing {
+        0%, 100% { transform: rotate(0deg); }
+        25% { transform: rotate(-12deg); }
+        75% { transform: rotate(12deg); }
+    }
+    #nyBall:hover {
+        animation: ny-swing 1.2s ease-in-out infinite;
+    }
         #nyModal {
             display: none;
         }
@@ -227,12 +227,10 @@
             if (ball) ball.style.display = show ? 'block' : 'none';
             
             if (show) {
-                ball.addEventListener('click', function() {
-                    ball.classList.add('swinging');
-                    setTimeout(function() { ball.classList.remove('swinging'); }, 1000);
-                    showNyModal();
-                });
-            }
+    ball.addEventListener('click', function() {
+        showNyModal();
+    });
+}
             
             function showNyModal() {
                 var modal = document.getElementById('nyModal');
