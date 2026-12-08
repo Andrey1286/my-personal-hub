@@ -4,35 +4,45 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="description" content="Интерактивный маршрут по питанию при сахарном диабете 2 типа: персональная памятка, тест и сертификат с экспортом в PDF.">
-<title>Питание при сахарном диабете 2 типа — интерактивный маршрут</title>
-
+<meta name="robots" content="noindex, nofollow">
+<title>Питание при сахарном диабете 2 типа — интерактивный маршрут | Пыстогов А. С.</title>
+<link rel="icon" href="favicon.ico?v=2" type="image/x-icon">
+<link rel="stylesheet" href="css/style.css?v=37">
+<link rel="stylesheet" href="css/article.css?v=1">
 <!-- Библиотеки для экспорта в PDF -->
 <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
-
+<script>
+(function() {
+    try {
+        var savedTheme = localStorage.getItem("theme") || "light";
+        document.documentElement.setAttribute("data-theme", savedTheme);
+    } catch(e) {}
+})();
+</script>
 <style>
-  :root{
-    --bg:#f7faf8;
-    --card:#ffffff;
-    --primary:#2e7d5b;
-    --primary-dark:#1f5a40;
-    --accent:#e8f3ec;
-    --text:#1f2a24;
-    --muted:#5b6b63;
-    --border:#dfe8e2;
-    --green:#2e7d5b;
-    --yellow:#d9a100;
-    --red:#c0392b;
-    --yellow-bg:#fff7e0;
-    --red-bg:#fdecea;
-    --green-bg:#e8f3ec;
-  }
+:root{
+--bg:var(--hero-bg);
+--card:var(--card-bg);
+--primary:var(--accent-blue);
+--primary-dark:var(--accent-hover);
+--accent:var(--callout-bg);
+--text:var(--text-primary);
+--muted:var(--text-secondary);
+--border:var(--border-color);
+--green:var(--callout-border);
+--yellow:#d9a100;
+--red:#c0392b;
+--yellow-bg:var(--warning-bg);
+--red-bg:var(--warning-bg);
+--green-bg:var(--callout-bg);
+}
   *{box-sizing:border-box}
   html{scroll-behavior:smooth}
   body{
     margin:0;
     font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
-    background:var(--bg);
+    background:var(--hero-bg);
     color:var(--text);
     line-height:1.65;
     font-size:17px;
@@ -46,8 +56,8 @@
     margin-bottom:20px;
     border-bottom:1px solid var(--border);
   }
-  .progress-bar{height:8px;background:var(--border);border-radius:4px;overflow:hidden}
-  .progress-fill{height:100%;background:linear-gradient(90deg,#2e7d5b,#3d9b73);width:0%;transition:width .4s ease}
+  .progress-bar{height:8px;background:var(--border-color);border-radius:4px;overflow:hidden}
+  .progress-fill{height:100%;background:linear-gradient(90deg,var(--accent-blue),var(--accent-hover));width:0%;transition:width .4s ease}
   .progress-info{display:flex;justify-content:space-between;font-size:13px;color:var(--muted);margin-top:6px}
   
   .top-nav{
@@ -79,8 +89,8 @@
   .welcome .emoji-big{font-size:56px;display:block;margin-bottom:16px}
   
   .form-box{
-    background:var(--card);
-    border:1px solid var(--border);
+   background:var(--card-bg);
+    border:1px solid var(--border-color);
     border-radius:12px;
     padding:32px;
     max-width:480px;
@@ -90,27 +100,27 @@
   .form-box label{
     display:block;
     font-weight:600;
-    color:var(--primary-dark);
+    color:var(--accent-hover);
     margin-bottom:8px;
     font-size:17px;
   }
   .form-box input{
     width:100%;
     padding:12px 14px;
-    border:2px solid var(--border);
+    border:2px solid var(--border-color);
     border-radius:8px;
     font-size:16px;
     font-family:inherit;
     transition:border-color .2s;
   }
-  .form-box input:focus{outline:none;border-color:var(--primary)}
+  .form-box input:focus{outline:none;border-color:var(--accent-blue)}
   .form-box .hint{font-size:14px;color:var(--muted);margin-top:8px;line-height:1.5}
   .form-box .hint strong{color:var(--text)}
   
   .btn{
     display:inline-block;
     padding:12px 28px;
-    background:var(--primary);
+    background:var(--accent-blue);
     color:#fff;
     border:none;
     border-radius:8px;
@@ -121,16 +131,16 @@
     font-family:inherit;
     text-decoration:none;
   }
-  .btn:hover{background:var(--primary-dark);transform:translateY(-1px)}
+  .btn:hover{background:var(--accent-hover);transform:translateY(-1px)}
   .btn:active{transform:translateY(0)}
-  .btn-secondary{background:#fff;color:var(--primary);border:2px solid var(--primary)}
-  .btn-secondary:hover{background:var(--accent)}
+  .btn-secondary{background:var(--card-bg);color:var(--accent-blue);border:2px solid var(--accent-blue)}
+  .btn-secondary:hover{background:var(--callout-bg)}
   .btn-ghost{
     background:transparent;
-    color:var(--muted);
-    border:1px solid var(--border);
+    color:var(--text-secondary);
+    border:1px solid var(--border-color);
   }
-  .btn-ghost:hover{background:var(--bg);color:var(--text)}
+  .btn-ghost:hover{background:var(--hero-bg);color:var(--text-primary)}
   .btn:disabled{opacity:.5;cursor:not-allowed;transform:none}
   .btn-pdf{background:linear-gradient(135deg,#c0392b,#e74c3c)}
   .btn-pdf:hover{background:linear-gradient(135deg,#a5311f,#c0392b)}
@@ -163,20 +173,20 @@
   }
   header.hero h1{font-size:28px;margin:0 0 10px;line-height:1.25;font-weight:700}
   header.hero p{margin:0;font-size:17px;opacity:.95}
-  h2{font-size:24px;color:var(--primary-dark);margin:0 0 16px;padding-bottom:8px;border-bottom:2px solid var(--accent)}
-  h3{font-size:19px;color:var(--primary);margin:24px 0 12px}
+  h2{font-size:24px;color:var(--accent-hover);margin:0 0 16px;padding-bottom:8px;border-bottom:2px solid var(--callout-bg)}
+  h3{font-size:19px;color:var(--accent-blue);margin:24px 0 12px}
   p{margin:0 0 14px}
-  .card{background:var(--card);border:1px solid var(--border);border-radius:12px;padding:24px;margin:20px 0;box-shadow:0 2px 8px rgba(0,0,0,.03)}
-  .highlight{background:var(--accent);border-left:4px solid var(--primary);padding:16px 20px;border-radius:8px;margin:20px 0}
-  .highlight strong{color:var(--primary-dark)}
-  .guidelines{background:#fff;border:1px solid var(--border);border-radius:12px;padding:20px 24px;margin:20px 0}
+  .card{background:var(--card-bg);border:1px solid var(--border-color);border-radius:12px;padding:24px;margin:20px 0;box-shadow:0 2px 8px rgba(0,0,0,.03)}
+  .highlight{background:var(--callout-bg);border-left:4px solid var(--accent-blue);padding:16px 20px;border-radius:8px;margin:20px 0}
+  .highlight strong{color:var(--accent-hover)}
+  .guidelines{background:var(--card-bg);border:1px solid var(--border-color);border-radius:12px;padding:20px 24px;margin:20px 0}
   .guidelines ul{margin:8px 0 0;padding-left:20px}
   .guidelines li{margin-bottom:8px}
-  .guidelines .source{display:inline-block;background:var(--accent);color:var(--primary-dark);padding:2px 10px;border-radius:12px;font-size:13px;font-weight:600;margin-right:6px}
-  table{width:100%;border-collapse:collapse;margin:16px 0;background:#fff;border-radius:10px;overflow:hidden;box-shadow:0 1px 4px rgba(0,0,0,.04)}
-  th{background:var(--primary);color:#fff;padding:12px 14px;text-align:left;font-weight:600;font-size:15px}
-  td{padding:12px 14px;border-top:1px solid var(--border);vertical-align:top}
-  tr:nth-child(even) td{background:#fafcfb}
+  .guidelines .source{display:inline-block;background:var(--callout-bg);color:var(--accent-hover);padding:2px 10px;border-radius:12px;font-size:13px;font-weight:600;margin-right:6px}
+  table{width:100%;border-collapse:collapse;margin:16px 0;background:var(--card-bg);border-radius:10px;overflow:hidden;box-shadow:0 1px 4px rgba(0,0,0,.04)}
+th{background:var(--accent-blue);color:#fff;padding:12px 14px;text-align:left;font-weight:600;font-size:15px}
+td{padding:12px 14px;border-top:1px solid var(--border-color);vertical-align:top}
+tr:nth-child(even) td{background:var(--hero-bg)}
   .traffic{display:grid;grid-template-columns:1fr;gap:16px;margin:20px 0}
   .traffic-item{border-radius:12px;padding:20px 24px;border-left:6px solid}
   .traffic-item h4{margin:0 0 10px;font-size:18px;display:flex;align-items:center;gap:10px}
@@ -189,51 +199,51 @@
   .t-red{background:var(--red-bg);border-color:var(--red)}
   .t-red h4{color:#8b2a20}
   .plate{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:20px 0}
-  .plate-cell{background:#fff;border:1px solid var(--border);border-radius:10px;padding:18px;text-align:center}
-  .plate-cell .num{font-size:28px;font-weight:700;color:var(--primary);display:block;margin-bottom:6px}
+  .plate-cell{background:var(--card-bg);border:1px solid var(--border-color);border-radius:10px;padding:18px;text-align:center}
+.plate-cell .num{font-size:28px;font-weight:700;color:var(--accent-blue);display:block;margin-bottom:6px}
   .plate-cell .title{font-weight:600;color:var(--text);margin-bottom:6px}
   .plate-cell .desc{font-size:14px;color:var(--muted)}
   .steps-list{counter-reset:step;list-style:none;padding:0;margin:20px 0}
-  .steps-list li{counter-increment:step;position:relative;padding:16px 20px 16px 64px;background:#fff;border:1px solid var(--border);border-radius:10px;margin-bottom:12px}
-  .steps-list li::before{content:counter(step);position:absolute;left:16px;top:50%;transform:translateY(-50%);width:36px;height:36px;background:var(--primary);color:#fff;border-radius:50%;display:flex;align-items:center;justify-content:center;font-weight:700}
-  .steps-list li strong{color:var(--primary-dark)}
-  .formula{background:#f0f6f2;border:1px dashed var(--primary);border-radius:10px;padding:16px 20px;text-align:center;font-family:"Courier New",monospace;font-size:16px;margin:16px 0}
-  .burnout{background:linear-gradient(135deg,#fff7e0 0%,#ffeec0 100%);border-radius:12px;padding:24px;margin:24px 0;border-left:4px solid var(--yellow)}
+  .steps-list li{counter-increment:step;position:relative;padding:16px 20px 16px 64px;background:var(--card-bg);border:1px solid var(--border-color);border-radius:10px;margin-bottom:12px}
+.steps-list li::before{content:counter(step);position:absolute;left:16px;top:50%;transform:translateY(-50%);width:36px;height:36px;background:var(--accent-blue);color:#fff;border-radius:50%;display:flex;align-items:center;justify-content:center;font-weight:700}
+.steps-list li strong{color:var(--accent-hover)}
+  .formula{background:var(--callout-bg);border:1px dashed var(--accent-blue);border-radius:10px;padding:16px 20px;text-align:center;font-family:"Courier New",monospace;font-size:16px;margin:16px 0}
+  .burnout{background:var(--warning-bg);border-radius:12px;padding:24px;margin:24px 0;border-left:4px solid var(--yellow)}
   .burnout h3{color:#8a6600;margin-top:0}
   .burnout ul{padding-left:20px}
-  .doctor-note{background:#e8f3ec;border-radius:12px;padding:20px 24px;margin:24px 0;font-style:italic;color:var(--primary-dark)}
+  .doctor-note{background:var(--callout-bg);border-radius:12px;padding:20px 24px;margin:24px 0;font-style:italic;color:var(--accent-hover)}
   .doctor-note::before{content:"💬 ";font-style:normal}
-  .glossary{background:#f0f6f2;border:1px solid var(--primary);border-radius:12px;padding:24px;margin:24px 0}
-  .glossary h3{margin-top:0;color:var(--primary-dark)}
+  .glossary{background:var(--callout-bg);border:1px solid var(--accent-blue);border-radius:12px;padding:24px;margin:24px 0}
+.glossary h3{margin-top:0;color:var(--accent-hover)}
   .glossary p{margin-bottom:12px}
   .glossary p:last-child{margin-bottom:0}
   
-  .menu-day{background:#fff;border:1px solid var(--border);border-radius:12px;padding:20px 24px;margin:16px 0}
-  .menu-day h4{margin:0 0 12px;color:var(--primary-dark);font-size:18px;display:flex;align-items:center;gap:10px}
-  .meal{padding:12px 0;border-bottom:1px dashed var(--border)}
+ .menu-day{background:var(--card-bg);border:1px solid var(--border-color);border-radius:12px;padding:20px 24px;margin:16px 0}
+.menu-day h4{margin:0 0 12px;color:var(--accent-hover);font-size:18px;display:flex;align-items:center;gap:10px}
+  .meal{padding:12px 0;border-bottom:1px dashed var(--border-color)}
   .meal:last-child{border-bottom:none}
-  .meal-title{font-weight:600;color:var(--primary);margin-bottom:6px;font-size:15px}
+  .meal-title{font-weight:600;color:var(--accent-blue);margin-bottom:6px;font-size:15px}
   .meal-desc{color:var(--text);font-size:15px}
-  .meal-tip{font-size:13px;color:var(--muted);margin-top:6px;font-style:italic}
+  .meal-tip{font-size:13px;color:var(--text-secondary);margin-top:6px;font-style:italic}
   
-  .quiz-question{background:#fff;border:1px solid var(--border);border-radius:12px;padding:20px 24px;margin:16px 0}
-  .quiz-question .q-num{display:inline-block;background:var(--primary);color:#fff;width:32px;height:32px;border-radius:50%;text-align:center;line-height:32px;font-weight:700;margin-right:10px}
-  .quiz-question .q-text{font-weight:600;color:var(--text);margin-bottom:14px}
+  .quiz-question{background:var(--card-bg);border:1px solid var(--border-color);border-radius:12px;padding:20px 24px;margin:16px 0}
+.quiz-question .q-num{display:inline-block;background:var(--accent-blue);color:#fff;width:32px;height:32px;border-radius:50%;text-align:center;line-height:32px;font-weight:700;margin-right:10px}
+.quiz-question .q-text{font-weight:600;color:var(--text-primary);margin-bottom:14px}
   .quiz-options{display:grid;gap:8px}
-  .quiz-option{display:flex;align-items:center;gap:10px;padding:10px 14px;background:#fafcfb;border:2px solid var(--border);border-radius:8px;cursor:pointer;transition:all .2s;font-size:15px}
-  .quiz-option:hover{border-color:var(--primary);background:var(--accent)}
-  .quiz-option input{margin:0;cursor:pointer;width:18px;height:18px;accent-color:var(--primary)}
-  .quiz-option.selected{border-color:var(--primary);background:var(--accent)}
-  .quiz-option.correct{border-color:var(--green);background:var(--green-bg)}
-  .quiz-option.wrong{border-color:var(--red);background:var(--red-bg)}
+  .quiz-option{display:flex;align-items:center;gap:10px;padding:10px 14px;background:var(--hero-bg);border:2px solid var(--border-color);border-radius:8px;cursor:pointer;transition:all .2s;font-size:15px}
+.quiz-option:hover{border-color:var(--accent-blue);background:var(--callout-bg)}
+.quiz-option input{margin:0;cursor:pointer;width:18px;height:18px;accent-color:var(--accent-blue)}
+.quiz-option.selected{border-color:var(--accent-blue);background:var(--callout-bg)}
+.quiz-option.correct{border-color:var(--callout-border);background:var(--callout-bg)}
+.quiz-option.wrong{border-color:var(--red);background:var(--warning-bg)}
   
-  .result-box{background:var(--card);border:2px solid var(--border);border-radius:16px;padding:32px;text-align:center;margin:24px 0}
-  .result-box.passed{border-color:var(--green);background:var(--green-bg)}
-  .result-box.failed{border-color:var(--yellow);background:var(--yellow-bg)}
+  .result-box{background:var(--card-bg);border:2px solid var(--border-color);border-radius:16px;padding:32px;text-align:center;margin:24px 0}
+.result-box.passed{border-color:var(--callout-border);background:var(--callout-bg)}
+.result-box.failed{border-color:var(--yellow);background:var(--warning-bg)}
   
   .certificate{
-    background:#fff;
-    border:3px double var(--primary);
+background:var(--card-bg);
+border:3px double var(--accent-blue);
     border-radius:12px;
     padding:48px 40px;
     margin:32px auto;
@@ -242,16 +252,15 @@
     position:relative;
     box-shadow:0 4px 20px rgba(46,125,91,.15);
   }
-  .certificate::before{content:"";position:absolute;inset:12px;border:1px solid var(--primary);border-radius:8px;pointer-events:none}
-  .cert-header{font-size:14px;letter-spacing:4px;color:var(--muted);text-transform:uppercase;margin-bottom:8px}
-  .cert-title{font-size:32px;color:var(--primary-dark);font-weight:700;margin:0 0 24px;font-family:Georgia,serif}
-  .cert-subtitle{font-size:16px;color:var(--muted);margin-bottom:24px}
-  .cert-name{font-size:40px;color:var(--primary);font-weight:700;margin:24px 0;font-family:Georgia,serif;border-bottom:2px solid var(--primary);padding-bottom:12px;display:inline-block;min-width:60%}
-  .cert-text{font-size:16px;color:var(--text);line-height:1.7;margin:20px auto;max-width:560px}
-  .cert-footer{display:flex;justify-content:space-between;margin-top:48px;padding-top:20px;font-size:14px;color:var(--muted)}
-  .cert-footer div{flex:1}
+  .certificate::before{content:"";position:absolute;inset:12px;border:1px solid var(--accent-blue);border-radius:8px;pointer-events:none}
+  .cert-header{font-size:14px;letter-spacing:4px;color:var(--text-secondary);text-transform:uppercase;margin-bottom:8px}
+  .cert-title{font-size:32px;color:var(--accent-hover);font-weight:700;margin:0 0 24px;font-family:Georgia,serif}
+  .cert-subtitle{font-size:16px;color:var(--text-secondary);margin-bottom:24px}
+  .cert-name{font-size:40px;color:var(--accent-blue);font-weight:700;margin:24px 0;font-family:Georgia,serif;border-bottom:2px solid var(--accent-blue);padding-bottom:12px;display:inline-block;min-width:60%}
+  .cert-text{font-size:16px;color:var(--text-primary);line-height:1.7;margin:20px auto;max-width:560px}
+  .cert-footer{display:flex;justify-content:space-between;margin-top:48px;padding-top:20px;font-size:14px;color:var(--text-secondary)}
   .cert-footer .line{border-top:1px solid var(--text);margin-top:40px;padding-top:6px}
-  .cert-seal{position:absolute;top:40px;right:40px;width:80px;height:80px;border:3px solid var(--primary);border-radius:50%;display:flex;align-items:center;justify-content:center;color:var(--primary);font-weight:700;font-size:12px;text-align:center;transform:rotate(-15deg);line-height:1.1}
+  .cert-seal{position:absolute;top:40px;right:40px;width:80px;height:80px;border:3px solid var(--accent-blue);border-radius:50%;display:flex;align-items:center;justify-content:center;color:var(--accent-blue);font-weight:700;font-size:12px;text-align:center;transform:rotate(-15deg);line-height:1.1}
   
   .actions{display:flex;gap:12px;justify-content:center;flex-wrap:wrap;margin:24px 0}
   
@@ -294,6 +303,34 @@
 </style>
 </head>
 <body>
+
+<div id="progress-bar"></div>
+
+<header class="hero fade-in" style="padding: 30px 20px;">
+    <div class="hero-inner" style="flex-direction: column; align-items: flex-start; gap: 15px;">
+        <a href="index.html" class="psy-back">← На главную страницу</a>
+        <h1 style="margin: 0;">🌿 Питание при сахарном диабете 2 типа</h1>
+        <p class="psy-subtitle">Интерактивный маршрут для пациентов</p>
+        <button class="theme-toggle" id="themeToggle" aria-label="Переключить тему" title="Переключить тему">
+            <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <circle cx="12" cy="12" r="5"></circle>
+                <line x1="12" y1="1" x2="12" y2="3"></line>
+                <line x1="12" y1="21" x2="12" y2="23"></line>
+                <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line>
+                <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line>
+                <line x1="1" y1="12" x2="3" y2="12"></line>
+                <line x1="21" y1="12" x2="23" y2="12"></line>
+                <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line>
+                <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line>
+            </svg>
+            <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+                <circle cx="18" cy="5" r="1.5" fill="currentColor" stroke="none"></circle>
+            </svg>
+        </button>
+    </div>
+</header>
+
 <div class="container">
 
 <div class="loading-overlay" id="loadingOverlay">
@@ -1292,5 +1329,52 @@
     if(e.key === 'Enter') saveName();
   });
 </script>
+<footer>
+    <p class="disclaimer">
+        Информация на странице носит ознакомительный характер и не заменяет очную консультацию врача.
+        Постановка диагноза и назначение лечения возможны только при личном приёме.
+        В экстренных случаях обращайтесь в скорую медицинскую помощь.
+    </p>
+</footer>
+
+<div class="messenger-buttons">
+    <a href="https://t.me/+79398854899" target="_blank" class="messenger-btn telegram" data-tooltip="Telegram" aria-label="Написать в Telegram">
+        <svg viewBox="0 0 24 24"><path d="M11.944 0A12 12 0 0 0 0 12a12 12 0 0 0 12 12 12 12 0 0 0 12-12A12 12 0 0 0 12 0a12 12 0 0 0-.056 0zm4.962 7.224c.1-.002.321.023.465.14a.506.506 0 0 1 .171.325c.016.093.036.306.02.472-.18 1.898-.962 6.502-1.36 8.627-.168.9-.499 1.201-.82 1.23-.696.065-1.225-.46-1.9-.902-1.056-.693-1.653-1.124-2.678-1.8-1.185-.78-.417-1.21.258-1.91.177-.184 3.247-2.977 3.307-3.23.007-.032.014-.15-.056-.212s-.174-.041-.249-.024c-.106.024-1.793 1.14-5.061 3.345-.48.33-.913.49-1.302.48-.428-.008-1.252-.241-1.865-.44-.752-.245-1.349-.374-1.297-.789.027-.216.325-.437.893-.663 3.498-1.524 5.83-2.529 6.998-3.014 3.332-1.386 4.025-1.627 4.476-1.635z"/></svg>
+    </a>
+    <a href="https://max.ru/u/f9LHodD0cOIwd5iSD2n_pCuLBZJlBy1OhJFJv6uYXerlUNM49s83I0X_vfY" target="_blank" class="messenger-btn max" data-tooltip="Max" aria-label="Написать в Max">
+        <svg viewBox="0 0 24 24"><path d="M20 2H4c-1.1 0-2 .9-2 2v18l4-4h14c1.1 0 2-.9 2-2V4c0-1.1-.9-2-2-2z"/></svg>
+    </a>
+    <a href="https://vk.com/apystogov" target="_blank" class="messenger-btn vk" data-tooltip="ВКонтакте" aria-label="Написать ВКонтакте">
+        <svg viewBox="0 0 24 24"><path d="M12.785 16.241s.288-.032.435-.194c.136-.148.132-.427.132-.427s-.019-1.304.587-1.496c.598-.189 1.367 1.259 2.182 1.815.617.42 1.085.328 1.085.328l2.177-.03s1.14-.07.599-.964c-.044-.073-.314-.661-1.617-1.869-1.364-1.263-1.181-1.059.462-3.246.999-1.33 1.398-2.146 1.273-2.494-.12-.331-.856-.244-.856-.244l-2.45.015s-.182-.025-.316.056c-.132.079-.217.263-.217.263s-.39 1.037-.91 1.92c-1.096 1.86-1.534 1.96-1.713 1.842-.44-.286-.33-1.147-.33-1.758 0-1.908.29-2.704-.564-2.91-.284-.068-.492-.113-1.215-.12-.928-.009-1.713.003-2.156.221-.295.145-.523.469-.385.487.171.023.559.105.765.385.265.362.256 1.177.256 1.177s.152 2.247-.355 2.522c-.348.189-.826-.197-1.847-1.965-.523-.906-.918-1.908-.918-1.908s-.076-.187-.212-.288c-.165-.122-.396-.161-.396-.161l-2.327.015s-.35.01-.478.162c-.114.135-.009.413-.009.413s1.817 4.244 3.874 6.383c1.887 1.963 4.028 1.834 4.028 1.834h.971z"/></svg>
+    </a>
+</div>
+
+<button id="backToTop" title="Наверх">↑</button>
+
+<script>
+/* ===== ОБЩИЙ JS САЙТА (тема, прогресс-бар, кнопка наверх) ===== */
+const themeToggle = document.getElementById("themeToggle");
+const html = document.documentElement;
+themeToggle.addEventListener("click", function() {
+    const next = html.getAttribute("data-theme") === "dark" ? "light" : "dark";
+    html.setAttribute("data-theme", next);
+    try { localStorage.setItem('theme', next); } catch(e) {}
+});
+
+const backToTopButton = document.getElementById("backToTop");
+const progressBar = document.getElementById("progress-bar");
+window.onscroll = function() {
+    let winScroll = document.body.scrollTop || document.documentElement.scrollTop;
+    let height = document.documentElement.scrollHeight - document.documentElement.clientHeight;
+    let scrolled = (winScroll / height) * 100;
+    progressBar.style.width = scrolled + "%";
+    if (winScroll > 300) backToTopButton.classList.add("show");
+    else backToTopButton.classList.remove("show");
+};
+backToTopButton.addEventListener("click", function() {
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+});
+</script>
+
 </body>
 </html>
