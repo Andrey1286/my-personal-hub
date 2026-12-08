@@ -336,7 +336,7 @@
             <a href="#about" class="menu-link" data-section="about">Обо мне</a>
             <a href="#services" class="menu-link" data-section="services">Услуги</a>
             <a href="#calculators" class="menu-link" data-section="calculators">Быстро посчитать</a>
-            <a href="#psy" class="menu-link" data-section="psy">Точка опоры</a>
+            
         </div>
         <button class="theme-toggle" id="themeToggle" aria-label="Переключить тему" title="Переключить тему">
             <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
@@ -759,86 +759,6 @@
                         </div>
                     </div>
 
-                </div>
-            </section>
-        </div>
-
-        <div id="section-psy" class="page-section" style="display:none;">
-            <section class="materials fade-in">
-                <div class="about-text">
-                    <h3>Точка опоры</h3>
-                    <p>Выберите состояние, в котором вы сейчас находитесь. Вы получите вопрос, который поможет вернуться к себе, и конкретную практику из когнитивно-поведенческой терапии.</p>
-
-                    <div class="psy-tabs">
-                        <button class="psy-tab active" onclick="psyShowTab('states', event)">Состояния</button>
-                        <button class="psy-tab" onclick="psyShowTab('practice', event)">Дыхание</button>
-                        <button class="psy-tab" onclick="psyShowTab('guide', event)">Как пользоваться</button>
-                        <button class="psy-tab" onclick="psyShowTab('emergency', event)">Если совсем тяжело</button>
-                    </div>
-
-                    <div class="psy-tab-content active" id="psy-tab-states">
-                        <h3>Что вы сейчас чувствуете?</h3>
-                        <div class="psy-buttons">
-                            <button class="psy-btn" onclick="psyShowMessage('motivation')"><span class="psy-btn-icon">🔋</span>Нет мотивации</button>
-                            <button class="psy-btn" onclick="psyShowMessage('bored')"><span class="psy-btn-icon">🥱</span>Скучно</button>
-                            <button class="psy-btn" onclick="psyShowMessage('tired')"><span class="psy-btn-icon">😴</span>Устал</button>
-                            <button class="psy-btn" onclick="psyShowMessage('anxious')"><span class="psy-btn-icon">😰</span>Тревожно</button>
-                            <button class="psy-btn" onclick="psyShowMessage('angry')"><span class="psy-btn-icon">😠</span>Злюсь</button>
-                            <button class="psy-btn" onclick="psyShowMessage('sleep')"><span class="psy-btn-icon">🌙</span>Не могу уснуть</button>
-                            <button class="psy-btn" onclick="psyShowMessage('lonely')"><span class="psy-btn-icon">🤍</span>Одиноко</button>
-                        </div>
-                        <div class="psy-result" id="psy-result">
-                            <div class="psy-question" id="psy-question"></div>
-                            <div class="psy-technique" id="psy-technique"></div>
-                            <div class="psy-cbt">
-                                <div class="psy-cbt-label">Из практики КПТ</div>
-                                <div class="psy-cbt-text" id="psy-cbt"></div>
-                            </div>
-                            <button class="psy-repeat" onclick="psyRepeat()">Другой вариант</button>
-                        </div>
-                    </div>
-
-                    <div class="psy-tab-content" id="psy-tab-practice">
-                        <h3>Дыхание 4-4-6</h3>
-                        <p>Простая техника для снижения тревоги, злости и подготовки ко сну. Вдох 4 секунды, пауза 4 секунды, выдох 6 секунд.</p>
-                        <button class="psy-start" id="psy-breath-btn" onclick="psyToggleBreath()">Начать</button>
-                        <div class="psy-breath" id="psy-breath-container">
-                            <div class="psy-breath-circle" id="psy-breath-circle">4</div>
-                            <div class="psy-breath-label" id="psy-breath-label">Приготовьтесь</div>
-                        </div>
-                    </div>
-
-                    <div class="psy-tab-content" id="psy-tab-guide">
-                        <h3>Как пользоваться этим инструментом</h3>
-                        <div class="psy-guide">
-                            <div class="psy-guide-item"><b>Когда использовать.</b> В любой момент, когда вы чувствуете, что застряли в состоянии и не знаете, что с ним делать. Не нужно ждать — заходите сразу, как только заметили, что «что-то не так».</div>
-                            <div class="psy-guide-item"><b>Как выбрать кнопку.</b> Не думайте долго — нажимайте ту, что первая откликнулась. Если сомневаетесь между двумя — начните с любой. Часто одно состояние стоит за другим: за усталостью может быть одиночество, за злостью — тревога.</div>
-                            <div class="psy-guide-item"><b>Что делать с вопросом.</b> Не обязательно отвечать сразу. Прочитайте его и посидите с ним минуту. Если хотите — запишите ответ в заметки телефона. Если вопрос не попал в точку — нажмите «Другой вариант».</div>
-                            <div class="psy-guide-item"><b>Что такое КПТ-подсказка.</b> Под каждым ответом есть практика из когнитивно-поведенческой терапии — научного подхода, который работает с мыслями и поведением. Это то, что можно сделать прямо сейчас, без долгих размышлений.</div>
-                            <div class="psy-guide-item"><b>Дыхательная практика.</b> Работает даже тогда, когда вы не можете сформулировать, что чувствуете. Используйте её перед важным разговором, перед сном, в транспорте — везде, где нужно быстро успокоиться.</div>
-                            <div class="psy-guide-item"><b>Экстренная вкладка.</b> Если обычные вопросы не помогают и состояние становится тяжёлым — идите туда. Четыре простых шага работают на уровне тела, быстрее мыслей. Если и они не помогают — там есть телефоны, по которым можно позвонить прямо сейчас.</div>
-                            <div class="psy-guide-item"><b>Главное правило.</b> Этот инструмент — не замена разговору со специалистом, а поддержка между встречами. Если состояние повторяется каждый день — это сигнал, что пора обсудить это с врачом или психологом.</div>
-                        </div>
-                    </div>
-
-                    <div class="psy-tab-content" id="psy-tab-emergency">
-                        <h3>Когда совсем тяжело</h3>
-                        <p>Если обычные вопросы не помогают, сделайте четыре действия подряд. Они работают на уровне физиологии — нервная система переключается быстрее, чем мысли.</p>
-                        <div class="psy-emergency">
-                            <div class="psy-emergency-step"><b>Шаг 1. Заземление 5-4-3-2-1.</b> Назовите вслух: 5 вещей, которые видите. 4 звука, которые слышите. 3 ощущения в теле. 2 запаха. 1 вкус. Это вытаскивает из головы в реальность.</div>
-                            <div class="psy-emergency-step"><b>Шаг 2. Холодная вода.</b> Умойтесь ледяной водой или подержите запястья под струёй 30 секунд. Активирует ныряющий рефлекс — пульс падает, тревога отступает.</div>
-                            <div class="psy-emergency-step"><b>Шаг 3. Движение.</b> 30 приседаний, или быстрая ходьба по лестнице, или отжимания. Адреналин и кортизол должны быть «сожжены» мышцами.</div>
-                            <div class="psy-emergency-step"><b>Шаг 4. Контакт.</b> Если после этих трёх шагов не стало легче – позвоните тому, кому доверяете. Или на линию помощи. Это не слабость, это разумный шаг.</div>
-                            <div class="psy-phones">
-                                <b>Телефоны психологической помощи в России (бесплатно, круглосуточно):</b>
-                                <a href="tel:88002000122">8 800 2000 122 – для детей и взрослых</a>
-                                <a href="tel:051">051 — Московская служба психологической помощи (с мобильного 8 495 051)</a>
-                                <a href="tel:88003334434">8 800 333 44 34 – линия «Телефон доверия» МЧС</a>
-                            </div>
-                        </div>
-                    </div>
-
-                    <p class="psy-footer-note">Этот инструмент – часть пути. Он не заменяет разговор со специалистом, но может стать вашей опорой в сложный момент.</p>
                 </div>
             </section>
         </div>
