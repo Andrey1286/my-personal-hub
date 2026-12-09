@@ -126,16 +126,16 @@
     </div>
     <style>
         .ny-decor {
-            position: absolute;
-            top: 0;
-            left: 0;
-            width: 140px;
-            height: 56px;
-            z-index: 45;
-            pointer-events: none;
-            --ny-snow: rgba(96, 150, 205, 0.65);
-            --ny-branch: #2f6b4e;
-        }
+position: fixed;
+top: 0;
+left: 0;
+width: 140px;
+height: 56px;
+z-index: 45;
+pointer-events: none;
+--ny-snow: rgba(96, 150, 205, 0.65);
+--ny-branch: #2f6b4e;
+}
         html[data-theme="dark"] .ny-decor {
             --ny-snow: rgba(196, 224, 255, 0.6);
             --ny-branch: #5d9b78;
@@ -161,8 +161,8 @@
     </style>
         
     <!-- НОВОГОДНИЙ ШАРИК: виден с 1 декабря по 14 января, кликабельный -->
-    <div id="nyBall" aria-hidden="true"
-         style="display:none; position:absolute; top:0; left:12px; width:44px; height:56px; z-index:50; cursor:pointer; transform-origin:top center;">
+   <div id="nyBall" aria-hidden="true"
+style="display:none; position:fixed; top:0; left:12px; width:44px; height:56px; z-index:50; cursor:pointer; transform-origin:top center;">
         <svg width="44" height="56" viewBox="0 0 44 56" xmlns="http://www.w3.org/2000/svg"
              style="display:block; width:100%; height:100%;">
             <line x1="22" y1="0" x2="22" y2="9" stroke="#90a4ae" stroke-width="1.5"/>
@@ -232,26 +232,27 @@
     });
 }
             
-            function showNyModal() {
-                var modal = document.getElementById('nyModal');
-                var content = document.getElementById('nyModalContent');
-                var now = new Date();
-                var moscowOffset = 3 * 60;
-                var utc = now.getTime() + now.getTimezoneOffset() * 60000;
-                var moscowTime = new Date(utc + moscowOffset * 60000);
-                
-                if (m === 11 || (m === 0 && day <= 31)) {
-                    // До Нового года
-                    var newYear = new Date(moscowTime.getFullYear() + (m === 11 ? 1 : 0), 0, 1, 0, 0, 0);
-                    if (m === 0) newYear.setFullYear(newYear.getFullYear() + 1);
-                    var diff = newYear - moscowTime;
-                    var days = Math.floor(diff / (1000 * 60 * 60 * 24));
-                    var hours = Math.floor((diff % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
-                    content.innerHTML = '<div style="font-size:48px; margin-bottom:15px;">🎄</div><h2 style="color:#e53935; margin:0 0 15px 0;">До Нового года осталось:</h2><div style="font-size:32px; font-weight:700; color:#2c5282; margin-bottom:10px;">' + days + ' дн. ' + hours + ' ч.</div><div style="font-size:14px; color:#666;">по московскому времени</div>';
-                } else {
-                    // Поздравление
-                    content.innerHTML = '<div style="font-size:48px; margin-bottom:15px;">🎉</div><h2 style="color:#e53935; margin:0 0 15px 0;">С Новым Годом!</h2><p style="font-size:16px; color:#2c5282; line-height:1.5;">Пусть новый год принесёт здоровье, счастье и исполнение всех желаний!</p>';
-                }
+           function showNyModal() {
+var modal = document.getElementById('nyModal');
+var content = document.getElementById('nyModalContent');
+var now = new Date();
+var localMonth = now.getMonth();
+var localDay = now.getDate();
+if (localMonth === 11 || (localMonth === 0 && localDay <= 31)) {
+// До Нового года — считаем по локальному времени пользователя
+var newYear = new Date(now.getFullYear() + (localMonth === 11 ? 1 : 0), 0, 1, 0, 0, 0);
+if (localMonth === 0) newYear.setFullYear(newYear.getFullYear() + 1);
+var diff = newYear - now;
+var days = Math.floor(diff / (1000 * 60 * 60 * 24));
+var hours = Math.floor((diff % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+var minutes = Math.floor((diff % (1000 * 60 * 60)) / (1000 * 60));
+content.innerHTML = '<div style="font-size:48px; margin-bottom:15px;">🎄</div><h2 style="color:#e53935; margin:0 0 15px 0;">До Нового года осталось:</h2><div style="font-size:32px; font-weight:700; color:#2c5282; margin-bottom:10px;">' + days + ' дн. ' + hours + ' ч. ' + minutes + ' мин.</div><div style="font-size:14px; color:#666;">по вашему местному времени</div>';
+} else {
+// Поздравление
+content.innerHTML = '<div style="font-size:48px; margin-bottom:15px;">🎉</div><h2 style="color:#e53935; margin:0 0 15px 0;">С Новым Годом!</h2><p style="font-size:16px; color:#2c5282; line-height:1.5;">Пусть новый год принесёт здоровье, счастье и исполнение всех желаний!</p>';
+}
+modal.style.display = 'flex';
+}
                 
                 modal.style.display = 'flex';
             }
