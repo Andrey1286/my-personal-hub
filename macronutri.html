@@ -32,12 +32,16 @@
 --topbar-border:#d1d5db;
 --topbar-text:#1f2937;
 --topbar-link:#3182ce;
+--text-primary:#1f2937;
+--text-secondary:#6b7280;
 }
 [data-theme="dark"]{
 --topbar-bg:#1a2332;
 --topbar-border:#2d3748;
 --topbar-text:#e2e8f0;
 --topbar-link:#63b3ed;
+--text-primary:#e2e8f0;
+--text-secondary:#94a3b8;
 }
 *{box-sizing:border-box}
 html,body{height:100%}
@@ -78,11 +82,9 @@ body::after{content:"";position:fixed;inset:0;z-index:60;pointer-events:none;opa
 [data-theme="light"] .icon-moon{display:none}
 .brand{display:flex;align-items:center;gap:10px;min-width:0}
 .brand-ico{width:34px;height:34px;border-radius:50%;flex:none;display:grid;place-items:center;background:linear-gradient(135deg,#2E7D5B,#A5E063);box-shadow:0 0 18px rgba(165,224,99,.35)}
-.brand b{font:700 18px var(--serif);letter-spacing:.01em;white-space:nowrap;color:var(--text-primary)}
-.brand small{font-size:11.5px;color:var(--text-secondary);white-space:nowrap}
+.brand b{font:700 18px var(--serif);letter-spacing:.01em;white-space:nowrap;color:var(--topbar-text)}
+.brand small{font-size:11.5px;color:var(--topbar-text);opacity:0.6;white-space:nowrap}
 .brand-ico svg{width:19px;height:19px}
-.brand b{font:700 18px var(--serif);letter-spacing:.01em;white-space:nowrap}
-.brand small{font-size:11.5px;color:var(--faint);white-space:nowrap}
 .topnav{margin-left:auto;display:flex;align-items:center;gap:8px}
 .icon-btn{width:38px;height:38px;border-radius:50%;border:1px solid var(--hair);background:var(--panel);display:grid;place-items:center;cursor:pointer;transition:.2s;flex:none}
 .icon-btn svg{width:17px;height:17px}
