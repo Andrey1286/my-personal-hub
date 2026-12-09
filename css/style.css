@@ -240,21 +240,21 @@ body::before {
 .card h3 { color: var(--accent-blue); margin: 0 0 10px 0; font-size: 1.15rem; font-weight: 600; }
 .card p { margin: 0; font-size: 0.95rem; color: var(--text-secondary); }
 
-/* Стрелка — обычный элемент в потоке: прижата к низу и правому краю,
-   занимает собственную строку и никогда не перекрывает текст */
-.card::after {
-    content: '→';
-    margin-top: auto;
-    padding-top: 15px;
-    align-self: flex-end;
-    font-size: 1.8rem;
-    color: var(--accent-blue);
-    opacity: 0;
-    transform: translateX(-15px);
-    transition: opacity 0.3s ease, transform 0.3s ease;
-    line-height: 1;
+/* Стрелка — только у карточек в "Полезных материалах" (внутри .card-item).
+У карточек "Услуг" обёртки .card-item нет, поэтому стрелки там не будет. */
+.card-item .card::after {
+content: '→';
+margin-top: auto;
+padding-top: 15px;
+align-self: flex-end;
+font-size: 1.8rem;
+color: var(--accent-blue);
+opacity: 0;
+transform: translateX(-15px);
+transition: opacity 0.3s ease, transform 0.3s ease;
+line-height: 1;
 }
-.card:hover::after { opacity: 1; transform: translateX(0); }
+.card-item .card:hover::after { opacity: 1; transform: translateX(0); }
 
 .about-text { background-color: var(--card-bg); padding: 40px; border-radius: 12px; box-shadow: 0 2px 8px rgba(0,0,0,0.03); border: 1px solid var(--border-color); transition: background-color 0.3s; }
 .about-text h3 { color: var(--accent-blue); margin-top: 30px; margin-bottom: 15px; font-size: 1.3rem; font-weight: 600; }
