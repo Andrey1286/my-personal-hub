@@ -3,89 +3,95 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-<title>Памятка пациенту: аГПП-1 (семаглутид) и двойные агонисты (тирзепатид)</title>
-<meta name="description" content="Практическое руководство для пациентов, которым назначены семаглутид или тирзепатид: механизм действия, побочные эффекты, красные флаги, противопоказания, обследование, питание и сохранение мышечной массы.">
-<meta property="og:title" content="Памятка: семаглутид и тирзепатид — Пыстогов Андрей Сергеевич">
-<meta property="og:description" content="Честный разбор препаратов для снижения веса: что важно знать, чего бояться не стоит, как сохранить мышцы и кости.">
-<meta property="og:image" content="https://pystogov-doc.ru/images/my-photo.jpg">
-<meta property="og:url" content="https://pystogov-doc.ru/glp.html">
-<meta property="og:type" content="website">
+<meta name="description" content="Практическое руководство для пациентов: семаглутид и тирзепатид — механизм действия, побочные эффекты, противопоказания, обследование, питание.">
+<meta name="robots" content="noindex, nofollow">
+<title>Памятка пациенту: аГПП-1 (семаглутид) и двойные агонисты (тирзепатид) | Пыстогов А. С.</title>
 <link rel="icon" href="favicon.ico?v=2" type="image/x-icon">
+<link rel="stylesheet" href="css/style.css?v=40">
+<link rel="stylesheet" href="css/article.css?v=1">
+<script>
+(function() {
+    try {
+        var savedTheme = localStorage.getItem("theme") || "light";
+        document.documentElement.setAttribute("data-theme", savedTheme);
+    } catch(e) {}
+})();
+</script>
 <style>
 * { box-sizing: border-box; margin: 0; padding: 0; }
 :root {
---bg-grad-1: #e8f0f8;
---bg-grad-2: #f5f9fc;
---ink: #1f2e3d;
---ink-soft: #2c3e50;
---ink-head: #143a5a;
---brand: #1e6fa8;
---brand-dark: #155a8a;
---muted: #64748b;
---card-bg: #ffffff;
+--bg-grad-1: var(--hero-bg);
+--bg-grad-2: var(--bg-color);
+--ink: var(--text-primary);
+--ink-soft: var(--text-secondary);
+--ink-head: var(--accent-blue);
+--brand: var(--accent-blue);
+--brand-dark: var(--accent-hover);
+--muted: var(--text-secondary);
+--card-bg: var(--card-bg);
 --card-shadow: 0 24px 56px rgba(20, 50, 80, 0.13);
---card-border: transparent;
---progress-bg: #d6e2ee;
---progress-fill-a: #2e86c1;
---progress-fill-b: #1e6fa8;
---tag-bg: #e3eef8;
---tag-ink: #1e6fa8;
---tag-neutral-bg: #eef2f6;
---tag-neutral-ink: #3f566b;
---tag-warn-bg: #fdecea;
---tag-warn-ink: #b02a1f;
---tag-ok-bg: #e6f6ea;
---tag-ok-ink: #1e8449;
---tag-contra-bg: #fff5f5;
---tag-contra-ink: #742a2a;
---callout-bg: #eaf7ea;
---callout-border: #2e8b57;
---callout-red-bg: #fdf0ef;
---callout-red-border: #c0392b;
---callout-blue-bg: #eaf2fb;
---callout-blue-border: #2e86c1;
---callout-amber-bg: #fff8e7;
---callout-amber-border: #d68910;
---btn-secondary-bg: #eef3f8;
---btn-secondary-ink: #2c4a66;
---btn-secondary-hover: #e0e9f2;
---btn-print-bg: #f7fafd;
---btn-print-border: #c9d8e6;
---btn-print-ink: #2c4a66;
---myth-border: #e3ecf4;
---myth-hover: rgba(30,111,168,0.05);
---sources-border: #cbd5e1;
---sources-bg: #f8fafc;
---sources-ink: #3f566b;
---sources-muted: #64748b;
---disclaimer-bg: #fff7ed;
---disclaimer-border: #fed7aa;
---disclaimer-ink: #7c4a12;
---red-flags-green-bg: #e8f7ee;
---red-flags-green-border: #1f9d55;
---red-flags-yellow-bg: #fdf6e3;
---red-flags-yellow-border: #b7791f;
---red-flags-red-bg: #fdecec;
---red-flags-red-border: #c53030;
---toc-bg: #f4f8fc;
---toc-border: #d8e2ec;
---toc-ink: #1e6fa8;
---toc-hover: #e3eef8;
---toc-arrow: #2e86c1;
+--card-border: var(--border-color);
+--progress-bg: var(--border-color);
+--progress-fill-a: var(--accent-blue);
+--progress-fill-b: var(--accent-hover);
+--tag-bg: var(--callout-blue-bg);
+--tag-ink: var(--accent-blue);
+--tag-neutral-bg: var(--hero-bg);
+--tag-neutral-ink: var(--text-secondary);
+--tag-warn-bg: var(--warning-bg);
+--tag-warn-ink: var(--warning-text);
+--tag-ok-bg: var(--callout-bg);
+--tag-ok-ink: var(--callout-border);
+--tag-contra-bg: var(--warning-bg);
+--tag-contra-ink: var(--warning-text);
+--callout-bg: var(--callout-bg);
+--callout-border: var(--callout-border);
+--callout-red-bg: var(--warning-bg);
+--callout-red-border: var(--warning-text);
+--callout-blue-bg: var(--callout-blue-bg);
+--callout-blue-border: var(--callout-blue-border);
+--callout-amber-bg: var(--warning-bg);
+--callout-amber-border: #f59e0b;
+--btn-secondary-bg: var(--hero-bg);
+--btn-secondary-ink: var(--text-primary);
+--btn-secondary-hover: var(--table-row-hover);
+--btn-print-bg: var(--card-bg);
+--btn-print-border: var(--border-color);
+--btn-print-ink: var(--text-primary);
+--myth-border: var(--border-color);
+--myth-hover: var(--table-row-hover);
+--sources-border: var(--border-color);
+--sources-bg: var(--hero-bg);
+--sources-ink: var(--text-primary);
+--sources-muted: var(--text-secondary);
+--disclaimer-bg: var(--warning-bg);
+--disclaimer-border: var(--warning-border);
+--disclaimer-ink: var(--warning-text);
+--red-flags-green-bg: var(--callout-bg);
+--red-flags-green-border: var(--callout-border);
+--red-flags-yellow-bg: var(--warning-bg);
+--red-flags-yellow-border: #f59e0b;
+--red-flags-red-bg: var(--warning-bg);
+--red-flags-red-border: var(--warning-text);
+--toc-bg: var(--hero-bg);
+--toc-border: var(--border-color);
+--toc-ink: var(--accent-blue);
+--toc-hover: var(--table-row-hover);
+--toc-arrow: var(--accent-blue);
 --questions-bg: #f6f3fb;
 --questions-border: #d9cff0;
 --questions-ink: #4b3b7a;
---storage-bg: #eef7fb;
---storage-border: #2e86c1;
---contra-bg: #fff5f5;
---contra-border: #e53e3e;
---contra-ink: #742a2a;
---contra-yellow-bg: #fffbeb;
---contra-yellow-border: #d69e2e;
+--storage-bg: var(--callout-blue-bg);
+--storage-border: var(--accent-blue);
+--contra-bg: var(--warning-bg);
+--contra-border: var(--warning-text);
+--contra-ink: var(--warning-text);
+--contra-yellow-bg: var(--warning-bg);
+--contra-yellow-border: #f59e0b;
 --contra-yellow-ink: #744210;
---nutrition-bg: #f0f7fb;
---nutrition-border: #1e6fa8;
---nutrition-ink: #143a5a;
+--nutrition-bg: var(--callout-blue-bg);
+--nutrition-border: var(--accent-blue);
+--nutrition-ink: var(--text-primary);
 }
 @media (prefers-reduced-motion: reduce) {
 * { animation: none !important; transition: none !important; }
@@ -93,13 +99,10 @@ html { scroll-behavior: auto; }
 }
 body {
 font-family: 'Segoe UI', Roboto, system-ui, -apple-system, sans-serif;
-background: linear-gradient(160deg, var(--bg-grad-1) 0%, var(--bg-grad-2) 100%);
+background: var(--bg-color);
 min-height: 100vh;
-display: flex;
-justify-content: center;
-align-items: flex-start;
 padding: 32px 20px 64px;
-color: var(--ink);
+color: var(--text-primary);
 }
 .app { max-width: 960px; width: 100%; }
 /* ---------- Прогресс ---------- */
@@ -499,6 +502,34 @@ body.print-all .card.hidden { display: block !important; }
 </style>
 </head>
 <body>
+
+<div id="progress-bar"></div>
+
+<header class="hero fade-in" style="padding: 30px 20px;">
+    <div class="hero-inner" style="flex-direction: column; align-items: flex-start; gap: 15px;">
+        <a href="index.html" class="psy-back">← На главную страницу</a>
+        <h1 style="margin: 0;">💊 Памятка: семаглутид и тирзепатид</h1>
+        <p class="psy-subtitle">Практическое руководство для пациентов</p>
+        <button class="theme-toggle" id="themeToggle" aria-label="Переключить тему" title="Переключить тему">
+            <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <circle cx="12" cy="12" r="5"></circle>
+                <line x1="12" y1="1" x2="12" y2="3"></line>
+                <line x1="12" y1="21" x2="12" y2="23"></line>
+                <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line>
+                <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line>
+                <line x1="1" y1="12" x2="3" y2="12"></line>
+                <line x1="21" y1="12" x2="23" y2="12"></line>
+                <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line>
+                <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line>
+            </svg>
+            <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+                <circle cx="18" cy="5" r="1.5" fill="currentColor" stroke="none"></circle>
+            </svg>
+        </button>
+    </div>
+</header>
+
 <div class="app">
 <!-- Прогресс -->
 <div class="progress-wrap">
@@ -1055,6 +1086,53 @@ body.print-all .card.hidden { display: block !important; }
 <strong>Дисклеймер.</strong> Материал носит информационный характер и не заменяет консультацию врача. Не занимайтесь самолечением. Обсудите ваши цифры и риски с врачом. При ухудшении самочувствия — обратитесь за медицинской помощью.
 </div>
 </div>
+
+<footer>
+    <p class="disclaimer">
+        Информация на странице носит ознакомительный характер и не заменяет очную консультацию врача.
+        Постановка диагноза и назначение лечения возможны только при личном приёме.
+        В экстренных случаях обращайтесь в скорую медицинскую помощь.
+    </p>
+</footer>
+
+<div class="messenger-buttons">
+    <a href="https://t.me/+79398854899" target="_blank" class="messenger-btn telegram" data-tooltip="Telegram" aria-label="Написать в Telegram">
+        <svg viewBox="0 0 24 24"><path d="M11.944 0A12 12 0 0 0 0 12a12 12 0 0 0 12 12 12 12 0 0 0 12-12A12 12 0 0 0 12 0a12 12 0 0 0-.056 0zm4.962 7.224c.1-.002.321.023.465.14a.506.506 0 0 1 .171.325c.016.093.036.306.02.472-.18 1.898-.962 6.502-1.36 8.627-.168.9-.499 1.201-.82 1.23-.696.065-1.225-.46-1.9-.902-1.056-.693-1.653-1.124-2.678-1.8-1.185-.78-.417-1.21.258-1.91.177-.184 3.247-2.977 3.307-3.23.007-.032.014-.15-.056-.212s-.174-.041-.249-.024c-.106.024-1.793 1.14-5.061 3.345-.48.33-.913.49-1.302.48-.428-.008-1.252-.241-1.865-.44-.752-.245-1.349-.374-1.297-.789.027-.216.325-.437.893-.663 3.498-1.524 5.83-2.529 6.998-3.014 3.332-1.386 4.025-1.627 4.476-1.635z"/></svg>
+    </a>
+    <a href="https://max.ru/u/f9LHodD0cOIwd5iSD2n_pCuLBZJlBy1OhJFJv6uYXerlUNM49s83I0X_vfY" target="_blank" class="messenger-btn max" data-tooltip="Max" aria-label="Написать в Max">
+        <svg viewBox="0 0 24 24"><path d="M20 2H4c-1.1 0-2 .9-2 2v18l4-4h14c1.1 0 2-.9 2-2V4c0-1.1-.9-2-2-2z"/></svg>
+    </a>
+    <a href="https://vk.com/apystogov" target="_blank" class="messenger-btn vk" data-tooltip="ВКонтакте" aria-label="Написать ВКонтакте">
+        <svg viewBox="0 0 24 24"><path d="M12.785 16.241s.288-.032.435-.194c.136-.148.132-.427.132-.427s-.019-1.304.587-1.496c.598-.189 1.367 1.259 2.182 1.815.617.42 1.085.328 1.085.328l2.177-.03s1.14-.07.599-.964c-.044-.073-.314-.661-1.617-1.869-1.364-1.263-1.181-1.059.462-3.246.999-1.33 1.398-2.146 1.273-2.494-.12-.331-.856-.244-.856-.244l-2.45.015s-.182-.025-.316.056c-.132.079-.217.263-.217.263s-.39 1.037-.91 1.92c-1.096 1.86-1.534 1.96-1.713 1.842-.44-.286-.33-1.147-.33-1.758 0-1.908.29-2.704-.564-2.91-.284-.068-.492-.113-1.215-.12-.928-.009-1.713.003-2.156.221-.295.145-.523.469-.385.487.171.023.559.105.765.385.265.362.256 1.177.256 1.177s.152 2.247-.355 2.522c-.348.189-.826-.197-1.847-1.965-.523-.906-.918-1.908-.918-1.908s-.076-.187-.212-.288c-.165-.122-.396-.161-.396-.161l-2.327.015s-.35.01-.478.162c-.114.135-.009.413-.009.413s1.817 4.244 3.874 6.383c1.887 1.963 4.028 1.834 4.028 1.834h.971z"/></svg>
+    </a>
+</div>
+
+<button id="backToTop" title="Наверх">↑</button>
+
+<script>
+/* ===== ОБЩИЙ JS САЙТА (тема, прогресс-бар, кнопка наверх) ===== */
+const themeToggle = document.getElementById("themeToggle");
+const html = document.documentElement;
+themeToggle.addEventListener("click", function() {
+    const next = html.getAttribute("data-theme") === "dark" ? "light" : "dark";
+    html.setAttribute("data-theme", next);
+    try { localStorage.setItem('theme', next); } catch(e) {}
+});
+
+const backToTopButton = document.getElementById("backToTop");
+const progressBar = document.getElementById("progress-bar");
+window.onscroll = function() {
+    let winScroll = document.body.scrollTop || document.documentElement.scrollTop;
+    let height = document.documentElement.scrollHeight - document.documentElement.clientHeight;
+    let scrolled = (winScroll / height) * 100;
+    progressBar.style.width = scrolled + "%";
+    if (winScroll > 300) backToTopButton.classList.add("show");
+    else backToTopButton.classList.remove("show");
+};
+backToTopButton.addEventListener("click", function() {
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+});
+</script>
 
 <script>
 /* ---------- Toast ---------- */
