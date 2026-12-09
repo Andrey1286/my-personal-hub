@@ -9,6 +9,16 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,700;0,900;1,600&family=Golos+Text:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css?v=37">
+<link rel="stylesheet" href="css/article.css?v=1">
+<script>
+(function() {
+    try {
+        var savedTheme = localStorage.getItem("theme") || "dark";
+        document.documentElement.setAttribute("data-theme", savedTheme);
+    } catch(e) {}
+})();
+</script>
 <style>
 :root{
   --bg0:#081F18; --bg1:#0D2B21; --bg2:#123528;
@@ -23,7 +33,7 @@
 }
 *{box-sizing:border-box}
 html,body{height:100%}
-body{margin:0;background:var(--bg0);color:var(--cream);font:16px/1.55 var(--sans);overflow:hidden;-webkit-font-smoothing:antialiased}
+body{margin:0;background:var(--bg0);color:var(--cream);font:16px/1.55 var(--sans);overflow:auto;-webkit-font-smoothing:antialiased;min-height:100vh}
 button{font-family:var(--sans);color:inherit}
 :focus-visible{outline:2px solid var(--cur);outline-offset:2px;border-radius:6px}
 ::selection{background:rgba(165,224,99,.35)}
@@ -46,7 +56,7 @@ button{font-family:var(--sans);color:inherit}
 body::after{content:"";position:fixed;inset:0;z-index:60;pointer-events:none;opacity:.05;
   background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)' opacity='0.6'/%3E%3C/svg%3E");background-size:160px}
 #fx{position:fixed;inset:0;z-index:80;pointer-events:none}
-.app{position:relative;z-index:1;height:100vh;height:100dvh;display:grid;grid-template-rows:auto minmax(0,1fr) auto}
+.app{position:relative;z-index:1;min-height:100vh;min-height:100dvh;display:grid;grid-template-rows:auto minmax(0,1fr) auto}
 .boot .slide{transition:none!important}
 .topbar{display:flex;align-items:center;gap:10px;padding:10px 18px;background:rgba(8,31,24,.74);backdrop-filter:blur(14px);border-bottom:1px solid var(--hair);z-index:20}
 .brand{display:flex;align-items:center;gap:10px;min-width:0}
@@ -472,7 +482,8 @@ kbd{border:1px solid var(--hair);border-bottom-width:2px;border-radius:6px;paddi
 <div class="app boot" id="app">
 
   <header class="topbar">
-    <div class="brand">
+<a href="index.html" class="psy-back" style="color:var(--cream);margin-right:10px">← На главную</a>
+<div class="brand">
       <span class="brand-ico" aria-hidden="true">
         <svg viewBox="0 0 24 24"><path d="M20 4C10.5 4 4.5 10 4 20c10-.5 16-6.5 16-16z" fill="#0A231B"/><path d="M6.5 17.5C10 14 13.5 10.5 17.5 6.5" stroke="#A5E063" stroke-width="1.4" fill="none" stroke-linecap="round"/></svg>
       </span>
@@ -487,10 +498,27 @@ kbd{border:1px solid var(--hair);border-bottom-width:2px;border-radius:6px;paddi
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l6 6-6 6"/></svg>
       </button>
     </nav>
-    <button class="btn-menu" id="btnMenu" type="button" aria-expanded="false" aria-controls="menuPanel">
-      <span class="burger" aria-hidden="true"></span>Меню
-    </button>
-  </header>
+    <button class="theme-toggle" id="themeToggle" aria-label="Переключить тему" title="Переключить тему" style="margin-right:10px">
+<svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+<circle cx="12" cy="12" r="5"></circle>
+<line x1="12" y1="1" x2="12" y2="3"></line>
+<line x1="12" y1="21" x2="12" y2="23"></line>
+<line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line>
+<line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line>
+<line x1="1" y1="12" x2="3" y2="12"></line>
+<line x1="21" y1="12" x2="23" y2="12"></line>
+<line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line>
+<line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line>
+</svg>
+<svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+<path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+<circle cx="18" cy="5" r="1.5" fill="currentColor" stroke="none"></circle>
+</svg>
+</button>
+<button class="btn-menu" id="btnMenu" type="button" aria-expanded="false" aria-controls="menuPanel">
+<span class="burger" aria-hidden="true"></span>Меню
+</button>
+</header>
 
   <main class="stage" id="stage">
 
@@ -953,6 +981,23 @@ kbd{border:1px solid var(--hair);border-bottom-width:2px;border-radius:6px;paddi
   </footer>
 </div>
 
+<footer style="background:var(--bg0);border-top:1px solid var(--hair);padding:20px;text-align:center;z-index:10;position:relative">
+<p class="disclaimer" style="color:var(--faint);font-size:12px;max-width:800px;margin:0 auto 15px">
+Материал носит образовательный характер и не заменяет очную консультацию. При хронических заболеваниях норму белка, воды и любые добавки обсуждайте со своим врачом.
+</p>
+<div class="messenger-buttons" style="display:flex;justify-content:center;gap:15px">
+<a href="https://t.me/+79398854899" target="_blank" class="messenger-btn telegram" data-tooltip="Telegram" aria-label="Написать в Telegram" style="background:var(--panel);border:1px solid var(--hair);border-radius:50%;width:40px;height:40px;display:flex;align-items:center;justify-content:center">
+<svg viewBox="0 0 24 24" style="width:20px;height:20px;fill:var(--cream)"><path d="M11.944 0A12 12 0 0 0 0 12a12 12 0 0 0 12 12 12 12 0 0 0 12-12A12 12 0 0 0 12 0a12 12 0 0 0-.056 0zm4.962 7.224c.1-.002.321.023.465.14a.506.506 0 0 1 .171.325c.016.093.036.306.02.472-.18 1.898-.962 6.502-1.36 8.627-.168.9-.499 1.201-.82 1.23-.696.065-1.225-.46-1.9-.902-1.056-.693-1.653-1.124-2.678-1.8-1.185-.78-.417-1.21.258-1.91.177-.184 3.247-2.977 3.307-3.23.007-.032.014-.15-.056-.212s-.174-.041-.249-.024c-.106.024-1.793 1.14-5.061 3.345-.48.33-.913.49-1.302.48-.428-.008-1.252-.241-1.865-.44-.752-.245-1.349-.374-1.297-.789.027-.216.325-.437.893-.663 3.498-1.524 5.83-2.529 6.998-3.014 3.332-1.386 4.025-1.627 4.476-1.635z"/></svg>
+</a>
+<a href="https://max.ru/u/f9LHodD0cOIwd5iSD2n_pCuLBZJlBy1OhJFJv6uYXerlUNM49s83I0X_vfY" target="_blank" class="messenger-btn max" data-tooltip="Max" aria-label="Написать в Max" style="background:var(--panel);border:1px solid var(--hair);border-radius:50%;width:40px;height:40px;display:flex;align-items:center;justify-content:center">
+<svg viewBox="0 0 24 24" style="width:20px;height:20px;fill:var(--cream)"><path d="M20 2H4c-1.1 0-2 .9-2 2v18l4-4h14c1.1 0 2-.9 2-2V4c0-1.1-.9-2-2-2z"/></svg>
+</a>
+<a href="https://vk.com/apystogov" target="_blank" class="messenger-btn vk" data-tooltip="ВКонтакте" aria-label="Написать ВКонтакте" style="background:var(--panel);border:1px solid var(--hair);border-radius:50%;width:40px;height:40px;display:flex;align-items:center;justify-content:center">
+<svg viewBox="0 0 24 24" style="width:20px;height:20px;fill:var(--cream)"><path d="M12.785 16.241s.288-.032.435-.194c.136-.148.132-.427.132-.427s-.019-1.304.587-1.496c.598-.189 1.367 1.259 2.182 1.815.617.42 1.085.328 1.085.328l2.177-.03s1.14-.07.599-.964c-.044-.073-.314-.661-1.617-1.869-1.364-1.263-1.181-1.059.462-3.246.999-1.33 1.398-2.146 1.273-2.494-.12-.331-.856-.244-.856-.244l-2.45.015s-.182-.025-.316.056c-.132.079-.217.263-.217.263s-.39 1.037-.91 1.92c-1.096 1.86-1.534 1.96-1.713 1.842-.44-.286-.33-1.147-.33-1.758 0-1.908.29-2.704-.564-2.91-.284-.068-.492-.113-1.215-.12-.928-.009-1.713.003-2.156.221-.295.145-.523.469-.385.487.171.023.559.105.765.385.265.362.256 1.177.256 1.177s.152 2.247-.355 2.522c-.348.189-.826-.197-1.847-1.965-.523-.906-.918-1.908-.918-1.908s-.076-.187-.212-.288c-.165-.122-.396-.161-.396-.161l-2.327.015s-.35.01-.478.162c-.114.135-.009.413-.009.413s1.817 4.244 3.874 6.383c1.887 1.963 4.028 1.834 4.028 1.834h.971z"/></svg>
+</a>
+</div>
+</footer>
+
 <!-- МЕНЮ -->
 <div class="menu" id="menuRoot" hidden>
   <div class="menu-scrim" id="menuScrim" aria-hidden="true"></div>
@@ -976,9 +1021,18 @@ kbd{border:1px solid var(--hair);border-bottom-width:2px;border-radius:6px;paddi
 <noscript><div style="position:fixed;inset:0;z-index:99;background:#081F18;color:#F2EAD9;display:grid;place-items:center;padding:30px;text-align:center;font-family:sans-serif">Для интерактивного гида нужен включённый JavaScript.</div></noscript>
 
 <script>
+/* ===== ОБЩИЙ JS САЙТА (тема) ===== */
+const themeToggle = document.getElementById("themeToggle");
+const html = document.documentElement;
+themeToggle.addEventListener("click", function() {
+    const next = html.getAttribute("data-theme") === "dark" ? "light" : "dark";
+    html.setAttribute("data-theme", next);
+    try { localStorage.setItem('theme', next); } catch(e) {}
+});
+
 /* ============================================================
-   ГЛАВНЫЙ СКРИПТ ГИДА
-   ============================================================ */
+ГЛАВНЫЙ СКРИПТ ГИДА
+============================================================ */
 (function(){
 'use strict';
 
