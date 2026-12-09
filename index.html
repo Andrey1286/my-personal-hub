@@ -246,7 +246,7 @@ var diff = newYear - now;
 var days = Math.floor(diff / (1000 * 60 * 60 * 24));
 var hours = Math.floor((diff % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
 var minutes = Math.floor((diff % (1000 * 60 * 60)) / (1000 * 60));
-content.innerHTML = '<div style="font-size:48px; margin-bottom:15px;">🎄</div><h2 style="color:#e53935; margin:0 0 15px 0;">До Нового года осталось:</h2><div style="font-size:32px; font-weight:700; color:#2c5282; margin-bottom:10px;">' + days + ' дн. ' + hours + ' ч. ' + minutes + ' мин.</div><div style="font-size:14px; color:#666;">по вашему местному времени</div>';
+content.innerHTML = '<div style="font-size:48px; margin-bottom:15px;">🎄</div><h2 style="color:#e53935; margin:0 0 15px 0;">До Нового года осталось:</h2><div style="font-size:32px; font-weight:700; color:#2c5282; margin-bottom:10px;">' + days + ' дн. ' + hours + ' ч. ' + minutes + ' мин.</div>';
 } else {
 // Поздравление
 content.innerHTML = '<div style="font-size:48px; margin-bottom:15px;">🎉</div><h2 style="color:#e53935; margin:0 0 15px 0;">С Новым Годом!</h2><p style="font-size:16px; color:#2c5282; line-height:1.5;">Пусть новый год принесёт здоровье, счастье и исполнение всех желаний!</p>';
