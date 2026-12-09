@@ -57,8 +57,11 @@
     --ink-soft: #cbd5e1;
 }
 
-html, body {
+html {
     overflow-x: hidden;
+    max-width: 100%;
+}
+body {
     max-width: 100%;
 }
 
