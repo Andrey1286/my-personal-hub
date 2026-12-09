@@ -209,7 +209,7 @@ style="display:none; position:fixed; top:0; left:12px; width:44px; height:56px; 
 display: none;
 }
 #nyModal.show {
-display: flex !important;
+    display: flex !important;
 }
         @media (max-width: 768px) {
 .ny-decor { width: 76px; height: 30px; }
@@ -254,13 +254,13 @@ content.innerHTML = '<div style="font-size:48px; margin-bottom:15px;">🎉</div>
 modal.classList.add('show');
 }
 var closeBtn = document.getElementById('nyModalClose');
-            var modal = document.getElementById('nyModal');
-            closeBtn.addEventListener('click', function() {
-                modal.style.display = 'none';
-            });
-            modal.addEventListener('click', function(e) {
-                if (e.target === modal) modal.style.display = 'none';
-            });
+var modal = document.getElementById('nyModal');
+closeBtn.addEventListener('click', function() {
+    modal.classList.remove('show');
+});
+modal.addEventListener('click', function(e) {
+    if (e.target === modal) modal.classList.remove('show');
+});
         })();
     </script>
     <div id="progress-bar"></div>
