@@ -238,7 +238,7 @@ var content = document.getElementById('nyModalContent');
 var now = new Date();
 var localMonth = now.getMonth();
 var localDay = now.getDate();
-if (localMonth === 11 || (localMonth === 0 && localDay <= 31)) {
+if (localMonth === 11 || (localMonth === 0 && localDay <= 14)) {
 // До Нового года — считаем по локальному времени пользователя
 var newYear = new Date(now.getFullYear() + (localMonth === 11 ? 1 : 0), 0, 1, 0, 0, 0);
 if (localMonth === 0) newYear.setFullYear(newYear.getFullYear() + 1);
@@ -251,13 +251,9 @@ content.innerHTML = '<div style="font-size:48px; margin-bottom:15px;">🎄</div>
 // Поздравление
 content.innerHTML = '<div style="font-size:48px; margin-bottom:15px;">🎉</div><h2 style="color:#e53935; margin:0 0 15px 0;">С Новым Годом!</h2><p style="font-size:16px; color:#2c5282; line-height:1.5;">Пусть новый год принесёт здоровье, счастье и исполнение всех желаний!</p>';
 }
-modal.style.display = 'flex';
+modal.classList.add('show');
 }
-                
-                modal.style.display = 'flex';
-            }
-            
-            var closeBtn = document.getElementById('nyModalClose');
+var closeBtn = document.getElementById('nyModalClose');
             var modal = document.getElementById('nyModal');
             closeBtn.addEventListener('click', function() {
                 modal.style.display = 'none';
