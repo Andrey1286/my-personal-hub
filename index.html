@@ -321,44 +321,37 @@ modal.addEventListener('click', function(e) {
 
             <section class="materials fade-in">
                 <section class="materials fade-in" id="materials-section">
-  <div class="search-wrap">
-  <div class="search-box">
-    <svg class="search-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-      <circle cx="11" cy="11" r="8"></circle>
-      <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
-    </svg>
-    <input type="text" id="materialsSearch" placeholder="Поиск по материалам: введите тему, симптом, анализ…" autocomplete="off">
-    <button class="search-clear" id="searchClear" type="button" aria-label="Очистить поиск" hidden>
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round">
-        <line x1="18" y1="6" x2="6" y2="18"></line>
-        <line x1="6" y1="6" x2="18" y2="18"></line>
-      </svg>
-    </button>
-  </div>
+<div class="search-wrap">
+<div class="search-box">
+<svg class="search-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+<circle cx="11" cy="11" r="8"></circle>
+<line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+</svg>
+<input type="text" id="materialsSearch" placeholder="Поиск по материалам: введите тему, симптом, анализ…" autocomplete="off">
+<button class="search-clear" id="searchClear" type="button" aria-label="Очистить поиск" hidden>
+<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round">
+<line x1="18" y1="6" x2="6" y2="18"></line>
+<line x1="6" y1="6" x2="18" y2="18"></line>
+</svg>
+</button>
+</div>
 </div>
 
-  <h2>Полезные материалы</h2>
-  <p>Статьи и памятки, которые я подготовил для вас.</p>
-  <div id="search-no-results" class="search-no-results" hidden>
-    Ничего не найдено. Попробуйте другие слова.
-  </div>
-  <div class="cards" id="materials-container"></div>
-  <button id="show-more-btn" class="show-more-btn" style="display: none;">
-    Показать все материалы <span id="materials-count"></span> ↓
-  </button>
+<h2>Полезные материалы</h2>
+<p>Статьи и памятки, которые я подготовил для вас.</p>
+<div style="text-align: center; margin: -20px 0 35px 0;">
+<a href="https://docs.google.com/forms/d/e/1FAIpQLScz9glhVyF7CM9WCYZD4um0A_pel-PAcffnVDs4xNWdxKIuzw/viewform?usp=header" target="_blank" rel="noopener" class="card-button" style="padding: 10px 22px; font-size: 0.95rem;">
+💬 Поделиться отзывом о курсе/памятке
+</a>
+</div>
+<div id="search-no-results" class="search-no-results" hidden>
+Ничего не найдено. Попробуйте другие слова.
+</div>
+<div class="cards" id="materials-container"></div>
+<button id="show-more-btn" class="show-more-btn" style="display: none;">
+Показать все материалы <span id="materials-count"></span> ↓
+</button>
 </section>
-                <h2>Полезные материалы</h2>
-                <p>Статьи и памятки, которые я подготовил для вас.</p>
-                <div style="text-align: center; margin: -20px 0 35px 0;">
-                    <a href="https://docs.google.com/forms/d/e/1FAIpQLScz9glhVyF7CM9WCYZD4um0A_pel-PAcffnVDs4xNWdxKIuzw/viewform?usp=header" target="_blank" rel="noopener" class="card-button" style="padding: 10px 22px; font-size: 0.95rem;">
-                        💬 Поделиться отзывом о курсе/памятке
-                    </a>
-                </div>
-                <div class="cards" id="materials-container"></div>
-                <button id="show-more-btn" class="show-more-btn" style="display: none;">
-                    Показать все материалы <span id="materials-count"></span> ↓
-                </button>
-            </section>
 
             <hr class="section-divider">
 
