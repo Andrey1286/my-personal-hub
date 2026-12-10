@@ -77,14 +77,14 @@ button{font:inherit;color:inherit}
   background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180' viewBox='0 0 180 180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='2'/%3E%3C/filter%3E%3Crect width='180' height='180' filter='url(%23n)' opacity='0.6'/%3E%3C/svg%3E")}
 
 /* ============ ВЕРХНЯЯ ПАНЕЛЬ ============ */
-..topbar{
+.topbar{
 position:fixed;top:0;left:0;right:0;height:var(--topH);z-index:50;
 display:flex;align-items:center;gap:12px;padding:0 16px;
 background:var(--topbar-bg);-webkit-backdrop-filter:blur(14px) saturate(1.2);backdrop-filter:blur(14px) saturate(1.2);
 border-bottom:1px solid var(--topbar-border);
 transition:background .3s,border-color .3s;
 }
-.brand{font-family:var(--disp);font-weight:800;font-size:16px;letter-spacing:.01em;display:flex;align-items:center;gap:9px;white-space:nowrap}
+.brand{font-family:var(--disp);font-weight:800;font-size:16px;letter-spacing:.01em;display:flex;align-items:center;gap:9px;white-space:nowrap;color:var(--topbar-text);transition:color .3s}
 .brand i{width:12px;height:12px;border-radius:4px;background:linear-gradient(135deg,var(--crimson),var(--amber));display:inline-block;transform:rotate(45deg)}
 .top-right{margin-left:auto;display:flex;align-items:center;gap:8px}
 .topnav{display:flex;align-items:center;gap:6px}
