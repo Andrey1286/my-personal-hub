@@ -875,8 +875,7 @@ letter-spacing: 2px;
 <script>
 (function() {
 'use strict';
-const TAPLINK_ONLINE = 'https://pystogovas.taplink.ws/';
-const TAPLINK_OFFLINE = 'https://bestmedgroup.ru/registr';
+
 const DIABETES_RISK_TEXT = 'Наличие сахарного диабета автоматически повышает сердечно-сосудистый риск. Для большинства пациентов с сахарным диабетом риск является высоким или очень высоким. Для более точного расчёта врач на приёме использует специальный калькулятор SCORE2-Diabetes.';
 const SCORE2_DISCLAIMER = 'Расчёт SCORE2 в данном калькуляторе упрощён. Для более точной оценки сердечно-сосудистого риска с учётом всех индивидуальных факторов врач на консультации использует специализированные таблицы и калькуляторы.';
 
@@ -2570,7 +2569,6 @@ content.innerHTML =
 '</ul>' +
 '</div>' +
 '<div class="actions" style="justify-content:center;margin-top:24px">' +
-'<a class="btn taplink" href="' + TAPLINK_ONLINE + '" target="_blank">📅 Записаться на приём</a>' +
 '<button class="btn secondary" id="restartFromStop">Начать заново (не беременна)</button>' +
 '</div>' +
 '</div>';
@@ -2989,8 +2987,6 @@ return '<div class="report-item"><span>' + t.n + '</span><span class="test-statu
 '<strong>Важно:</strong> этот отчёт носит информационный характер и не заменяет очного приема врача.' +
 '</div>' +
 '<div class="actions stagger">' +
-'<a class="btn doctor" href="' + TAPLINK_ONLINE + '" target="_blank">📅 Запись на онлайн консультацию</a>' +
-'<a class="btn doctor" href="' + TAPLINK_OFFLINE + '" target="_blank">🏥 Запись на очный прием (Краснодар)</a>' +
 '<button class="btn accent" id="printBtn">🖨 Распечатать / PDF</button>' +
 '<button class="btn" id="whatIfBtn">Что если... (сценарии)</button>' +
 '<button class="btn secondary" id="labBtn">Чек-лист для лаборатории</button>' +
