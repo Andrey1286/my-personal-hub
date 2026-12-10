@@ -22,18 +22,28 @@
 <style>
 /* ============ ПАЛИТРА: мышечный багровый, энергия янтаря, восстановление хвои, нерв электрик ============ */
 :root{
-  --paper:#F6EEDF; --paper2:#EFE3CC; --card:#FDFAF2;
-  --ink:#2C1517; --ink2:#6E4E46; --line:rgba(44,21,23,.13);
-  --crimson:#B02A30; --amber:#A56A0A; --orange:#B4551A; --teal:#127064;
-  --blue:#2453C4; --magenta:#A23874; --green:#2C7444; --deepred:#7E1B22;
-  --danger:#B0252B; --success:#2C7444; --warning:#A56A0A; --info:#2453C4;
-  --success-soft:#DFEDD9; --warning-soft:#F4E4C6; --danger-soft:#F5DCD8; --info-soft:#DEE6F7;
-  --accent:#B02A30; --accent-soft:#F3DCD7; --hue:0deg;
-  --topH:64px; --botH:86px; --r:18px;
-  --shadow:0 12px 32px rgba(70,30,20,.09);
-  --disp:'Playfair Display',Georgia,'Times New Roman',serif;
-  --body:'Golos Text',system-ui,'Segoe UI',Roboto,Arial,sans-serif;
-  --mono:'JetBrains Mono',ui-monospace,Consolas,monospace;
+--paper:#F6EEDF; --paper2:#EFE3CC; --card:#FDFAF2;
+--ink:#2C1517; --ink2:#6E4E46; --line:rgba(44,21,23,.13);
+--crimson:#B02A30; --amber:#A56A0A; --orange:#B4551A; --teal:#127064;
+--blue:#2453C4; --magenta:#A23874; --green:#2C7444; --deepred:#7E1B22;
+--danger:#B0252B; --success:#2C7444; --warning:#A56A0A; --info:#2453C4;
+--success-soft:#DFEDD9; --warning-soft:#F4E4C6; --danger-soft:#F5DCD8; --info-soft:#DEE6F7;
+--accent:#B02A30; --accent-soft:#F3DCD7; --hue:0deg;
+--topH:64px; --botH:86px; --r:18px;
+--shadow:0 12px 32px rgba(70,30,20,.09);
+--disp:'Playfair Display',Georgia,'Times New Roman',serif;
+--body:'Golos Text',system-ui,'Segoe UI',Roboto,Arial,sans-serif;
+--mono:'JetBrains Mono',ui-monospace,Consolas,monospace;
+--topbar-bg:#f5f7fa;
+--topbar-border:#d1d5db;
+--topbar-text:#1f2937;
+--topbar-link:#3182ce;
+}
+[data-theme="dark"]{
+--topbar-bg:#1a2332;
+--topbar-border:#2d3748;
+--topbar-text:#e2e8f0;
+--topbar-link:#63b3ed;
 }
 body[data-accent="crimson"]{--accent:#B02A30;--accent-soft:#F3DCD7;--hue:0deg}
 body[data-accent="amber"]{--accent:#A56A0A;--accent-soft:#F4E4C6;--hue:43deg}
@@ -67,11 +77,12 @@ button{font:inherit;color:inherit}
   background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180' viewBox='0 0 180 180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='2'/%3E%3C/filter%3E%3Crect width='180' height='180' filter='url(%23n)' opacity='0.6'/%3E%3C/svg%3E")}
 
 /* ============ ВЕРХНЯЯ ПАНЕЛЬ ============ */
-.topbar{
-  position:fixed;top:0;left:0;right:0;height:var(--topH);z-index:50;
-  display:flex;align-items:center;gap:12px;padding:0 16px;
-  background:rgba(246,238,223,.87);-webkit-backdrop-filter:blur(14px) saturate(1.2);backdrop-filter:blur(14px) saturate(1.2);
-  border-bottom:1px solid var(--line);
+..topbar{
+position:fixed;top:0;left:0;right:0;height:var(--topH);z-index:50;
+display:flex;align-items:center;gap:12px;padding:0 16px;
+background:var(--topbar-bg);-webkit-backdrop-filter:blur(14px) saturate(1.2);backdrop-filter:blur(14px) saturate(1.2);
+border-bottom:1px solid var(--topbar-border);
+transition:background .3s,border-color .3s;
 }
 .brand{font-family:var(--disp);font-weight:800;font-size:16px;letter-spacing:.01em;display:flex;align-items:center;gap:9px;white-space:nowrap}
 .brand i{width:12px;height:12px;border-radius:4px;background:linear-gradient(135deg,var(--crimson),var(--amber));display:inline-block;transform:rotate(45deg)}
@@ -517,6 +528,10 @@ noscript .ns{position:fixed;inset:0;display:grid;place-items:center;background:v
   :root{--topH:54px;--botH:66px}
   .cover{min-height:0}
 }
+    .theme-toggle .icon-sun{display:none}
+.theme-toggle .icon-moon{display:block}
+[data-theme="light"] .theme-toggle .icon-sun{display:block}
+[data-theme="light"] .theme-toggle .icon-moon{display:none}
 @media (prefers-reduced-motion:reduce){
   *,*::before,*::after{animation:none!important;transition:none!important}
 }
@@ -531,7 +546,8 @@ noscript .ns{position:fixed;inset:0;display:grid;place-items:center;background:v
 
 <!-- ================= ВЕРХНЯЯ ПАНЕЛЬ: Меню + листание ================= -->
 <header class="topbar">
-  <button id="menuBtn" class="btn menu-btn" aria-haspopup="dialog" aria-expanded="false">
+<a href="index.html" class="psy-back" style="color:var(--topbar-link);text-decoration:none;font-weight:600;font-size:0.95rem;margin-right:8px;transition:opacity .2s,color .3s">← На главную</a>
+<button id="menuBtn" class="btn menu-btn" aria-haspopup="dialog" aria-expanded="false">
     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
     <span>Меню</span>
   </button>
@@ -550,6 +566,23 @@ noscript .ns{position:fixed;inset:0;display:grid;place-items:center;background:v
     </div>
   </div>
   <div class="progress"><i id="progressFill"></i></div>
+<button class="theme-toggle" id="themeToggle" aria-label="Переключить тему" title="Переключить тему" style="background:var(--topbar-bg);border:1px solid var(--topbar-border);border-radius:50%;width:40px;height:40px;display:grid;place-items:center;cursor:pointer;transition:.2s;flex:none;margin-left:auto">
+<svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="width:20px;height:20px;color:var(--topbar-text)">
+<circle cx="12" cy="12" r="5"></circle>
+<line x1="12" y1="1" x2="12" y2="3"></line>
+<line x1="12" y1="21" x2="12" y2="23"></line>
+<line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line>
+<line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line>
+<line x1="1" y1="12" x2="3" y2="12"></line>
+<line x1="21" y1="12" x2="23" y2="12"></line>
+<line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line>
+<line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line>
+</svg>
+<svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="width:20px;height:20px;color:var(--topbar-text)">
+<path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+<circle cx="18" cy="5" r="1.5" fill="currentColor" stroke="none"></circle>
+</svg>
+</button>
 </header>
 
 <!-- ================= СЛАЙДЫ ================= -->
