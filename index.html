@@ -1150,5 +1150,136 @@ handleHash();
     setTimeout(tick, 600);
 })();
 </script>
+
+<!-- ===== ПОИСК ПО МАТЕРИАЛАМ ===== -->
+<script>
+(function() {
+  var searchIndex = null;
+  var materialsList = [];
+  var searchInput = document.getElementById('materialsSearch');
+  var searchClear = document.getElementById('searchClear');
+  var noResults = document.getElementById('search-no-results');
+  var showMoreBtn = document.getElementById('show-more-btn');
+  var container = document.getElementById('materials-container');
+  var isExpanded = window.isExpanded || false;
+
+  function normalize(str) {
+    if (!str) return '';
+    return str
+      .toLowerCase()
+      .replace(/ё/g, 'е')
+      .normalize('NFD')
+      .replace(/[\u0300-\u036f]/g, '')
+      .replace(/ё/g, 'е');
+  }
+
+  function loadSearchIndex() {
+    return fetch('search-keywords.json?t=' + Date.now())
+      .then(function(r) { return r.json(); })
+      .then(function(data) {
+        searchIndex = {};
+        data.forEach(function(item) {
+          searchIndex[item.link] = (item.keywords || []).map(normalize);
+        });
+      })
+      .catch(function() {
+        console.warn('search-keywords.json не загружен');
+        searchIndex = {};
+      });
+  }
+
+  function collectMaterials() {
+    materialsList = [];
+    var cards = container.querySelectorAll('.card-item');
+    cards.forEach(function(cardItem) {
+      var a = cardItem.querySelector('a.card');
+      if (!a) return;
+      var href = a.getAttribute('href') || '';
+      var link = href.split('/').pop().split('?')[0];
+      var h3 = a.querySelector('h3');
+      var p = a.querySelector('p');
+      materialsList.push({
+        link: link,
+        title: normalize(h3 ? h3.textContent : ''),
+        description: normalize(p ? p.textContent : ''),
+        element: cardItem
+      });
+    });
+  }
+
+  function doSearch() {
+    if (!searchInput) return;
+    var query = normalize(searchInput.value.trim());
+
+    if (searchClear) {
+      searchClear.hidden = query.length === 0;
+    }
+
+    if (query.length === 0) {
+      materialsList.forEach(function(m) {
+        m.element.classList.remove('hidden-by-search');
+      });
+      if (noResults) noResults.hidden = true;
+      if (showMoreBtn) showMoreBtn.style.display = '';
+      return;
+    }
+
+    var foundCount = 0;
+    materialsList.forEach(function(m) {
+      var keywords = searchIndex && searchIndex[m.link] ? searchIndex[m.link] : [];
+      var haystack = m.title + ' ' + m.description + ' ' + keywords.join(' ');
+
+      if (haystack.indexOf(query) !== -1) {
+        m.element.classList.remove('hidden-by-search');
+        foundCount++;
+      } else {
+        m.element.classList.add('hidden-by-search');
+      }
+    });
+
+    if (noResults) {
+      noResults.hidden = foundCount > 0;
+    }
+    if (showMoreBtn) {
+      showMoreBtn.style.display = 'none';
+    }
+  }
+
+  function clearSearch() {
+    if (searchInput) {
+      searchInput.value = '';
+      searchInput.focus();
+      doSearch();
+    }
+  }
+
+  if (searchInput) {
+    searchInput.addEventListener('input', doSearch);
+  }
+  if (searchClear) {
+    searchClear.addEventListener('click', clearSearch);
+  }
+  document.addEventListener('keydown', function(e) {
+    if (e.key === 'Escape' && document.activeElement === searchInput) {
+      clearSearch();
+      searchInput.blur();
+    }
+  });
+
+  loadSearchIndex().then(function() {
+    var observer = new MutationObserver(function() {
+      if (container.children.length > 0) {
+        collectMaterials();
+        observer.disconnect();
+      }
+    });
+    observer.observe(container, { childList: true });
+    setTimeout(function() {
+      if (materialsList.length === 0) collectMaterials();
+    }, 2000);
+  });
+})();
+</script>
+
 </body>
 </html>
