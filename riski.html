@@ -96,8 +96,10 @@ body.dark {
 --credentials-bg: #1a202c;
 --input-bg: #1a202c;
 --accent: #48bb78;
---taplink: #9f7aea;
---taplink-hover: #805ad5;
+--topbar-bg: #1a2332;
+--topbar-border: #2d3748;
+--topbar-text: #e2e8f0;
+--topbar-link: #63b3ed;
 --hint-bg: #1a365d;
 --hint-border: #2b6cb0;
 --hint-text: #90cdf4;
@@ -811,6 +813,11 @@ body { padding: 8px; font-size: 16px; }
 .bio-age-number { font-size: 38px; }
 .risk-scale-labels span { font-size: 9px; }
 }
+    .theme-toggle .icon-sun{display:none}
+.theme-toggle .icon-moon{display:block}
+[data-theme="light"] .theme-toggle .icon-sun{display:block}
+[data-theme="light"] .theme-toggle .icon-moon{display:none}
+.topbar{position:sticky;top:0;z-index:50}
 @media print {
 body { background: #fff !important; padding: 0; }
 body::before {
@@ -839,13 +846,28 @@ letter-spacing: 2px;
 </head>
 <body>
 <div class="app">
-<div class="header">
-<span class="header-title">Онлайн-консультация: оценка рисков здоровья</span>
-<div class="header-controls">
-<button class="theme-btn" id="themeBtn">🌙</button>
-<button class="reset-btn" id="resetBtn">Сбросить</button>
-</div>
-</div>
+<header class="topbar" style="display:flex;align-items:center;gap:10px;padding:16px 20px;background:var(--topbar-bg);border-bottom:1px solid var(--topbar-border);z-index:20;transition:background .3s,border-color .3s">
+<a href="index.html" class="psy-back" style="color:var(--topbar-link);text-decoration:none;font-weight:600;font-size:0.95rem;margin-right:auto;transition:opacity .2s,color .3s">← На главную</a>
+<span style="font-weight:700;font-size:1.05rem;color:var(--topbar-text);transition:color .3s">Оценка рисков здоровья</span>
+<button class="theme-toggle" id="themeToggle" aria-label="Переключить тему" title="Переключить тему" style="background:var(--topbar-bg);border:1px solid var(--topbar-border);border-radius:50%;width:40px;height:40px;display:grid;place-items:center;cursor:pointer;transition:.2s;flex:none;color:var(--topbar-text);margin:0 8px">
+<svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="width:20px;height:20px">
+<circle cx="12" cy="12" r="5"></circle>
+<line x1="12" y1="1" x2="12" y2="3"></line>
+<line x1="12" y1="21" x2="12" y2="23"></line>
+<line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line>
+<line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line>
+<line x1="1" y1="12" x2="3" y2="12"></line>
+<line x1="21" y1="12" x2="23" y2="12"></line>
+<line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line>
+<line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line>
+</svg>
+<svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="width:20px;height:20px">
+<path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+<circle cx="18" cy="5" r="1.5" fill="currentColor" stroke="none"></circle>
+</svg>
+</button>
+<button class="reset-btn" id="resetBtn" style="background:var(--topbar-bg);border:1px solid var(--topbar-border);color:var(--topbar-text);padding:8px 14px;border-radius:8px;cursor:pointer;font-size:0.9rem;font-weight:600;transition:.2s">Сбросить</button>
+</header>
 <div class="content" id="content">
 <p style="text-align:center;color:var(--muted)">Загрузка...</p>
 </div>
