@@ -1657,10 +1657,7 @@ greeting += 'Давайте поговорим о вашем здоровье. �
 return greeting;
 },
 options: function() {
-const opts = [
-{ label: '📅 Запись на онлайн консультацию', next: 'taplinkOnline', taplink: true, doctor: true },
-{ label: '🏥 Запись на очный прием (Краснодар)', next: 'taplinkOffline', taplink: true, doctor: true }
-];
+const opts = [];
 if (patient.hasDiabetes) {
 opts.push({ label: 'Сердечно-сосудистый риск при диабете', next: 'diabetes' });
 } else {
@@ -1833,10 +1830,7 @@ txt += patient.smoking ? '<br>Курение удваивает риск.' : '<b
 return txt;
 },
 options: function() {
-const opts = [
-{ label: '📅 Запись на онлайн консультацию', next: 'taplinkOnline', taplink: true, doctor: true },
-{ label: '🏥 Запись на очный прием (Краснодар)', next: 'taplinkOffline', taplink: true, doctor: true }
-];
+const opts = [];
 if (!patient.hasDiabetes) {
 opts.push({ label: 'Что такое SCORE2?', next: 'score2exp' });
 opts.push({ label: 'Как снизить риск?', next: 'cvActions' });
@@ -1872,10 +1866,7 @@ if (patient.familyDiabetes) txt += '<br><br>Наследственность у�
 return txt;
 },
 options: function() {
-const opts = [
-{ label: '📅 Запись на онлайн консультацию', next: 'taplinkOnline', taplink: true, doctor: true },
-{ label: '🏥 Запись на очный прием (Краснодар)', next: 'taplinkOffline', taplink: true, doctor: true }
-];
+const opts = [];
 if (!patient.hasDiabetes) {
 opts.push({ label: 'Что такое FINDRISC?', next: 'findrisexp' });
 opts.push({ label: 'Как снизить риск?', next: 'dmActions' });
