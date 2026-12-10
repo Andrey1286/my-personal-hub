@@ -1996,36 +1996,12 @@ options: [
 { label: '← К выбору тем', next: 'start' }
 ]
 },
-taplinkOnline: {
-action: function() {
-window.open(TAPLINK_ONLINE, '_blank');
-dialogNodes._afterTaplink = {
-text: function() { return 'Открылась страница записи на онлайн-консультацию.<br><br>Ссылка: <a href="' + TAPLINK_ONLINE + '" target="_blank" style="color:var(--taplink);font-weight:600;">' + TAPLINK_ONLINE + '</a>'; },
-options: [ { label: '← К выбору тем', next: 'start' } ]
-};
-currentNode = '_afterTaplink';
-renderDialog();
-}
-},
-taplinkOffline: {
-action: function() {
-window.open(TAPLINK_OFFLINE, '_blank');
-dialogNodes._afterTaplink = {
-text: function() { return 'Открылась страница записи на очный прием в Краснодаре.<br><br>Ссылка: <a href="' + TAPLINK_OFFLINE + '" target="_blank" style="color:var(--taplink);font-weight:600;">' + TAPLINK_OFFLINE + '</a>'; },
-options: [ { label: '← К выбору тем', next: 'start' } ]
-};
-currentNode = '_afterTaplink';
-renderDialog();
-}
-},
 report: { action: function() { renderReport(); } },
 whatIf: { action: function() { renderWhatIf(); } },
 labChecklist: { action: function() { renderLabChecklist(); } },
 end: {
 text: function() { return 'Спасибо за беседу, ' + displayName() + '! Помните: эта консультация носит информационный характер и не заменяет очного приема. Берегите себя.'; },
 options: [
-{ label: '📅 Запись на онлайн консультацию', next: 'taplinkOnline', taplink: true, doctor: true },
-{ label: '🏥 Запись на очный прием (Краснодар)', next: 'taplinkOffline', taplink: true, doctor: true },
 { label: 'Посмотреть полный отчёт', next: 'report' },
 { label: 'Начать заново', next: 'resetAndStart' }
 ]
