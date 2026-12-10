@@ -1919,8 +1919,6 @@ txt += '<div class="missing-data">Нужен креатинин. <button class="
 return txt;
 },
 options: [
-{ label: '📅 Запись на онлайн консультацию', next: 'taplinkOnline', taplink: true, doctor: true },
-{ label: '🏥 Запись на очный прием (Краснодар)', next: 'taplinkOffline', taplink: true, doctor: true },
 { label: 'Что значит FIB-4?', next: 'fib4exp' },
 { label: 'А СКФ — это что?', next: 'egfrexp' },
 { label: '← К выбору тем', next: 'start' }
@@ -1994,8 +1992,6 @@ if (tips.length === 0) tips.push('Поддерживать текущий обр
 return 'Вот что я рекомендую в первую очередь:<br><br>• ' + tips.join('<br>• ') + '<br><br>Хотите обсудить что-то конкретное или посмотреть полный отчёт?';
 },
 options: [
-{ label: '📅 Запись на онлайн консультацию', next: 'taplinkOnline', taplink: true, doctor: true },
-{ label: '🏥 Запись на очный прием (Краснодар)', next: 'taplinkOffline', taplink: true, doctor: true },
 { label: 'Посмотреть полный отчёт', next: 'report' },
 { label: '← К выбору тем', next: 'start' }
 ]
