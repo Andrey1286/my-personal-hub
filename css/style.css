@@ -781,7 +781,7 @@ footer .offer-link { font-weight: 800 !important; font-size: 1em !important; col
   border-radius: 12px;
   margin-bottom: 20px;
 }
-.card.hidden-by-search {
+.card-item.hidden-by-search {
   display: none !important;
 }
 /* ===== КНОПКА "ПОКАЗАТЬ ВСЕ" ===== */
