@@ -871,23 +871,23 @@ window.addEventListener('hashchange', handleHash);
 handleHash();
         // ===== МОБИЛЬНОЕ МЕНЮ =====
 const menuBurger = document.getElementById('menuBurger');
-const menuLinks = document.getElementById('menuLinks');
-if (menuBurger && menuLinks) {
+const menuLinksEl = document.getElementById('menuLinks');
+if (menuBurger && menuLinksEl) {
   menuBurger.addEventListener('click', function() {
-    const isOpen = menuLinks.classList.toggle('open');
+        const isOpen = menuLinksEl.classList.toggle('open');
     menuBurger.classList.toggle('open', isOpen);
     menuBurger.setAttribute('aria-expanded', String(isOpen));
   });
-  menuLinks.querySelectorAll('.menu-link').forEach(function(link) {
+   menuLinksEl.querySelectorAll('.menu-link').forEach(function(link) {
     link.addEventListener('click', function() {
-      menuLinks.classList.remove('open');
+            menuLinksEl.classList.remove('open');
       menuBurger.classList.remove('open');
       menuBurger.setAttribute('aria-expanded', 'false');
     });
   });
   document.addEventListener('click', function(e) {
-    if (!menuBurger.contains(e.target) && !menuLinks.contains(e.target)) {
-      menuLinks.classList.remove('open');
+        if (!menuBurger.contains(e.target) && !menuLinksEl.contains(e.target)) {
+            menuLinksEl.classList.remove('open');
       menuBurger.classList.remove('open');
       menuBurger.setAttribute('aria-expanded', 'false');
     }
