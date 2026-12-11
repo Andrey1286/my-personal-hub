@@ -961,17 +961,7 @@ footer .offer-link { font-weight: 800 !important; font-size: 1em !important; col
         text-align: center;
         padding: 14px 24px;
     }
-    .menu {
-        flex-direction: column;
-        gap: 12px;
-        padding: 15px 20px;
-    }
-    .menu-links {
-        flex-direction: column;
-        gap: 12px;
-        align-items: center;
-    }
-    .theme-toggle { margin-left: 0; }
+   
     .about-text { padding: 25px; }
     #backToTop { bottom: 20px; right: 20px; width: 45px; height: 45px; font-size: 20px; }
     .price-table th, .price-table td { padding: 12px 14px; font-size: 0.9rem; }
