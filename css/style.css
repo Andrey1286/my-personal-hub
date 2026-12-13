@@ -1120,3 +1120,54 @@ footer .offer-link { font-weight: 800 !important; font-size: 1em !important; col
     font-weight: 500;
   }
 }
+/* ===== ФИКС: луна наезжает на текст кнопки темы на мобильных ===== */
+@media (max-width: 768px) {
+    .theme-toggle {
+        /* сбрасываем фиксированные размеры кружка */
+        width: 100% !important;
+        height: auto !important;
+        min-height: 44px;
+        border-radius: 10px;
+        /* иконки и текст в один ряд, без наложений */
+        display: flex;
+        align-items: center;
+        justify-content: flex-start;
+        gap: 10px;
+        padding: 12px 14px;
+        position: relative;
+        overflow: visible;
+    }
+
+    /* возвращаем иконку в обычный поток — больше не absolute */
+    .theme-toggle .icon-sun,
+    .theme-toggle .icon-moon {
+        position: static !important;
+        flex: 0 0 20px;
+        width: 20px;
+        height: 20px;
+        opacity: 1;
+        transform: none !important;
+    }
+
+    /* показываем только одну иконку в зависимости от темы */
+    .theme-toggle .icon-sun { display: none; }
+    .theme-toggle .icon-moon { display: block; }
+
+    html[data-theme="light"] .theme-toggle .icon-sun { display: block; }
+    html[data-theme="light"] .theme-toggle .icon-moon { display: none; }
+
+    html[data-theme="dark"] .theme-toggle .icon-sun { display: none; }
+    html[data-theme="dark"] .theme-toggle .icon-moon { display: block; }
+
+    /* текст занимает оставшееся место и не наезжает на иконку */
+    .theme-toggle .theme-label {
+        display: inline-block;
+        flex: 1 1 auto;
+        min-width: 0;
+        font-size: 1rem;
+        font-weight: 500;
+        white-space: nowrap;
+        overflow: hidden;
+        text-overflow: ellipsis;
+    }
+}
