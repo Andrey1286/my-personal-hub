@@ -1120,25 +1120,32 @@ footer .offer-link { font-weight: 800 !important; font-size: 1em !important; col
     font-weight: 500;
   }
 }
-/* ===== ФИКС: луна наезжает на текст кнопки темы на мобильных ===== */
+/* ===== ФИКС 2: кнопка темы на мобильных (аккуратный вид) ===== */
 @media (max-width: 768px) {
     .theme-toggle {
-        /* сбрасываем фиксированные размеры кружка */
-        width: 100% !important;
-        height: auto !important;
+        /* Убираем растягивание на всю ширину и фиксируем высоту */
+        width: auto !important; 
+        height: 44px !important;
         min-height: 44px;
         border-radius: 10px;
-        /* иконки и текст в один ряд, без наложений */
+        
+        /* Выстраиваем иконку и текст ровно по центру */
         display: flex;
         align-items: center;
-        justify-content: flex-start;
+        justify-content: center; 
         gap: 10px;
-        padding: 12px 14px;
+        
+        /* Внутренние отступы и рамка */
+        padding: 0 16px;
+        margin: 6px 0 0 0; 
+        box-sizing: border-box;
+        
+        /* Возвращаем нормальное поведение */
         position: relative;
         overflow: visible;
     }
 
-    /* возвращаем иконку в обычный поток — больше не absolute */
+    /* Возвращаем иконку в обычный поток */
     .theme-toggle .icon-sun,
     .theme-toggle .icon-moon {
         position: static !important;
@@ -1149,7 +1156,7 @@ footer .offer-link { font-weight: 800 !important; font-size: 1em !important; col
         transform: none !important;
     }
 
-    /* показываем только одну иконку в зависимости от темы */
+    /* Показываем только нужную иконку */
     .theme-toggle .icon-sun { display: none; }
     .theme-toggle .icon-moon { display: block; }
 
@@ -1159,15 +1166,14 @@ footer .offer-link { font-weight: 800 !important; font-size: 1em !important; col
     html[data-theme="dark"] .theme-toggle .icon-sun { display: none; }
     html[data-theme="dark"] .theme-toggle .icon-moon { display: block; }
 
-    /* текст занимает оставшееся место и не наезжает на иконку */
+    /* Текст больше не растягивается и не обрезается */
     .theme-toggle .theme-label {
         display: inline-block;
-        flex: 1 1 auto;
-        min-width: 0;
+        flex: 0 1 auto;
         font-size: 1rem;
         font-weight: 500;
         white-space: nowrap;
-        overflow: hidden;
-        text-overflow: ellipsis;
+        overflow: visible;
+        text-overflow: clip;
     }
 }
