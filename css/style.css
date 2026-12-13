@@ -331,7 +331,13 @@ line-height: 1;
 .about-text h3:first-child { margin-top: 0; }
 .about-text ul { padding-left: 20px; color: var(--text-secondary); }
 .about-text li { margin-bottom: 8px; }
-
+.about-docs-link {
+    color: var(--accent-blue);
+    font-weight: 600;
+    text-decoration: none;
+    border-bottom: 1px dashed var(--accent-blue);
+}
+.about-docs-link:hover { border-bottom-style: solid; }
 .warning-box {
     background-color: var(--warning-bg);
     border: 1px solid var(--warning-border);
@@ -1073,6 +1079,10 @@ footer .offer-link { font-weight: 800 !important; font-size: 1em !important; col
 @keyframes type-blink {
     0%, 100% { opacity: 1; }
     50% { opacity: 0; }
+}
+@media (prefers-reduced-motion: reduce) {
+    .type-button .type-live { display: none; }
+    .type-button .type-sizer { visibility: visible; }
 }
 /* ===== НОВОГОДНИЙ ШАРИК (скрывается сам после 14 января;
    чтобы убрать совсем — удалите этот блок и разметку nyBall в index.html) ===== */
