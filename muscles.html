@@ -1,16 +1,16 @@
 <!DOCTYPE html>
 <html lang="ru">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="description" content="Памятка для пациентов о мышцах, саркопении и безопасной физической активности: дома и в зале, при ожирении и без подготовки.">
-<meta name="theme-color" content="#F6EEDF">
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<meta content="Памятка для пациентов о мышцах, саркопении и безопасной физической активности: дома и в зале, при ожирении и без подготовки." name="description"/>
+<meta content="#F6EEDF" name="theme-color"/>
 <title>Мышцы и движение · памятка для пациентов</title>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Golos+Text:wght@400;500;600;700&family=JetBrains+Mono:wght@500;600;700&family=Playfair+Display:wght@700;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="css/style.css?v=41">
-<link rel="stylesheet" href="css/article.css?v=1">
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Golos+Text:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@500;600;700&amp;family=Playfair+Display:wght@700;800&amp;display=swap" rel="stylesheet"/>
+<link href="css/style.css?v=41" rel="stylesheet"/>
+<link href="css/article.css?v=1" rel="stylesheet"/>
 <script>
 (function() {
     try {
@@ -547,724 +547,716 @@ noscript .ns{position:fixed;inset:0;display:grid;place-items:center;background:v
   *,*::before,*::after{animation:none!important;transition:none!important}
 }
 </style>
-</head>
+<script type="application/ld+json">{
+  "@context": "https://schema.org",
+  "@type": "MedicalWebPage",
+  "name": "Мышцы и движение · памятка для пациентов",
+  "datePublished": "2026-12-02",
+  "dateModified": "2026-12-10",
+  "lastReviewed": "2026-12-10",
+  "reviewedBy": {
+    "@type": "Person",
+    "name": "Пыстогов Андрей Сергеевич",
+    "jobTitle": "Врач эндокринолог, клинический нутрициолог"
+  },
+  "author": {
+    "@type": "Person",
+    "name": "Пыстогов Андрей Сергеевич"
+  }
+}</script></head>
 <body data-accent="crimson">
-
-<div class="bg" aria-hidden="true">
-  <div class="blobs"><i class="b1"></i><i class="b2"></i><i class="b3"></i></div>
-  <div class="grain"></div>
+<div aria-hidden="true" class="bg">
+<div class="blobs"><i class="b1"></i><i class="b2"></i><i class="b3"></i></div>
+<div class="grain"></div>
 </div>
-
 <!-- ================= ВЕРХНЯЯ ПАНЕЛЬ: Меню + листание ================= -->
 <header class="topbar">
-<a href="index.html" class="psy-back" style="color:var(--topbar-link);text-decoration:none;font-weight:600;font-size:0.95rem;margin-right:8px;transition:opacity .2s,color .3s">← На главную</a>
-<button id="menuBtn" class="btn menu-btn" aria-haspopup="dialog" aria-expanded="false">
-    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
-    <span>Меню</span>
-  </button>
-  <div class="brand"><i></i>Мышцы и движение</div>
-  <div class="top-right">
-    <button id="timerChip" class="timer-chip" hidden aria-label="Идет разминка, перейти к таймеру"><i class="pulse"></i><span id="timerChipTxt">Разминка</span></button>
-    <button id="soundBtn" class="iconbtn" aria-pressed="true" aria-label="Звук включен, нажмите чтобы выключить"></button>
-<button class="theme-toggle-top" id="themeToggle" aria-label="Переключить тему" title="Переключить тему">
-<svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+<a class="psy-back" href="index.html" style="color:var(--topbar-link);text-decoration:none;font-weight:600;font-size:0.95rem;margin-right:8px;transition:opacity .2s,color .3s">← На главную</a>
+<button aria-expanded="false" aria-haspopup="dialog" class="btn menu-btn" id="menuBtn">
+<svg fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="2" viewbox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"></path></svg>
+<span>Меню</span>
+</button>
+<div class="brand"><i></i>Мышцы и движение</div>
+<div class="top-right">
+<button aria-label="Идет разминка, перейти к таймеру" class="timer-chip" hidden="" id="timerChip"><i class="pulse"></i><span id="timerChipTxt">Разминка</span></button>
+<button aria-label="Звук включен, нажмите чтобы выключить" aria-pressed="true" class="iconbtn" id="soundBtn"></button>
+<button aria-label="Переключить тему" class="theme-toggle-top" id="themeToggle" title="Переключить тему">
+<svg class="icon-sun" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24">
 <circle cx="12" cy="12" r="5"></circle>
-<line x1="12" y1="1" x2="12" y2="3"></line>
-<line x1="12" y1="21" x2="12" y2="23"></line>
-<line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line>
-<line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line>
-<line x1="1" y1="12" x2="3" y2="12"></line>
-<line x1="21" y1="12" x2="23" y2="12"></line>
-<line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line>
-<line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line>
+<line x1="12" x2="12" y1="1" y2="3"></line>
+<line x1="12" x2="12" y1="21" y2="23"></line>
+<line x1="4.22" x2="5.64" y1="4.22" y2="5.64"></line>
+<line x1="18.36" x2="19.78" y1="18.36" y2="19.78"></line>
+<line x1="1" x2="3" y1="12" y2="12"></line>
+<line x1="21" x2="23" y1="12" y2="12"></line>
+<line x1="4.22" x2="5.64" y1="19.78" y2="18.36"></line>
+<line x1="18.36" x2="19.78" y1="5.64" y2="4.22"></line>
 </svg>
-<svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+<svg class="icon-moon" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24">
 <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
-<circle cx="18" cy="5" r="1.5" fill="currentColor" stroke="none"></circle>
+<circle cx="18" cy="5" fill="currentColor" r="1.5" stroke="none"></circle>
 </svg>
 </button>
-    <div class="topnav">
-      <button id="prevTop" class="iconbtn" aria-label="Предыдущий раздел">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 6l-6 6 6 6"/></svg>
-      </button>
-      <span id="counterTop" class="counter">1<span>/13</span></span>
-      <button id="nextTop" class="iconbtn" aria-label="Следующий раздел">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 6l6 6-6 6"/></svg>
-      </button>
-    </div>
-  </div>
-  <<div class="progress"><i id="progressFill"></i></div>
+<div class="topnav">
+<button aria-label="Предыдущий раздел" class="iconbtn" id="prevTop">
+<svg fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.2" viewbox="0 0 24 24"><path d="M14 6l-6 6 6 6"></path></svg>
+</button>
+<span class="counter" id="counterTop">1<span>/13</span></span>
+<button aria-label="Следующий раздел" class="iconbtn" id="nextTop">
+<svg fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.2" viewbox="0 0 24 24"><path d="M10 6l6 6-6 6"></path></svg>
+</button>
+</div>
+</div>
+  &lt;<div class="progress"><i id="progressFill"></i></div>
 </header>
-
 <!-- ================= СЛАЙДЫ ================= -->
-<main id="deck" class="deck">
-
+<main class="deck" id="deck">
 <!-- 1. ОБЛОЖКА -->
-<section class="slide" data-title="Мышцы и движение" data-desc="О чем эта памятка" data-group="Начало" data-accent="crimson" role="group" aria-roledescription="слайд" aria-label="Раздел 1: Мышцы и движение">
-  <div class="wrap">
-    <div class="cover">
-      <div>
-        <div class="head-row rise" style="--d:0"><span class="numchip">Памятка для пациентов</span><span class="kicker">13 разделов · научно обоснованно</span></div>
-        <h1 class="rise" style="--d:1" tabindex="-1">Мышцы<br>и движение</h1>
-        <p class="lede rise" style="--d:2">Принято думать, что мышцы нужны для спорта и красивого тела. На самом деле они держат скелет, забирают сахар из крови, выделяют гормоны и защищают от хронических болезней. Здесь собрано главное: как безопасно вернуть мышцы в работу дома и в зале, при лишнем весе и без подготовки, и почему отдых важен не меньше нагрузки.</p>
-        <div class="cta-row rise" style="--d:3">
-          <button class="btn primary" id="ctaStart">Начать чтение
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
-          </button>
-          <button class="btn" id="ctaMenu">Содержание</button>
-        </div>
-        <div class="cover-meta rise" style="--d:4">
-          <b>около 15 минут</b><i></i><span>по данным ВОЗ, EWGSOP2 и метаанализов</span><i></i><span>интерактивные тесты и планы</span>
-        </div>
-        <p class="hint rise" style="--d:5">Листайте кнопками вверху и внизу, свайпом или клавишами <kbd>←</kbd> <kbd>→</kbd>. Кнопка «Меню» откроет любой раздел.</p>
-      </div>
-      <div class="cover-art rise" style="--d:2">
-        <div id="fiberArt" aria-hidden="true"></div>
-        <div class="fchip fc1">около 600 мышц<small>скелетных, у каждого человека</small></div>
-        <div class="fchip fc2">от 30 до 40%<small>массы тела взрослого</small></div>
-        <div class="fchip fc3">сотни миокинов<small>гормоноподобных веществ</small></div>
-      </div>
-    </div>
-  </div>
+<section aria-label="Раздел 1: Мышцы и движение" aria-roledescription="слайд" class="slide" data-accent="crimson" data-desc="О чем эта памятка" data-group="Начало" data-title="Мышцы и движение" role="group">
+<div class="wrap">
+<div class="cover">
+<div>
+<div class="head-row rise" style="--d:0"><span class="numchip">Памятка для пациентов</span><span class="kicker">13 разделов · научно обоснованно</span></div>
+<h1 class="rise" style="--d:1" tabindex="-1">Мышцы<br/>и движение</h1><div class="article-dates"><span>Опубликовано: 2 декабря 2026</span> <span class="date-sep">·</span> <span>Обновлено: 10 декабря 2026</span></div>
+<p class="lede rise" style="--d:2">Принято думать, что мышцы нужны для спорта и красивого тела. На самом деле они держат скелет, забирают сахар из крови, выделяют гормоны и защищают от хронических болезней. Здесь собрано главное: как безопасно вернуть мышцы в работу дома и в зале, при лишнем весе и без подготовки, и почему отдых важен не меньше нагрузки.</p>
+<div class="cta-row rise" style="--d:3">
+<button class="btn primary" id="ctaStart">Начать чтение
+            <svg fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.2" viewbox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"></path></svg>
+</button>
+<button class="btn" id="ctaMenu">Содержание</button>
+</div>
+<div class="cover-meta rise" style="--d:4">
+<b>около 15 минут</b><i></i><span>по данным ВОЗ, EWGSOP2 и метаанализов</span><i></i><span>интерактивные тесты и планы</span>
+</div>
+<p class="hint rise" style="--d:5">Листайте кнопками вверху и внизу, свайпом или клавишами <kbd>←</kbd> <kbd>→</kbd>. Кнопка «Меню» откроет любой раздел.</p>
+</div>
+<div class="cover-art rise" style="--d:2">
+<div aria-hidden="true" id="fiberArt"></div>
+<div class="fchip fc1">около 600 мышц<small>скелетных, у каждого человека</small></div>
+<div class="fchip fc2">от 30 до 40%<small>массы тела взрослого</small></div>
+<div class="fchip fc3">сотни миокинов<small>гормоноподобных веществ</small></div>
+</div>
+</div>
+</div>
 </section>
-
 <!-- 2. РОЛИ МЫШЦ -->
-<section class="slide" data-title="Зачем организму мышцы" data-desc="Шесть профессий мышцы" data-group="Основы" data-accent="crimson" role="group" aria-roledescription="слайд" aria-label="Раздел 2: Зачем организму мышцы">
-  <div class="wrap">
-    <div class="slide-head">
-      <div class="head-row rise" style="--d:0"><span class="numchip">02</span><span class="kicker">Основы</span></div>
-      <h2 class="rise" style="--d:1" tabindex="-1">Зачем организму мышцы</h2>
-      <p class="lede rise" style="--d:2">Скелетных мышц у человека около 600, и они работают круглосуточно, даже когда вы просто сидите. У мышцы шесть больших профессий. Нажмите на карточку, чтобы разобраться в каждой.</p>
-    </div>
-    <div class="roles rise" style="--d:3" id="roles">
-      <div class="role">
-        <button class="role-head" aria-expanded="false">
-          <span class="role-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l7 3v5c0 5-3 8.5-7 10-4-1.5-7-5-7-10V6z"/></svg></span>
-          <span class="role-t"><b>Каркас и опора</b><span>Держат скелет и суставы</span></span>
-          <svg class="role-plus" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg>
-        </button>
-        <div class="acc"><div><div class="role-body">Мышечный корсет вокруг позвоночника работает как растяжки у мачты: удерживает позвонки и гасит удары при ходьбе. Сильные мышцы бедра стабилизируют колено и снижают риск падений и износа сустава. Когда каркас слабеет, нагрузка уходит на связки и хрящи, а они восстанавливаются гораздо хуже мышц.</div></div></div>
-      </div>
-      <div class="role">
-        <button class="role-head" aria-expanded="false">
-          <span class="role-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M3 8h11a3 3 0 1 0-3-3M3 12h15a3 3 0 1 1-3 3M3 16h7a2.5 2.5 0 1 1-2.5 2.5"/></svg></span>
-          <span class="role-t"><b>Движение и дыхание</b><span>Каждый шаг, вдох и слово</span></span>
-          <svg class="role-plus" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg>
-        </button>
-        <div class="acc"><div><div class="role-body">Диафрагма, главная дыхательная мышца, тоже скелетная мышца и тренируется вместе с остальными. Слабость дыхательных мышц ухудшает переносимость нагрузок и замедляет восстановление после болезней легких. Речь, глотание, мимика: все это тоже мышечная работа.</div></div></div>
-      </div>
-      <div class="role">
-        <button class="role-head" aria-expanded="false">
-          <span class="role-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M4.9 4.9L7 7M17 17l2.1 2.1M19.1 4.9L17 7M7 17l-2.1 2.1"/></svg></span>
-          <span class="role-t"><b>Гормональный орган</b><span>Мышцы выделяют миокины</span></span>
-          <svg class="role-plus" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg>
-        </button>
-        <div class="acc"><div><div class="role-body">При сокращении мышцы выбрасывают в кровь сотни активных веществ, их называют миокинами. Иризин помогает перерабатывать жир в тепло, интерлейкин 6 при нагрузке работает против воспаления, а уровень BDNF, белка поддержки нейронов, растет после занятий. Работающая мышца буквально разговаривает с мозгом, печенью, жировой тканью и костями. Это полноценный эндокринный орган.</div></div></div>
-      </div>
-      <div class="role">
-        <button class="role-head" aria-expanded="false">
-          <span class="role-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M13 2L5 13h6l-2 9 10-13h-6z"/></svg></span>
-          <span class="role-t"><b>Кладовая энергии</b><span>До 80% глюкозы после еды</span></span>
-          <svg class="role-plus" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg>
-        </button>
-        <div class="acc"><div><div class="role-body">После приема пищи до 80% глюкозы забирают именно мышцы. Там она хранится в виде гликогена и сгорает при движении. Чем меньше мышц, тем меньше резервуар: сахар дольше остается в крови, инсулин работает хуже. Мышцы также хранят аминокислоты, которые организм достает во время тяжелой болезни. Без этого резерва инфекции и операции переносятся заметно хуже.</div></div></div>
-      </div>
-      <div class="role">
-        <button class="role-head" aria-expanded="false">
-          <span class="role-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M12 20C5 14 3 10 5.5 6.8 7.5 4.4 11 5 12 7.5 13 5 16.5 4.4 18.5 6.8 21 10 19 14 12 20z"/></svg></span>
-          <span class="role-t"><b>Насос для крови</b><span>Икры как второе сердце</span></span>
-          <svg class="role-plus" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg>
-        </button>
-        <div class="acc"><div><div class="role-body">При каждом шаге икроножные мышцы сжимают глубокие вены и толкают кровь вверх, к сердцу. Эта помпа защищает от отеков и застоя в ногах. Долгое сидение выключает насос, поэтому полезно встать и пройтись каждые 30-60 минут, даже просто до кухни и обратно.</div></div></div>
-      </div>
-      <div class="role">
-        <button class="role-head" aria-expanded="false">
-          <span class="role-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M12 2c3 4 6 6.5 6 11a6 6 0 0 1-12 0c0-3 2-5 3.5-7.5C10.5 7.5 12 8 12 8s-1-3 0-6z"/></svg></span>
-          <span class="role-t"><b>Тепло и обмен</b><span>Обогреватель тела</span></span>
-          <svg class="role-plus" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg>
-        </button>
-        <div class="acc"><div><div class="role-body">Мышцы производят значительную часть тепла в покое и почти все при дрожи. Активная мышца улучшает чувствительность к инсулину на срок до 48 часов после каждой нагрузки: это повторяющееся «лекарство», которое работает только при регулярнсти. Одна тренировка не лечит, лечат повторяющиеся движения.</div></div></div>
-      </div>
-    </div>
-    <div class="callout ok mt24 rise" style="--d:4">
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l5 5 9-10"/></svg>
-      <div><b>Вывод:</b> тренируя мышцы, вы помогаете не только силе. Вы одновременно помогаете сердцу, сахару крови, костям и мозгу. Мышца это орган долголетия.</div>
-    </div>
-  </div>
+<section aria-label="Раздел 2: Зачем организму мышцы" aria-roledescription="слайд" class="slide" data-accent="crimson" data-desc="Шесть профессий мышцы" data-group="Основы" data-title="Зачем организму мышцы" role="group">
+<div class="wrap">
+<div class="slide-head">
+<div class="head-row rise" style="--d:0"><span class="numchip">02</span><span class="kicker">Основы</span></div>
+<h2 class="rise" style="--d:1" tabindex="-1">Зачем организму мышцы</h2>
+<p class="lede rise" style="--d:2">Скелетных мышц у человека около 600, и они работают круглосуточно, даже когда вы просто сидите. У мышцы шесть больших профессий. Нажмите на карточку, чтобы разобраться в каждой.</p>
+</div>
+<div class="roles rise" id="roles" style="--d:3">
+<div class="role">
+<button aria-expanded="false" class="role-head">
+<span class="role-ic"><svg fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24"><path d="M12 3l7 3v5c0 5-3 8.5-7 10-4-1.5-7-5-7-10V6z"></path></svg></span>
+<span class="role-t"><b>Каркас и опора</b><span>Держат скелет и суставы</span></span>
+<svg class="role-plus" fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="2" viewbox="0 0 24 24"><path d="M12 5v14M5 12h14"></path></svg>
+</button>
+<div class="acc"><div><div class="role-body">Мышечный корсет вокруг позвоночника работает как растяжки у мачты: удерживает позвонки и гасит удары при ходьбе. Сильные мышцы бедра стабилизируют колено и снижают риск падений и износа сустава. Когда каркас слабеет, нагрузка уходит на связки и хрящи, а они восстанавливаются гораздо хуже мышц.</div></div></div>
+</div>
+<div class="role">
+<button aria-expanded="false" class="role-head">
+<span class="role-ic"><svg fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="2" viewbox="0 0 24 24"><path d="M3 8h11a3 3 0 1 0-3-3M3 12h15a3 3 0 1 1-3 3M3 16h7a2.5 2.5 0 1 1-2.5 2.5"></path></svg></span>
+<span class="role-t"><b>Движение и дыхание</b><span>Каждый шаг, вдох и слово</span></span>
+<svg class="role-plus" fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="2" viewbox="0 0 24 24"><path d="M12 5v14M5 12h14"></path></svg>
+</button>
+<div class="acc"><div><div class="role-body">Диафрагма, главная дыхательная мышца, тоже скелетная мышца и тренируется вместе с остальными. Слабость дыхательных мышц ухудшает переносимость нагрузок и замедляет восстановление после болезней легких. Речь, глотание, мимика: все это тоже мышечная работа.</div></div></div>
+</div>
+<div class="role">
+<button aria-expanded="false" class="role-head">
+<span class="role-ic"><svg fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="2" viewbox="0 0 24 24"><circle cx="12" cy="12" r="4"></circle><path d="M12 2v3M12 19v3M2 12h3M19 12h3M4.9 4.9L7 7M17 17l2.1 2.1M19.1 4.9L17 7M7 17l-2.1 2.1"></path></svg></span>
+<span class="role-t"><b>Гормональный орган</b><span>Мышцы выделяют миокины</span></span>
+<svg class="role-plus" fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="2" viewbox="0 0 24 24"><path d="M12 5v14M5 12h14"></path></svg>
+</button>
+<div class="acc"><div><div class="role-body">При сокращении мышцы выбрасывают в кровь сотни активных веществ, их называют миокинами. Иризин помогает перерабатывать жир в тепло, интерлейкин 6 при нагрузке работает против воспаления, а уровень BDNF, белка поддержки нейронов, растет после занятий. Работающая мышца буквально разговаривает с мозгом, печенью, жировой тканью и костями. Это полноценный эндокринный орган.</div></div></div>
+</div>
+<div class="role">
+<button aria-expanded="false" class="role-head">
+<span class="role-ic"><svg fill="none" stroke="currentColor" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24"><path d="M13 2L5 13h6l-2 9 10-13h-6z"></path></svg></span>
+<span class="role-t"><b>Кладовая энергии</b><span>До 80% глюкозы после еды</span></span>
+<svg class="role-plus" fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="2" viewbox="0 0 24 24"><path d="M12 5v14M5 12h14"></path></svg>
+</button>
+<div class="acc"><div><div class="role-body">После приема пищи до 80% глюкозы забирают именно мышцы. Там она хранится в виде гликогена и сгорает при движении. Чем меньше мышц, тем меньше резервуар: сахар дольше остается в крови, инсулин работает хуже. Мышцы также хранят аминокислоты, которые организм достает во время тяжелой болезни. Без этого резерва инфекции и операции переносятся заметно хуже.</div></div></div>
+</div>
+<div class="role">
+<button aria-expanded="false" class="role-head">
+<span class="role-ic"><svg fill="none" stroke="currentColor" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24"><path d="M12 20C5 14 3 10 5.5 6.8 7.5 4.4 11 5 12 7.5 13 5 16.5 4.4 18.5 6.8 21 10 19 14 12 20z"></path></svg></span>
+<span class="role-t"><b>Насос для крови</b><span>Икры как второе сердце</span></span>
+<svg class="role-plus" fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="2" viewbox="0 0 24 24"><path d="M12 5v14M5 12h14"></path></svg>
+</button>
+<div class="acc"><div><div class="role-body">При каждом шаге икроножные мышцы сжимают глубокие вены и толкают кровь вверх, к сердцу. Эта помпа защищает от отеков и застоя в ногах. Долгое сидение выключает насос, поэтому полезно встать и пройтись каждые 30-60 минут, даже просто до кухни и обратно.</div></div></div>
+</div>
+<div class="role">
+<button aria-expanded="false" class="role-head">
+<span class="role-ic"><svg fill="none" stroke="currentColor" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24"><path d="M12 2c3 4 6 6.5 6 11a6 6 0 0 1-12 0c0-3 2-5 3.5-7.5C10.5 7.5 12 8 12 8s-1-3 0-6z"></path></svg></span>
+<span class="role-t"><b>Тепло и обмен</b><span>Обогреватель тела</span></span>
+<svg class="role-plus" fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="2" viewbox="0 0 24 24"><path d="M12 5v14M5 12h14"></path></svg>
+</button>
+<div class="acc"><div><div class="role-body">Мышцы производят значительную часть тепла в покое и почти все при дрожи. Активная мышца улучшает чувствительность к инсулину на срок до 48 часов после каждой нагрузки: это повторяющееся «лекарство», которое работает только при регулярнсти. Одна тренировка не лечит, лечат повторяющиеся движения.</div></div></div>
+</div>
+</div>
+<div class="callout ok mt24 rise" style="--d:4">
+<svg fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24"><path d="M5 12l5 5 9-10"></path></svg>
+<div><b>Вывод:</b> тренируя мышцы, вы помогаете не только силе. Вы одновременно помогаете сердцу, сахару крови, костям и мозгу. Мышца это орган долголетия.</div>
+</div>
+</div>
 </section>
-
 <!-- 3. САРКОПЕНИЯ -->
-<section class="slide" data-title="Саркопения: тихая потеря" data-desc="Почему мышцы тают с возрастом" data-group="Основы" data-accent="crimson" role="group" aria-roledescription="слайд" aria-label="Раздел 3: Саркопения">
-  <div class="wrap">
-    <div class="slide-head">
-      <div class="head-row rise" style="--d:0"><span class="numchip">03</span><span class="kicker">Основы</span></div>
-      <h2 class="rise" style="--d:1" tabindex="-1">Саркопения: потеря, которую не видно</h2>
-      <p class="lede rise" style="--d:2">Саркопенией называют возрастную потерю мышечной массы и силы. Она начинается уже после 30 лет: без тренировок организм теряет от 3 до 8% мышц за каждое десятилетие, а после 60 процесс ускоряется. Сила уходит в 2-3 раза быстрее массы, поэтому слабость появляется раньше, чем худеют руки и ноги.</p>
-    </div>
-    <div class="widget rise" style="--d:3">
-      <div class="widget-head">
-        <span class="widget-title">Что происходит с мышцами к вашему возрасту</span>
-        <span class="chip">интерактивно</span>
-      </div>
-      <div class="legend">
-        <span><i style="background:#B02A30"></i>без силовых тренировок</span>
-        <span><i style="background:#127064"></i>силовые 2 раза в неделю</span>
-      </div>
-      <div class="chart" id="ageChart"></div>
-      <div class="mt16">
-        <div class="slider-label"><span>Ваш возраст</span><output id="ageVal">62 года</output></div>
-        <input type="range" id="ageRange" min="25" max="90" step="1" value="62" aria-label="Возраст">
-        <div class="ticks"><span>25</span><span>40</span><span>60</span><span>75</span><span>90</span></div>
-      </div>
-      <div class="statrow">
-        <div class="stat"><span class="s-label"><i style="background:#B02A30"></i>Без силовых</span><div class="s-big" id="ageReadA">81%</div><span class="s-sub" id="ageSubA">минус 19% от пика</span></div>
-        <div class="stat"><span class="s-label"><i style="background:#127064"></i>С регулярными силовыми</span><div class="s-big" id="ageReadB">96%</div><span class="s-sub" id="ageSubB">минус 4% от пика</span></div>
-      </div>
-      <p class="note mt16" id="ageSentence" aria-live="polite"></p>
-      <p class="note mt16">Кривые ориентировочные, по усредненным данным исследований. Силовые тренировки замедляют потерю в разы, а исследования показывают прирост силы даже у людей старше 90 лет. Начать никогда не поздно.</p>
-    </div>
-    <div class="grid2 mt24">
-      <div class="card rise" style="--d:4">
-        <h3 style="margin-bottom:14px">Порочный круг, который запускает саркопения</h3>
-        <ol class="flow">
-          <li><span class="flow-num">1</span><b>Мышц становится меньше</b>Слабость ног, тяжесть подъема по лестнице, человек начинает беречь себя.</li>
-          <li><span class="flow-num">2</span><b>Движений становится меньше</b>Сахар крови хуже уходит в мышцы, растет инсулинорезистентность и риск диабета 2 типа.</li>
-          <li><span class="flow-num">3</span><b>Хронические болезни набирают силу</b>Падения, переломы, тяжелое течение инфекций: резерва организма не хватает.</li>
-          <li><span class="flow-num">4</span><b>Мышцы теряются еще быстрее</b>Круг замыкается. Разорвать его можно в любой точке, и самый надежный рычаг: силовая нагрузка.</li>
-        </ol>
-      </div>
-      <div>
-        <div class="callout warn rise" style="--d:5">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3L22 20H2z"/><path d="M12 10v4M12 17.2v.1"/></svg>
-          <div><b>Саркопеническое ожирение.</b> Вес может быть большим, а мышц при этом мало. Жировая ткань маскирует потерю: человек выглядит плотным, но встает со стула с трудом. Поэтому ориентироваться только на весы нельзя.</div>
-        </div>
-        <div class="card mt16 rise" style="--d:6">
-          <h3 style="margin-bottom:8px">Как врачи определяют саркопению</h3>
-          <p class="note">По европейскому консенсусу EWGSOP2 (2019) ключевой первый признак: низкая мышечная сила. Диагноз подтверждают, когда к слабой силе добавляется низкая мышечная масса или ее плохое качество. Тяжесть подтверждают снижением скорости ходьбы и выносливости. Простой скрининг вы можете пройти прямо в следующем разделе.</p>
-        </div>
-      </div>
-    </div>
-  </div>
+<section aria-label="Раздел 3: Саркопения" aria-roledescription="слайд" class="slide" data-accent="crimson" data-desc="Почему мышцы тают с возрастом" data-group="Основы" data-title="Саркопения: тихая потеря" role="group">
+<div class="wrap">
+<div class="slide-head">
+<div class="head-row rise" style="--d:0"><span class="numchip">03</span><span class="kicker">Основы</span></div>
+<h2 class="rise" style="--d:1" tabindex="-1">Саркопения: потеря, которую не видно</h2>
+<p class="lede rise" style="--d:2">Саркопенией называют возрастную потерю мышечной массы и силы. Она начинается уже после 30 лет: без тренировок организм теряет от 3 до 8% мышц за каждое десятилетие, а после 60 процесс ускоряется. Сила уходит в 2-3 раза быстрее массы, поэтому слабость появляется раньше, чем худеют руки и ноги.</p>
+</div>
+<div class="widget rise" style="--d:3">
+<div class="widget-head">
+<span class="widget-title">Что происходит с мышцами к вашему возрасту</span>
+<span class="chip">интерактивно</span>
+</div>
+<div class="legend">
+<span><i style="background:#B02A30"></i>без силовых тренировок</span>
+<span><i style="background:#127064"></i>силовые 2 раза в неделю</span>
+</div>
+<div class="chart" id="ageChart"></div>
+<div class="mt16">
+<div class="slider-label"><span>Ваш возраст</span><output id="ageVal">62 года</output></div>
+<input aria-label="Возраст" id="ageRange" max="90" min="25" step="1" type="range" value="62"/>
+<div class="ticks"><span>25</span><span>40</span><span>60</span><span>75</span><span>90</span></div>
+</div>
+<div class="statrow">
+<div class="stat"><span class="s-label"><i style="background:#B02A30"></i>Без силовых</span><div class="s-big" id="ageReadA">81%</div><span class="s-sub" id="ageSubA">минус 19% от пика</span></div>
+<div class="stat"><span class="s-label"><i style="background:#127064"></i>С регулярными силовыми</span><div class="s-big" id="ageReadB">96%</div><span class="s-sub" id="ageSubB">минус 4% от пика</span></div>
+</div>
+<p aria-live="polite" class="note mt16" id="ageSentence"></p>
+<p class="note mt16">Кривые ориентировочные, по усредненным данным исследований. Силовые тренировки замедляют потерю в разы, а исследования показывают прирост силы даже у людей старше 90 лет. Начать никогда не поздно.</p>
+</div>
+<div class="grid2 mt24">
+<div class="card rise" style="--d:4">
+<h3 style="margin-bottom:14px">Порочный круг, который запускает саркопения</h3>
+<ol class="flow">
+<li><span class="flow-num">1</span><b>Мышц становится меньше</b>Слабость ног, тяжесть подъема по лестнице, человек начинает беречь себя.</li>
+<li><span class="flow-num">2</span><b>Движений становится меньше</b>Сахар крови хуже уходит в мышцы, растет инсулинорезистентность и риск диабета 2 типа.</li>
+<li><span class="flow-num">3</span><b>Хронические болезни набирают силу</b>Падения, переломы, тяжелое течение инфекций: резерва организма не хватает.</li>
+<li><span class="flow-num">4</span><b>Мышцы теряются еще быстрее</b>Круг замыкается. Разорвать его можно в любой точке, и самый надежный рычаг: силовая нагрузка.</li>
+</ol>
+</div>
+<div>
+<div class="callout warn rise" style="--d:5">
+<svg fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24"><path d="M12 3L22 20H2z"></path><path d="M12 10v4M12 17.2v.1"></path></svg>
+<div><b>Саркопеническое ожирение.</b> Вес может быть большим, а мышц при этом мало. Жировая ткань маскирует потерю: человек выглядит плотным, но встает со стула с трудом. Поэтому ориентироваться только на весы нельзя.</div>
+</div>
+<div class="card mt16 rise" style="--d:6">
+<h3 style="margin-bottom:8px">Как врачи определяют саркопению</h3>
+<p class="note">По европейскому консенсусу EWGSOP2 (2019) ключевой первый признак: низкая мышечная сила. Диагноз подтверждают, когда к слабой силе добавляется низкая мышечная масса или ее плохое качество. Тяжесть подтверждают снижением скорости ходьбы и выносливости. Простой скрининг вы можете пройти прямо в следующем разделе.</p>
+</div>
+</div>
+</div>
+</div>
 </section>
-
 <!-- 4. ПРОВЕРЬТЕ СЕБЯ -->
-<section class="slide" data-title="Проверьте себя" data-desc="Опросник SARC-F и три теста" data-group="Основы" data-accent="blue" role="group" aria-roledescription="слайд" aria-label="Раздел 4: Проверьте себя">
-  <div class="wrap">
-    <div class="slide-head">
-      <div class="head-row rise" style="--d:0"><span class="numchip">04</span><span class="kicker">Основы</span></div>
-      <h2 class="rise" style="--d:1" tabindex="-1">Проверьте себя за несколько минут</h2>
-      <p class="lede rise" style="--d:2">Короткий опросник SARC-F используют гериатры во всем мире для первичного отбора. Он не ставит диагноз, но показывает, стоит ли проверить мышцы прицельно. Отвечайте честно: результат видите только вы.</p>
-    </div>
-    <div class="score-panel rise" style="--d:3">
-      <div><div class="score-num" id="sarcScore">0<small> / 10</small></div><div class="score-meta" id="sarcAnswered">отвечено 0 из 5</div></div>
-      <div class="score-verdict" id="sarcVerdict" aria-live="polite">Ответьте на все пять вопросов, чтобы получить результат.</div>
-      <button class="iconbtn" id="sarcReset" aria-label="Сбросить ответы">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 4v6h6"/><path d="M3.5 10a9 9 0 1 0 2.7-5.5"/></svg>
-      </button>
-    </div>
-    <form id="sarcForm" class="rise" style="--d:4">
-      <div class="q"><div class="q-title"><span class="mono">01</span>Поднять и перенести 5 кг, например пакет из магазина</div>
-        <div class="q-opts">
-          <label class="qopt"><input type="radio" name="q0" value="0"><span>Легко</span></label>
-          <label class="qopt"><input type="radio" name="q0" value="1"><span>С трудом</span></label>
-          <label class="qopt"><input type="radio" name="q0" value="2"><span>Очень трудно или не могу</span></label>
-        </div></div>
-      <div class="q"><div class="q-title"><span class="mono">02</span>Пройти по комнате</div>
-        <div class="q-opts">
-          <label class="qopt"><input type="radio" name="q1" value="0"><span>Свободно</span></label>
-          <label class="qopt"><input type="radio" name="q1" value="1"><span>Иногда нужна опора</span></label>
-          <label class="qopt"><input type="radio" name="q1" value="2"><span>Нужна помощь постоянно</span></label>
-        </div></div>
-      <div class="q"><div class="q-title"><span class="mono">03</span>Встать со стула или с кровати</div>
-        <div class="q-opts">
-          <label class="qopt"><input type="radio" name="q2" value="0"><span>Легко</span></label>
-          <label class="qopt"><input type="radio" name="q2" value="1"><span>С трудом</span></label>
-          <label class="qopt"><input type="radio" name="q2" value="2"><span>Очень трудно или с помощью</span></label>
-        </div></div>
-      <div class="q"><div class="q-title"><span class="mono">04</span>Подняться на этаж, около 10 ступенек</div>
-        <div class="q-opts">
-          <label class="qopt"><input type="radio" name="q3" value="0"><span>Легко</span></label>
-          <label class="qopt"><input type="radio" name="q3" value="1"><span>С трудом</span></label>
-          <label class="qopt"><input type="radio" name="q3" value="2"><span>Очень трудно или не могу</span></label>
-        </div></div>
-      <div class="q"><div class="q-title"><span class="mono">05</span>Сколько раз вы падали за последний год</div>
-        <div class="q-opts">
-          <label class="qopt"><input type="radio" name="q4" value="0"><span>Ни разу</span></label>
-          <label class="qopt"><input type="radio" name="q4" value="1"><span>От 1 до 3 раз</span></label>
-          <label class="qopt"><input type="radio" name="q4" value="2"><span>4 раза и чаще</span></label>
-        </div></div>
-    </form>
-    <div class="grid3 mt24 rise" style="--d:5">
-      <div class="card minitest">
-        <span class="role-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l3 2M9 2h6"/></svg></span>
-        <h3>Тест со стулом</h3>
-        <p>Встаньте со стула 5 раз подряд без помощи рук, руки скрещены на груди. Засеките время.</p>
-        <span class="norm">Дольше 15 секунд: слабые ноги, стоит проверить силу</span>
-      </div>
-      <div class="card minitest">
-        <span class="role-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M13 2L5 13h6l-2 9 10-13h-6z"/></svg></span>
-        <h3>Сила кисти</h3>
-        <p>Измеряется кистевым динамометром в кабинете врача. Один из самых точных маркеров общей силы.</p>
-        <span class="norm">Меньше 27 кг у мужчин и меньше 16 кг у женщин: критерий EWGSOP2</span>
-      </div>
-      <div class="card minitest">
-        <span class="role-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12h4l3-7 4 14 3-7h4"/></svg></span>
-        <h3>Скорость шага</h3>
-        <p>Пройдите 4 метра обычным шагом с места, без разгона. Засеките время.</p>
-        <span class="norm">Дольше 5 секунд: скорость ниже 0,8 м/с, признак сниженной функции</span>
-      </div>
-    </div>
-    <div class="callout info mt24 rise" style="--d:6">
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 7.8v.1"/></svg>
-      <div>Результат опросника не диагноз. При 4 баллах и больше запишитесь к терапевту или гериатру: врач оценит силу, состав тела и причины. Хорошая новость в том, что мышцы отвечают на тренировку в любом возрасте.</div>
-    </div>
-  </div>
+<section aria-label="Раздел 4: Проверьте себя" aria-roledescription="слайд" class="slide" data-accent="blue" data-desc="Опросник SARC-F и три теста" data-group="Основы" data-title="Проверьте себя" role="group">
+<div class="wrap">
+<div class="slide-head">
+<div class="head-row rise" style="--d:0"><span class="numchip">04</span><span class="kicker">Основы</span></div>
+<h2 class="rise" style="--d:1" tabindex="-1">Проверьте себя за несколько минут</h2>
+<p class="lede rise" style="--d:2">Короткий опросник SARC-F используют гериатры во всем мире для первичного отбора. Он не ставит диагноз, но показывает, стоит ли проверить мышцы прицельно. Отвечайте честно: результат видите только вы.</p>
+</div>
+<div class="score-panel rise" style="--d:3">
+<div><div class="score-num" id="sarcScore">0<small> / 10</small></div><div class="score-meta" id="sarcAnswered">отвечено 0 из 5</div></div>
+<div aria-live="polite" class="score-verdict" id="sarcVerdict">Ответьте на все пять вопросов, чтобы получить результат.</div>
+<button aria-label="Сбросить ответы" class="iconbtn" id="sarcReset">
+<svg fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24"><path d="M3 4v6h6"></path><path d="M3.5 10a9 9 0 1 0 2.7-5.5"></path></svg>
+</button>
+</div>
+<form class="rise" id="sarcForm" style="--d:4">
+<div class="q"><div class="q-title"><span class="mono">01</span>Поднять и перенести 5 кг, например пакет из магазина</div>
+<div class="q-opts">
+<label class="qopt"><input name="q0" type="radio" value="0"/><span>Легко</span></label>
+<label class="qopt"><input name="q0" type="radio" value="1"/><span>С трудом</span></label>
+<label class="qopt"><input name="q0" type="radio" value="2"/><span>Очень трудно или не могу</span></label>
+</div></div>
+<div class="q"><div class="q-title"><span class="mono">02</span>Пройти по комнате</div>
+<div class="q-opts">
+<label class="qopt"><input name="q1" type="radio" value="0"/><span>Свободно</span></label>
+<label class="qopt"><input name="q1" type="radio" value="1"/><span>Иногда нужна опора</span></label>
+<label class="qopt"><input name="q1" type="radio" value="2"/><span>Нужна помощь постоянно</span></label>
+</div></div>
+<div class="q"><div class="q-title"><span class="mono">03</span>Встать со стула или с кровати</div>
+<div class="q-opts">
+<label class="qopt"><input name="q2" type="radio" value="0"/><span>Легко</span></label>
+<label class="qopt"><input name="q2" type="radio" value="1"/><span>С трудом</span></label>
+<label class="qopt"><input name="q2" type="radio" value="2"/><span>Очень трудно или с помощью</span></label>
+</div></div>
+<div class="q"><div class="q-title"><span class="mono">04</span>Подняться на этаж, около 10 ступенек</div>
+<div class="q-opts">
+<label class="qopt"><input name="q3" type="radio" value="0"/><span>Легко</span></label>
+<label class="qopt"><input name="q3" type="radio" value="1"/><span>С трудом</span></label>
+<label class="qopt"><input name="q3" type="radio" value="2"/><span>Очень трудно или не могу</span></label>
+</div></div>
+<div class="q"><div class="q-title"><span class="mono">05</span>Сколько раз вы падали за последний год</div>
+<div class="q-opts">
+<label class="qopt"><input name="q4" type="radio" value="0"/><span>Ни разу</span></label>
+<label class="qopt"><input name="q4" type="radio" value="1"/><span>От 1 до 3 раз</span></label>
+<label class="qopt"><input name="q4" type="radio" value="2"/><span>4 раза и чаще</span></label>
+</div></div>
+</form>
+<div class="grid3 mt24 rise" style="--d:5">
+<div class="card minitest">
+<span class="role-ic"><svg fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="2" viewbox="0 0 24 24"><circle cx="12" cy="13" r="8"></circle><path d="M12 9v4l3 2M9 2h6"></path></svg></span>
+<h3>Тест со стулом</h3>
+<p>Встаньте со стула 5 раз подряд без помощи рук, руки скрещены на груди. Засеките время.</p>
+<span class="norm">Дольше 15 секунд: слабые ноги, стоит проверить силу</span>
+</div>
+<div class="card minitest">
+<span class="role-ic"><svg fill="none" stroke="currentColor" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24"><path d="M13 2L5 13h6l-2 9 10-13h-6z"></path></svg></span>
+<h3>Сила кисти</h3>
+<p>Измеряется кистевым динамометром в кабинете врача. Один из самых точных маркеров общей силы.</p>
+<span class="norm">Меньше 27 кг у мужчин и меньше 16 кг у женщин: критерий EWGSOP2</span>
+</div>
+<div class="card minitest">
+<span class="role-ic"><svg fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24"><path d="M3 12h4l3-7 4 14 3-7h4"></path></svg></span>
+<h3>Скорость шага</h3>
+<p>Пройдите 4 метра обычным шагом с места, без разгона. Засеките время.</p>
+<span class="norm">Дольше 5 секунд: скорость ниже 0,8 м/с, признак сниженной функции</span>
+</div>
+</div>
+<div class="callout info mt24 rise" style="--d:6">
+<svg fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="2" viewbox="0 0 24 24"><circle cx="12" cy="12" r="9"></circle><path d="M12 11v5M12 7.8v.1"></path></svg>
+<div>Результат опросника не диагноз. При 4 баллах и больше запишитесь к терапевту или гериатру: врач оценит силу, состав тела и причины. Хорошая новость в том, что мышцы отвечают на тренировку в любом возрасте.</div>
+</div>
+</div>
 </section>
-
 <!-- 5. СИЛОВЫЕ И КАРДИО -->
-<section class="slide" data-title="Силовые и кардио" data-desc="Что дает каждый тип нагрузки" data-group="Тренировки" data-accent="amber" role="group" aria-roledescription="слайд" aria-label="Раздел 5: Силовые и кардио">
-  <div class="wrap">
-    <div class="slide-head">
-      <div class="head-row rise" style="--d:0"><span class="numchip">05</span><span class="kicker">Тренировки</span></div>
-      <h2 class="rise" style="--d:1" tabindex="-1">Силовые и кардио: два разных инструмента</h2>
-      <p class="lede rise" style="--d:2">Кардио (ходьба, велосипед, плавание) тренирует сердце и выносливость. Силовые (гантели, тренажеры, резинки, собственный вес) сохраняют мышцы, силу и кости. Они не заменяют друг друга, потому что работают на разные системы. Выберите систему и сравните вклад каждого типа.</p>
-    </div>
-    <div class="widget rise" style="--d:3">
-      <div class="widget-head"><span class="widget-title">Сравнение по системам организма</span><span class="chip">6 систем</span></div>
-      <div class="syschips" id="cmpChips"></div>
-      <div class="grid2">
-        <div class="cmp-card cardio">
-          <div class="cmp-head">
-            <span class="role-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M12 20C5 14 3 10 5.5 6.8 7.5 4.4 11 5 12 7.5 13 5 16.5 4.4 18.5 6.8 21 10 19 14 12 20z"/></svg></span>
-            <div><b>Кардио</b><small>ходьба · велосипед · плавание</small></div>
-          </div>
-          <div class="meter" id="cmpCardioMeter"><i></i><i></i><i></i><i></i><i></i></div>
-          <span class="cmp-tag" id="cmpCardioTag"></span>
-          <p class="cmp-text" id="cmpCardioText"></p>
-        </div>
-        <div class="cmp-card strength">
-          <div class="cmp-head">
-            <span class="role-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M2 10v4M22 10v4M8 12h8"/><rect x="5" y="7" width="3" height="10" rx="1"/><rect x="16" y="7" width="3" height="10" rx="1"/></svg></span>
-            <div><b>Силовые</b><small>гантели · тренажеры · резинки · вес тела</small></div>
-          </div>
-          <div class="meter" id="cmpStrengthMeter"><i></i><i></i><i></i><i></i><i></i></div>
-          <span class="cmp-tag" id="cmpStrengthTag"></span>
-          <p class="cmp-text" id="cmpStrengthText"></p>
-        </div>
-      </div>
-    </div>
-    <div class="grid2 mt24">
-      <div class="callout ok rise" style="--d:4">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l5 5 9-10"/></svg>
-        <div><b>Норма ВОЗ для взрослых:</b> от 150 до 300 минут умеренного кардио в неделю (быстрая ходьба считается) плюс силовая нагрузка на все крупные группы мышц минимум 2 раза в неделю. После 65 лет добавьте упражнения на равновесие 3 раза в неделю.</div>
-      </div>
-      <div class="card rise" style="--d:5">
-        <h3 style="margin-bottom:8px">Цифры из исследований</h3>
-        <p class="note">От 30 до 60 минут силовых тренировок в неделю связаны со снижением риска ранней смерти на 10-17% по метаанализу 2022 года. Кардио дает еще больший вклад, а вместе эффект максимальный. Лучшая стратегия: и то, и другое. Ходьба строит выносливость, силовые сохраняют мышцы. Против саркопении одно кардио почти не работает.</p>
-      </div>
-    </div>
-  </div>
+<section aria-label="Раздел 5: Силовые и кардио" aria-roledescription="слайд" class="slide" data-accent="amber" data-desc="Что дает каждый тип нагрузки" data-group="Тренировки" data-title="Силовые и кардио" role="group">
+<div class="wrap">
+<div class="slide-head">
+<div class="head-row rise" style="--d:0"><span class="numchip">05</span><span class="kicker">Тренировки</span></div>
+<h2 class="rise" style="--d:1" tabindex="-1">Силовые и кардио: два разных инструмента</h2>
+<p class="lede rise" style="--d:2">Кардио (ходьба, велосипед, плавание) тренирует сердце и выносливость. Силовые (гантели, тренажеры, резинки, собственный вес) сохраняют мышцы, силу и кости. Они не заменяют друг друга, потому что работают на разные системы. Выберите систему и сравните вклад каждого типа.</p>
+</div>
+<div class="widget rise" style="--d:3">
+<div class="widget-head"><span class="widget-title">Сравнение по системам организма</span><span class="chip">6 систем</span></div>
+<div class="syschips" id="cmpChips"></div>
+<div class="grid2">
+<div class="cmp-card cardio">
+<div class="cmp-head">
+<span class="role-ic"><svg fill="none" stroke="currentColor" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24"><path d="M12 20C5 14 3 10 5.5 6.8 7.5 4.4 11 5 12 7.5 13 5 16.5 4.4 18.5 6.8 21 10 19 14 12 20z"></path></svg></span>
+<div><b>Кардио</b><small>ходьба · велосипед · плавание</small></div>
+</div>
+<div class="meter" id="cmpCardioMeter"><i></i><i></i><i></i><i></i><i></i></div>
+<span class="cmp-tag" id="cmpCardioTag"></span>
+<p class="cmp-text" id="cmpCardioText"></p>
+</div>
+<div class="cmp-card strength">
+<div class="cmp-head">
+<span class="role-ic"><svg fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="2" viewbox="0 0 24 24"><path d="M2 10v4M22 10v4M8 12h8"></path><rect height="10" rx="1" width="3" x="5" y="7"></rect><rect height="10" rx="1" width="3" x="16" y="7"></rect></svg></span>
+<div><b>Силовые</b><small>гантели · тренажеры · резинки · вес тела</small></div>
+</div>
+<div class="meter" id="cmpStrengthMeter"><i></i><i></i><i></i><i></i><i></i></div>
+<span class="cmp-tag" id="cmpStrengthTag"></span>
+<p class="cmp-text" id="cmpStrengthText"></p>
+</div>
+</div>
+</div>
+<div class="grid2 mt24">
+<div class="callout ok rise" style="--d:4">
+<svg fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24"><path d="M5 12l5 5 9-10"></path></svg>
+<div><b>Норма ВОЗ для взрослых:</b> от 150 до 300 минут умеренного кардио в неделю (быстрая ходьба считается) плюс силовая нагрузка на все крупные группы мышц минимум 2 раза в неделю. После 65 лет добавьте упражнения на равновесие 3 раза в неделю.</div>
+</div>
+<div class="card rise" style="--d:5">
+<h3 style="margin-bottom:8px">Цифры из исследований</h3>
+<p class="note">От 30 до 60 минут силовых тренировок в неделю связаны со снижением риска ранней смерти на 10-17% по метаанализу 2022 года. Кардио дает еще больший вклад, а вместе эффект максимальный. Лучшая стратегия: и то, и другое. Ходьба строит выносливость, силовые сохраняют мышцы. Против саркопении одно кардио почти не работает.</p>
+</div>
+</div>
+</div>
 </section>
-
 <!-- 6. ПЕРВЫЕ 12 НЕДЕЛЬ -->
-<section class="slide" data-title="Первые 12 недель" data-desc="Пошаговый план для новичка" data-group="Тренировки" data-accent="amber" role="group" aria-roledescription="слайд" aria-label="Раздел 6: Первые 12 недель">
-  <div class="wrap">
-    <div class="slide-head">
-      <div class="head-row rise" style="--d:0"><span class="numchip">06</span><span class="kicker">Тренировки</span></div>
-      <h2 class="rise" style="--d:1" tabindex="-1">Первые 12 недель: план без надрыва</h2>
-      <p class="lede rise" style="--d:2">Главная ошибка новичка: слишком много и сразу. Тело отвечает болью, травмой и отвращением к занятиям. Работает обратная стратегия: начать настолько легко, чтобы хотелось повторить. Ниже готовый маршрут с критериями перехода на следующий этап.</p>
-    </div>
-    <div class="widget rise" style="--d:3">
-      <div class="widget-head"><span class="widget-title">Маршрут новичка</span><span class="chip">4 этапа</span></div>
-      <div class="stagetabs" id="stageTabs"></div>
-      <div class="stagepanel" id="stagePanel"></div>
-    </div>
-    <div class="widget mt24 rise" style="--d:4">
-      <div class="widget-head"><span class="widget-title">Шкала усилия: насколько тяжело должно быть</span><span class="chip">от 0 до 10</span></div>
-      <input type="range" id="rpeRange" class="rpe" min="0" max="10" step="1" value="5" aria-label="Усилие по шкале от 0 до 10">
-      <div class="ticks"><span>0 покой</span><span>5</span><span>10 предел</span></div>
-      <div class="rpe-out">
-        <div class="rpe-num" id="rpeNum">5</div>
-        <div><span class="rpe-zone" id="rpeZone">Умеренно</span></div>
-        <div class="rpe-desc"><span id="rpeDesc"></span><div class="rpe-talk" id="rpeTalk"></div></div>
-      </div>
-      <p class="note mt16">Разговорный тест проще любого пульсометра: можете говорить целыми фразами, значит темп умеренный. Новичку первые недели достаточно уровня 4-6.</p>
-    </div>
-    <div class="grid3 mt24 rise" style="--d:5">
-      <div class="card rule"><b>Правило 10%</b><p>Увеличивайте недельный объем (минуты ходьбы или число подходов) не более чем на 10% за раз. Практическое правило, которое бережет сухожилия и суставы: они адаптируются медленнее мышц.</p></div>
-      <div class="card rule"><b>Пропустили занятие</b><p>Не удваивайте следующее. Просто продолжите по плану. Регулярность на дистанции месяцев важнее любой отдельной тренировки.</p></div>
-      <div class="card rule"><b>Боль в мышцах</b><p>Легкая болезненность через день после непривычной работы нормальна. Острая боль в суставе во время движения не норма: остановитесь и разберитесь с техникой.</p></div>
-    </div>
-  </div>
+<section aria-label="Раздел 6: Первые 12 недель" aria-roledescription="слайд" class="slide" data-accent="amber" data-desc="Пошаговый план для новичка" data-group="Тренировки" data-title="Первые 12 недель" role="group">
+<div class="wrap">
+<div class="slide-head">
+<div class="head-row rise" style="--d:0"><span class="numchip">06</span><span class="kicker">Тренировки</span></div>
+<h2 class="rise" style="--d:1" tabindex="-1">Первые 12 недель: план без надрыва</h2>
+<p class="lede rise" style="--d:2">Главная ошибка новичка: слишком много и сразу. Тело отвечает болью, травмой и отвращением к занятиям. Работает обратная стратегия: начать настолько легко, чтобы хотелось повторить. Ниже готовый маршрут с критериями перехода на следующий этап.</p>
+</div>
+<div class="widget rise" style="--d:3">
+<div class="widget-head"><span class="widget-title">Маршрут новичка</span><span class="chip">4 этапа</span></div>
+<div class="stagetabs" id="stageTabs"></div>
+<div class="stagepanel" id="stagePanel"></div>
+</div>
+<div class="widget mt24 rise" style="--d:4">
+<div class="widget-head"><span class="widget-title">Шкала усилия: насколько тяжело должно быть</span><span class="chip">от 0 до 10</span></div>
+<input aria-label="Усилие по шкале от 0 до 10" class="rpe" id="rpeRange" max="10" min="0" step="1" type="range" value="5"/>
+<div class="ticks"><span>0 покой</span><span>5</span><span>10 предел</span></div>
+<div class="rpe-out">
+<div class="rpe-num" id="rpeNum">5</div>
+<div><span class="rpe-zone" id="rpeZone">Умеренно</span></div>
+<div class="rpe-desc"><span id="rpeDesc"></span><div class="rpe-talk" id="rpeTalk"></div></div>
+</div>
+<p class="note mt16">Разговорный тест проще любого пульсометра: можете говорить целыми фразами, значит темп умеренный. Новичку первые недели достаточно уровня 4-6.</p>
+</div>
+<div class="grid3 mt24 rise" style="--d:5">
+<div class="card rule"><b>Правило 10%</b><p>Увеличивайте недельный объем (минуты ходьбы или число подходов) не более чем на 10% за раз. Практическое правило, которое бережет сухожилия и суставы: они адаптируются медленнее мышц.</p></div>
+<div class="card rule"><b>Пропустили занятие</b><p>Не удваивайте следующее. Просто продолжите по плану. Регулярность на дистанции месяцев важнее любой отдельной тренировки.</p></div>
+<div class="card rule"><b>Боль в мышцах</b><p>Легкая болезненность через день после непривычной работы нормальна. Острая боль в суставе во время движения не норма: остановитесь и разберитесь с техникой.</p></div>
+</div>
+</div>
 </section>
-
 <!-- 7. ОЖИРЕНИЕ -->
-<section class="slide" data-title="Движение при лишнем весе" data-desc="ИМТ, суставы и безопасный старт" data-group="Тренировки" data-accent="magenta" role="group" aria-roledescription="слайд" aria-label="Раздел 7: Движение при лишнем весе">
-  <div class="wrap">
-    <div class="slide-head">
-      <div class="head-row rise" style="--d:0"><span class="numchip">07</span><span class="kicker">Тренировки</span></div>
-      <h2 class="rise" style="--d:1" tabindex="-1">Движение при лишнем весе</h2>
-      <p class="lede rise" style="--d:2">Чем больше вес, тем выше нагрузка на суставы и сердце, и тем аккуратнее должен быть старт. При этом именно при ожирении мышцы особенно важны: они помогают худеть за счет жира, а не за счет собственной ткани. Рассчитайте свой ИМТ и получите рекомендации для себя.</p>
-    </div>
-    <div class="widget rise" style="--d:3">
-      <div class="widget-head"><span class="widget-title">Калькулятор ИМТ и рекомендации</span><span class="chip">расчет</span></div>
-      <div class="bmi-grid">
-        <div>
-          <div class="slider-label"><span>Рост</span><output id="bmiHVal">172 см</output></div>
-          <input type="range" id="bmiH" min="140" max="210" step="1" value="172" aria-label="Рост в сантиметрах">
-          <div class="slider-label mt16"><span>Вес</span><output id="bmiWVal">96 кг</output></div>
-          <input type="range" id="bmiW" min="45" max="180" step="1" value="96" aria-label="Вес в килограммах">
-          <div class="scale"><div class="scale-pin" id="bmiMarker"></div></div>
-          <div class="scale-labels">
-            <span style="left:11.7%">18,5</span><span style="left:33.3%">25</span><span style="left:50%">30</span><span style="left:66.7%">35</span><span style="left:83.3%">40</span>
-          </div>
-          <p class="note mt16">ИМТ не различает жир и мышцы: у очень мускулистых людей он завышен. Смотрите также на талию: ориентир здоровья до 94 см у мужчин и до 80 см у женщин.</p>
-        </div>
-        <div aria-live="polite">
-          <div class="bmi-val" id="bmiVal">32,4</div>
-          <span class="bmi-cat" id="bmiCat">Ожирение I степени</span>
-          <ul class="bmi-recs" id="bmiRecs"></ul>
-        </div>
-      </div>
-    </div>
-    <div class="grid3 mt24 rise" style="--d:4">
-      <div class="card rule"><b>Почему силовые тренировки обязательны при похудении</b><p>Без силовых тренировок до четверти потерянного веса могут составлять мышцы: организм экономит дорогую ткань. Силовая нагрузка плюс достаточное количество белка говорят телу: мышцы нужны, трать жир.</p></div>
-      <div class="card rule"><b>Маленькие порции движения</b><p>При большой массе тела начните с 5-10 минут ходьбы 3-4 раза в день. Это безопаснее одной длинной прогулки, а суммарно дает больше движения и меньше усталости.</p></div>
-      <div class="card rule"><b>Что беречь</b><p>Колени и стопы: обувь с амортизацией, ровные поверхности, без прыжков на старте. Кожу: дышащая одежда. Давление: выдох на усилии, без задержек дыхания и натуживания.</p></div>
-    </div>
-    <div class="callout warn mt24 rise" style="--d:5">
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3L22 20H2z"/><path d="M12 10v4M12 17.2v.1"/></svg>
-      <div><b>Сначала врач.</b> При ИМТ 35 и выше, болезнях сердца, диабете с осложнениями, неконтролируемом давлении: согласуйте программу с врачом до старта. Снижение веса всего на 5-10% уже улучшает давление и уровень сахара, спешить некуда.</div>
-    </div>
-  </div>
+<section aria-label="Раздел 7: Движение при лишнем весе" aria-roledescription="слайд" class="slide" data-accent="magenta" data-desc="ИМТ, суставы и безопасный старт" data-group="Тренировки" data-title="Движение при лишнем весе" role="group">
+<div class="wrap">
+<div class="slide-head">
+<div class="head-row rise" style="--d:0"><span class="numchip">07</span><span class="kicker">Тренировки</span></div>
+<h2 class="rise" style="--d:1" tabindex="-1">Движение при лишнем весе</h2>
+<p class="lede rise" style="--d:2">Чем больше вес, тем выше нагрузка на суставы и сердце, и тем аккуратнее должен быть старт. При этом именно при ожирении мышцы особенно важны: они помогают худеть за счет жира, а не за счет собственной ткани. Рассчитайте свой ИМТ и получите рекомендации для себя.</p>
+</div>
+<div class="widget rise" style="--d:3">
+<div class="widget-head"><span class="widget-title">Калькулятор ИМТ и рекомендации</span><span class="chip">расчет</span></div>
+<div class="bmi-grid">
+<div>
+<div class="slider-label"><span>Рост</span><output id="bmiHVal">172 см</output></div>
+<input aria-label="Рост в сантиметрах" id="bmiH" max="210" min="140" step="1" type="range" value="172"/>
+<div class="slider-label mt16"><span>Вес</span><output id="bmiWVal">96 кг</output></div>
+<input aria-label="Вес в килограммах" id="bmiW" max="180" min="45" step="1" type="range" value="96"/>
+<div class="scale"><div class="scale-pin" id="bmiMarker"></div></div>
+<div class="scale-labels">
+<span style="left:11.7%">18,5</span><span style="left:33.3%">25</span><span style="left:50%">30</span><span style="left:66.7%">35</span><span style="left:83.3%">40</span>
+</div>
+<p class="note mt16">ИМТ не различает жир и мышцы: у очень мускулистых людей он завышен. Смотрите также на талию: ориентир здоровья до 94 см у мужчин и до 80 см у женщин.</p>
+</div>
+<div aria-live="polite">
+<div class="bmi-val" id="bmiVal">32,4</div>
+<span class="bmi-cat" id="bmiCat">Ожирение I степени</span>
+<ul class="bmi-recs" id="bmiRecs"></ul>
+</div>
+</div>
+</div>
+<div class="grid3 mt24 rise" style="--d:4">
+<div class="card rule"><b>Почему силовые тренировки обязательны при похудении</b><p>Без силовых тренировок до четверти потерянного веса могут составлять мышцы: организм экономит дорогую ткань. Силовая нагрузка плюс достаточное количество белка говорят телу: мышцы нужны, трать жир.</p></div>
+<div class="card rule"><b>Маленькие порции движения</b><p>При большой массе тела начните с 5-10 минут ходьбы 3-4 раза в день. Это безопаснее одной длинной прогулки, а суммарно дает больше движения и меньше усталости.</p></div>
+<div class="card rule"><b>Что беречь</b><p>Колени и стопы: обувь с амортизацией, ровные поверхности, без прыжков на старте. Кожу: дышащая одежда. Давление: выдох на усилии, без задержек дыхания и натуживания.</p></div>
+</div>
+<div class="callout warn mt24 rise" style="--d:5">
+<svg fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24"><path d="M12 3L22 20H2z"></path><path d="M12 10v4M12 17.2v.1"></path></svg>
+<div><b>Сначала врач.</b> При ИМТ 35 и выше, болезнях сердца, диабете с осложнениями, неконтролируемом давлении: согласуйте программу с врачом до старта. Снижение веса всего на 5-10% уже улучшает давление и уровень сахара, спешить некуда.</div>
+</div>
+</div>
 </section>
-
 <!-- 8. ДОМА -->
-<section class="slide" data-title="Программа для дома" data-desc="6 упражнений: стул, стена, резинка" data-group="Тренировки" data-accent="amber" role="group" aria-roledescription="слайд" aria-label="Раздел 8: Программа для дома">
-  <div class="wrap">
-    <div class="slide-head">
-      <div class="head-row rise" style="--d:0"><span class="numchip">08</span><span class="kicker">Тренировки</span></div>
-      <h2 class="rise" style="--d:1" tabindex="-1">Программа для дома: стул, стена, резинка</h2>
-      <p class="lede rise" style="--d:2">Нужны только устойчивый стул, стена, эластичная лента и 20-30 минут. Занимайтесь через день, 2-3 раза в неделю. Перед каждым занятием разминка из раздела 10. Выберите уровень: рекомендации обновятся, а техника и частые ошибки раскрываются по нажатию.</p>
-    </div>
-    <div class="widget rise" style="--d:3" style="overflow:visible">
-      <div class="widget-head"><span class="widget-title">Ваш уровень подготовки</span><span class="chip">дозировки живые</span></div>
-      <div class="levels" id="homeLevels"></div>
-    </div>
-    <div class="exlist mt24 rise" style="--d:4" id="homeList"></div>
-    <div class="callout info mt24 rise" style="--d:5">
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 7.8v.1"/></svg>
-      <div>Отдых между подходами от 60 до 90 секунд. Последние 2 повтора должны даваться с усилием, но с чистой техникой. Если техника ломается, подход закончен: это и есть главный навык новичка.</div>
-    </div>
-  </div>
+<section aria-label="Раздел 8: Программа для дома" aria-roledescription="слайд" class="slide" data-accent="amber" data-desc="6 упражнений: стул, стена, резинка" data-group="Тренировки" data-title="Программа для дома" role="group">
+<div class="wrap">
+<div class="slide-head">
+<div class="head-row rise" style="--d:0"><span class="numchip">08</span><span class="kicker">Тренировки</span></div>
+<h2 class="rise" style="--d:1" tabindex="-1">Программа для дома: стул, стена, резинка</h2>
+<p class="lede rise" style="--d:2">Нужны только устойчивый стул, стена, эластичная лента и 20-30 минут. Занимайтесь через день, 2-3 раза в неделю. Перед каждым занятием разминка из раздела 10. Выберите уровень: рекомендации обновятся, а техника и частые ошибки раскрываются по нажатию.</p>
+</div>
+<div class="widget rise" style="--d:3">
+<div class="widget-head"><span class="widget-title">Ваш уровень подготовки</span><span class="chip">дозировки живые</span></div>
+<div class="levels" id="homeLevels"></div>
+</div>
+<div class="exlist mt24 rise" id="homeList" style="--d:4"></div>
+<div class="callout info mt24 rise" style="--d:5">
+<svg fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="2" viewbox="0 0 24 24"><circle cx="12" cy="12" r="9"></circle><path d="M12 11v5M12 7.8v.1"></path></svg>
+<div>Отдых между подходами от 60 до 90 секунд. Последние 2 повтора должны даваться с усилием, но с чистой техникой. Если техника ломается, подход закончен: это и есть главный навык новичка.</div>
+</div>
+</div>
 </section>
-
 <!-- 9. ЗАЛ -->
-<section class="slide" data-title="Программа для зала" data-desc="Тренажеры и первые веса" data-group="Тренировки" data-accent="amber" role="group" aria-roledescription="слайд" aria-label="Раздел 9: Программа для зала">
-  <div class="wrap">
-    <div class="slide-head">
-      <div class="head-row rise" style="--d:0"><span class="numchip">09</span><span class="kicker">Тренировки</span></div>
-      <h2 class="rise" style="--d:1" tabindex="-1">Программа для зала: первые тренажеры</h2>
-      <p class="lede rise" style="--d:2">Тренажеры задают траекторию движения и прощают ошибки новичка, поэтому старт в зале часто безопаснее свободных весов. Порядок простой: сначала силовые на свежую голову, потом кардио. Попросите дежурного тренера настроить сиденья под ваш рост и показать каждое движение.</p>
-    </div>
-    <div class="widget rise" style="--d:3">
-      <div class="widget-head"><span class="widget-title">Ваш уровень подготовки</span><span class="chip">2-3 раза в неделю</span></div>
-      <div class="levels" id="gymLevels"></div>
-    </div>
-    <div class="exlist mt24 rise" style="--d:4" id="gymList"></div>
-    <div class="grid2 mt24 rise" style="--d:5">
-      <div class="card rule"><b>Как подбирать вес</b><p>Начните с веса, с которым можете сделать 12 повторов с запасом в 2-3 повтора. Когда верхняя граница повторов дается легко и технично, добавьте от 2 до 5% веса. Это и есть прогрессия, а не подвиг на каждой тренировке.</p></div>
-      <div class="card rule"><b>Первый визит</b><p>Одна вводная тренировка с дежурным тренером экономит месяцы ошибок: высота сиденья, положение валиков, амплитуда. Скажите прямо: «Я новичок, мне важна техника, а не веса». Хороший зал это поддержит.</p></div>
-    </div>
-  </div>
+<section aria-label="Раздел 9: Программа для зала" aria-roledescription="слайд" class="slide" data-accent="amber" data-desc="Тренажеры и первые веса" data-group="Тренировки" data-title="Программа для зала" role="group">
+<div class="wrap">
+<div class="slide-head">
+<div class="head-row rise" style="--d:0"><span class="numchip">09</span><span class="kicker">Тренировки</span></div>
+<h2 class="rise" style="--d:1" tabindex="-1">Программа для зала: первые тренажеры</h2>
+<p class="lede rise" style="--d:2">Тренажеры задают траекторию движения и прощают ошибки новичка, поэтому старт в зале часто безопаснее свободных весов. Порядок простой: сначала силовые на свежую голову, потом кардио. Попросите дежурного тренера настроить сиденья под ваш рост и показать каждое движение.</p>
+</div>
+<div class="widget rise" style="--d:3">
+<div class="widget-head"><span class="widget-title">Ваш уровень подготовки</span><span class="chip">2-3 раза в неделю</span></div>
+<div class="levels" id="gymLevels"></div>
+</div>
+<div class="exlist mt24 rise" id="gymList" style="--d:4"></div>
+<div class="grid2 mt24 rise" style="--d:5">
+<div class="card rule"><b>Как подбирать вес</b><p>Начните с веса, с которым можете сделать 12 повторов с запасом в 2-3 повтора. Когда верхняя граница повторов дается легко и технично, добавьте от 2 до 5% веса. Это и есть прогрессия, а не подвиг на каждой тренировке.</p></div>
+<div class="card rule"><b>Первый визит</b><p>Одна вводная тренировка с дежурным тренером экономит месяцы ошибок: высота сиденья, положение валиков, амплитуда. Скажите прямо: «Я новичок, мне важна техника, а не веса». Хороший зал это поддержит.</p></div>
+</div>
+</div>
 </section>
-
 <!-- 10. РАЗМИНКА И ТЕХНИКА -->
-<section class="slide" data-title="Разминка и техника" data-desc="Таймер разминки и правила техники" data-group="Тренировки" data-accent="orange" role="group" aria-roledescription="слайд" aria-label="Раздел 10: Разминка и техника">
-  <div class="wrap">
-    <div class="slide-head">
-      <div class="head-row rise" style="--d:0"><span class="numchip">10</span><span class="kicker">Тренировки</span></div>
-      <h2 class="rise" style="--d:1" tabindex="-1">Разминка и техника: страховка от травм</h2>
-      <p class="lede rise" style="--d:2">Холодная мышца жестче и слабее, сустав без смазки трется, нервная система еще не включила координацию. Шесть минут разминки решают все три проблемы. Ниже готовый таймер: запустите и следуйте фазам.</p>
-    </div>
-    <div class="grid3 rise" style="--d:3">
-      <div class="factchip"><span class="role-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M12 2c3 4 6 6.5 6 11a6 6 0 0 1-12 0c0-3 2-5 3.5-7.5C10.5 7.5 12 8 12 8s-1-3 0-6z"/></svg></span><div><b>+1-2 °C в мышце</b>Теплая мышца эластичнее, ферменты работают быстрее, риск надрыва ниже.</div></div>
-      <div class="factchip"><span class="role-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M12 3c3.5 5 6 7.5 6 11a6 6 0 0 1-12 0c0-3.5 2.5-6 6-11z"/></svg></span><div><b>Смазка сустава</b>Движение разгоняет синовиальную жидкость: хрящ получает питание и скольжение.</div></div>
-      <div class="factchip"><span class="role-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12h4l3-7 4 14 3-7h4"/></svg></span><div><b>Нервная готовность</b>Мозг включает нужные моторные единицы: движение становится точным.</div></div>
-    </div>
-    <div class="widget mt24 rise" style="--d:4">
-      <div class="widget-head"><span class="widget-title">Таймер разминки: 6 минут</span><span class="chip" id="tmPhaseChip">готов(а) к запуску</span></div>
-      <div class="tm-grid">
-        <div class="tm-ring">
-          <svg viewBox="0 0 120 120">
-            <circle class="tr-bg" cx="60" cy="60" r="52" fill="none" stroke-width="9"/>
-            <circle class="tr-fg" id="tmRingFg" cx="60" cy="60" r="52" fill="none" stroke-width="9" stroke-linecap="round" stroke-dasharray="326.73" stroke-dashoffset="326.73"/>
-          </svg>
-          <div class="tm-time"><b id="tmTime">3:00</b><span id="tmPhaseName">Разогрев</span></div>
-        </div>
-        <div>
-          <ul class="tm-phases" id="tmPhases"></ul>
-          <div class="tm-controls">
-            <button class="btn primary" id="tmStart"><span id="tmStartIco"></span><span id="tmStartLabel">Начать разминку</span></button>
-            <button class="btn" id="tmReset">Сброс</button>
-          </div>
-          <p class="tm-status" id="tmStatus" aria-live="polite">Три фазы: разогрев, суставная гимнастика, легкая серия первого упражнения.</p>
-          <div class="tm-total"><i id="tmTotalFill"></i></div>
-        </div>
-      </div>
-    </div>
-    <div class="grid3 mt24 rise" style="--d:5">
-      <div class="card rule"><b>Спина нейтральна</b><p>Сохраняйте естественные изгибы позвоночника, не округляйтесь под весом. Взгляд вперед, грудь раскрыта.</p></div>
-      <div class="card rule"><b>Колени по линии стоп</b><p>Не заваливайте колени внутрь в приседаниях и жиме ногами. Стопа полностью на опоре, пятки не отрываются.</p></div>
-      <div class="card rule"><b>Выдох на усилии</b><p>Задержка дыхания под весом резко поднимает давление. Правило: самое трудное место движения проходит на выдохе.</p></div>
-      <div class="card rule"><b>Темп подконтрольный</b><p>Ориентир: около 2 секунд на подъем и 2-3 секунды на опускание. Медленная фаза опускания дает мышцам главный стимул роста.</p></div>
-      <div class="card rule"><b>Амплитуда без боли</b><p>Работайте в безболезненном диапазоне и постепенно расширяйте его. Боль во время движения: сигнал уменьшить глубину или вес.</p></div>
-      <div class="card rule"><b>Устойчивость и заминка</b><p>Нескользящая обувь, опора рядом. После занятия 5 минут спокойной ходьбы и легкой растяжки: пульс снижается плавно.</p></div>
-    </div>
-    <div class="callout danger mt24 rise" style="--d:6">
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3L22 20H2z"/><path d="M12 10v4M12 17.2v.1"/></svg>
-      <div><b>Немедленно остановитесь</b> при боли или давлении в груди, резкой одышке, головокружении, потемнении в глазах, острой боли в суставе или спине. Если симптомы не проходят в покое, вызовите скорую помощь. Это не нормальная усталость, и «дотерпеть» здесь опаснее всего.</div>
-    </div>
-  </div>
+<section aria-label="Раздел 10: Разминка и техника" aria-roledescription="слайд" class="slide" data-accent="orange" data-desc="Таймер разминки и правила техники" data-group="Тренировки" data-title="Разминка и техника" role="group">
+<div class="wrap">
+<div class="slide-head">
+<div class="head-row rise" style="--d:0"><span class="numchip">10</span><span class="kicker">Тренировки</span></div>
+<h2 class="rise" style="--d:1" tabindex="-1">Разминка и техника: страховка от травм</h2>
+<p class="lede rise" style="--d:2">Холодная мышца жестче и слабее, сустав без смазки трется, нервная система еще не включила координацию. Шесть минут разминки решают все три проблемы. Ниже готовый таймер: запустите и следуйте фазам.</p>
+</div>
+<div class="grid3 rise" style="--d:3">
+<div class="factchip"><span class="role-ic"><svg fill="none" stroke="currentColor" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24"><path d="M12 2c3 4 6 6.5 6 11a6 6 0 0 1-12 0c0-3 2-5 3.5-7.5C10.5 7.5 12 8 12 8s-1-3 0-6z"></path></svg></span><div><b>+1-2 °C в мышце</b>Теплая мышца эластичнее, ферменты работают быстрее, риск надрыва ниже.</div></div>
+<div class="factchip"><span class="role-ic"><svg fill="none" stroke="currentColor" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24"><path d="M12 3c3.5 5 6 7.5 6 11a6 6 0 0 1-12 0c0-3.5 2.5-6 6-11z"></path></svg></span><div><b>Смазка сустава</b>Движение разгоняет синовиальную жидкость: хрящ получает питание и скольжение.</div></div>
+<div class="factchip"><span class="role-ic"><svg fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24"><path d="M3 12h4l3-7 4 14 3-7h4"></path></svg></span><div><b>Нервная готовность</b>Мозг включает нужные моторные единицы: движение становится точным.</div></div>
+</div>
+<div class="widget mt24 rise" style="--d:4">
+<div class="widget-head"><span class="widget-title">Таймер разминки: 6 минут</span><span class="chip" id="tmPhaseChip">готов(а) к запуску</span></div>
+<div class="tm-grid">
+<div class="tm-ring">
+<svg viewbox="0 0 120 120">
+<circle class="tr-bg" cx="60" cy="60" fill="none" r="52" stroke-width="9"></circle>
+<circle class="tr-fg" cx="60" cy="60" fill="none" id="tmRingFg" r="52" stroke-dasharray="326.73" stroke-dashoffset="326.73" stroke-linecap="round" stroke-width="9"></circle>
+</svg>
+<div class="tm-time"><b id="tmTime">3:00</b><span id="tmPhaseName">Разогрев</span></div>
+</div>
+<div>
+<ul class="tm-phases" id="tmPhases"></ul>
+<div class="tm-controls">
+<button class="btn primary" id="tmStart"><span id="tmStartIco"></span><span id="tmStartLabel">Начать разминку</span></button>
+<button class="btn" id="tmReset">Сброс</button>
+</div>
+<p aria-live="polite" class="tm-status" id="tmStatus">Три фазы: разогрев, суставная гимнастика, легкая серия первого упражнения.</p>
+<div class="tm-total"><i id="tmTotalFill"></i></div>
+</div>
+</div>
+</div>
+<div class="grid3 mt24 rise" style="--d:5">
+<div class="card rule"><b>Спина нейтральна</b><p>Сохраняйте естественные изгибы позвоночника, не округляйтесь под весом. Взгляд вперед, грудь раскрыта.</p></div>
+<div class="card rule"><b>Колени по линии стоп</b><p>Не заваливайте колени внутрь в приседаниях и жиме ногами. Стопа полностью на опоре, пятки не отрываются.</p></div>
+<div class="card rule"><b>Выдох на усилии</b><p>Задержка дыхания под весом резко поднимает давление. Правило: самое трудное место движения проходит на выдохе.</p></div>
+<div class="card rule"><b>Темп подконтрольный</b><p>Ориентир: около 2 секунд на подъем и 2-3 секунды на опускание. Медленная фаза опускания дает мышцам главный стимул роста.</p></div>
+<div class="card rule"><b>Амплитуда без боли</b><p>Работайте в безболезненном диапазоне и постепенно расширяйте его. Боль во время движения: сигнал уменьшить глубину или вес.</p></div>
+<div class="card rule"><b>Устойчивость и заминка</b><p>Нескользящая обувь, опора рядом. После занятия 5 минут спокойной ходьбы и легкой растяжки: пульс снижается плавно.</p></div>
+</div>
+<div class="callout danger mt24 rise" style="--d:6">
+<svg fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24"><path d="M12 3L22 20H2z"></path><path d="M12 10v4M12 17.2v.1"></path></svg>
+<div><b>Немедленно остановитесь</b> при боли или давлении в груди, резкой одышке, головокружении, потемнении в глазах, острой боли в суставе или спине. Если симптомы не проходят в покое, вызовите скорую помощь. Это не нормальная усталость, и «дотерпеть» здесь опаснее всего.</div>
+</div>
+</div>
 </section>
-
 <!-- 11. ВОССТАНОВЛЕНИЕ -->
-<section class="slide" data-title="Отдых мышц и нервов" data-desc="Разные сроки ремонта: наглядно" data-group="Восстановление" data-accent="teal" role="group" aria-roledescription="слайд" aria-label="Раздел 11: Отдых мышц и нервов">
-  <div class="wrap">
-    <div class="slide-head">
-      <div class="head-row rise" style="--d:0"><span class="numchip">11</span><span class="kicker">Восстановление</span></div>
-      <h2 class="rise" style="--d:1" tabindex="-1">Отдых: разные сроки для мышц и нервов</h2>
-      <p class="lede rise" style="--d:2">После нагрузки мышечные волокна получают микроповреждения, а нервная система тратит ресурс на управление тяжелыми сокращениями. Ремонт идет параллельно, но заканчивается в разные сроки. Простая метафора: строители чинят стены за двое суток, а электрику, который проверяет проводку, может понадобиться больше времени. Двигайте ползунок и смотрите, кто уже готов.</p>
-    </div>
-    <div class="widget rise" style="--d:3">
-      <div class="widget-head"><span class="widget-title">Готовность систем после тяжелой тренировки</span><span class="chip">96 часов</span></div>
-      <div class="legend">
-        <span><i style="background:#B02A30"></i>мышцы: восстановление структуры</span>
-        <span><i style="background:#2453C4"></i>нервная система: тонус и управление</span>
-      </div>
-      <div class="chart" id="recChart"></div>
-      <div class="mt16">
-        <div class="slider-label"><span>Часов после тренировки</span><output id="recVal">48 ч</output></div>
-        <input type="range" id="recRange" min="0" max="96" step="1" value="48" aria-label="Часы после тренировки">
-        <div class="ticks"><span>0</span><span>24</span><span>48</span><span>72</span><span>96</span></div>
-      </div>
-      <div class="rec-cards">
-        <div class="rec-card mus"><div class="rc-head"><b>Мышцы</b><span class="rc-pct" id="recMusPct">86%</span></div><p id="recMusTxt"></p></div>
-        <div class="rec-card ner"><div class="rc-head"><b>Нервная система</b><span class="rc-pct" id="recNerPct">72%</span></div><p id="recNerTxt"></p></div>
-      </div>
-      <div class="verdict warn" id="recVerdict" aria-live="polite"></div>
-      <p class="note mt16">Кривые усреднены для тяжелой силовой сессии у новичка. После легкой нагрузки сроки короче, после непривычной эксцентрической работы (медленные опускания, спуски по лестнице) дольше. Крепатура (отсроченная ноющая боль и скованность в мышцах) достигает пика через 24-72 часа, а синтез мышечного белка повышен первые 24-48 часов, у новичков дольше.</p>
-    </div>
-    <div class="grid2 mt24">
-      <div class="card rise" style="--d:4">
-        <h3 style="margin-bottom:10px">Нервная система еще не восстановилась, если:</h3>
-        <ul class="signs">
-          <li>пульс покоя выше обычного на 5-10 ударов</li>
-          <li>сон стал поверхностным, трудно засыпать после «тяжелого» дня</li>
-          <li>пропало желание тренироваться, появилась раздражительность</li>
-          <li>привычные веса кажутся тяжелее, хотя мышцы не болят</li>
-          <li>вариабельность сердечного ритма снижена: после тяжелых сессий она может быть подавлена до 48-72 часов и более</li>
-        </ul>
-        <p class="note mt16"><b>Главная мысль:</b> боль в мышцах не единственный индикатор. Можно чувствовать себя бодрым и при этом быть недовосстановленным нервно: сила упадет прямо на тренировке. Ориентируйтесь на сон, пульс покоя и желание двигаться.</p>
-      </div>
-      <div>
-        <div class="grid2" style="grid-template-columns:1fr">
-          <div class="card rule rise" style="--d:5"><b>Планируйте нагрузку</b><p>Тяжелая работа на одну группу мышц: не чаще чем через 48 часов, новичкам и людям после 60 через 48-72 часа. Чередуйте: сегодня ноги, завтра верх тела или прогулка.</p></div>
-          <div class="card rule rise" style="--d:6"><b>Помогайте восстановлению</b><p>Легкая прогулка в день отдыха ускоряет кровоток и ремонт. Каждые 4-6 недель полезна облегченная неделя: объем меньше на треть. После 60 лет восстановление дольше: это физиология, а не слабость.</p></div>
-          <div class="card rule rise" style="--d:7"><b>Сон важнее добавки</b><p>Именно во сне идет основная гормональная поддержка ремонта. Недосып бьет и по мышцам, и по нервной системе сразу. Подробности в следующем разделе.</p></div>
-        </div>
-      </div>
-    </div>
-  </div>
+<section aria-label="Раздел 11: Отдых мышц и нервов" aria-roledescription="слайд" class="slide" data-accent="teal" data-desc="Разные сроки ремонта: наглядно" data-group="Восстановление" data-title="Отдых мышц и нервов" role="group">
+<div class="wrap">
+<div class="slide-head">
+<div class="head-row rise" style="--d:0"><span class="numchip">11</span><span class="kicker">Восстановление</span></div>
+<h2 class="rise" style="--d:1" tabindex="-1">Отдых: разные сроки для мышц и нервов</h2>
+<p class="lede rise" style="--d:2">После нагрузки мышечные волокна получают микроповреждения, а нервная система тратит ресурс на управление тяжелыми сокращениями. Ремонт идет параллельно, но заканчивается в разные сроки. Простая метафора: строители чинят стены за двое суток, а электрику, который проверяет проводку, может понадобиться больше времени. Двигайте ползунок и смотрите, кто уже готов.</p>
+</div>
+<div class="widget rise" style="--d:3">
+<div class="widget-head"><span class="widget-title">Готовность систем после тяжелой тренировки</span><span class="chip">96 часов</span></div>
+<div class="legend">
+<span><i style="background:#B02A30"></i>мышцы: восстановление структуры</span>
+<span><i style="background:#2453C4"></i>нервная система: тонус и управление</span>
+</div>
+<div class="chart" id="recChart"></div>
+<div class="mt16">
+<div class="slider-label"><span>Часов после тренировки</span><output id="recVal">48 ч</output></div>
+<input aria-label="Часы после тренировки" id="recRange" max="96" min="0" step="1" type="range" value="48"/>
+<div class="ticks"><span>0</span><span>24</span><span>48</span><span>72</span><span>96</span></div>
+</div>
+<div class="rec-cards">
+<div class="rec-card mus"><div class="rc-head"><b>Мышцы</b><span class="rc-pct" id="recMusPct">86%</span></div><p id="recMusTxt"></p></div>
+<div class="rec-card ner"><div class="rc-head"><b>Нервная система</b><span class="rc-pct" id="recNerPct">72%</span></div><p id="recNerTxt"></p></div>
+</div>
+<div aria-live="polite" class="verdict warn" id="recVerdict"></div>
+<p class="note mt16">Кривые усреднены для тяжелой силовой сессии у новичка. После легкой нагрузки сроки короче, после непривычной эксцентрической работы (медленные опускания, спуски по лестнице) дольше. Крепатура (отсроченная ноющая боль и скованность в мышцах) достигает пика через 24-72 часа, а синтез мышечного белка повышен первые 24-48 часов, у новичков дольше.</p>
+</div>
+<div class="grid2 mt24">
+<div class="card rise" style="--d:4">
+<h3 style="margin-bottom:10px">Нервная система еще не восстановилась, если:</h3>
+<ul class="signs">
+<li>пульс покоя выше обычного на 5-10 ударов</li>
+<li>сон стал поверхностным, трудно засыпать после «тяжелого» дня</li>
+<li>пропало желание тренироваться, появилась раздражительность</li>
+<li>привычные веса кажутся тяжелее, хотя мышцы не болят</li>
+<li>вариабельность сердечного ритма снижена: после тяжелых сессий она может быть подавлена до 48-72 часов и более</li>
+</ul>
+<p class="note mt16"><b>Главная мысль:</b> боль в мышцах не единственный индикатор. Можно чувствовать себя бодрым и при этом быть недовосстановленным нервно: сила упадет прямо на тренировке. Ориентируйтесь на сон, пульс покоя и желание двигаться.</p>
+</div>
+<div>
+<div class="grid2" style="grid-template-columns:1fr">
+<div class="card rule rise" style="--d:5"><b>Планируйте нагрузку</b><p>Тяжелая работа на одну группу мышц: не чаще чем через 48 часов, новичкам и людям после 60 через 48-72 часа. Чередуйте: сегодня ноги, завтра верх тела или прогулка.</p></div>
+<div class="card rule rise" style="--d:6"><b>Помогайте восстановлению</b><p>Легкая прогулка в день отдыха ускоряет кровоток и ремонт. Каждые 4-6 недель полезна облегченная неделя: объем меньше на треть. После 60 лет восстановление дольше: это физиология, а не слабость.</p></div>
+<div class="card rule rise" style="--d:7"><b>Сон важнее добавки</b><p>Именно во сне идет основная гормональная поддержка ремонта. Недосып бьет и по мышцам, и по нервной системе сразу. Подробности в следующем разделе.</p></div>
+</div>
+</div>
+</div>
+</div>
 </section>
-
 <!-- 12. ПИТАНИЕ И СОН -->
-<section class="slide" data-title="Питание и сон" data-desc="Белок, вода и глубокий сон" data-group="Восстановление" data-accent="teal" role="group" aria-roledescription="слайд" aria-label="Раздел 12: Питание и сон">
-  <div class="wrap">
-    <div class="slide-head">
-      <div class="head-row rise" style="--d:0"><span class="numchip">12</span><span class="kicker">Восстановление</span></div>
-      <h2 class="rise" style="--d:1" tabindex="-1">Питание и сон: где растет мышца</h2>
-      <p class="lede rise" style="--d:2">Мышца растет не на тренировке, а после нее: из белка пищи и во сне. Тренировка только дает сигнал. Без строительного материала и ночного ремонта сигнал уходит в пустоту.</p>
-    </div>
-    <div class="widget rise" style="--d:3">
-      <div class="widget-head"><span class="widget-title">Сколько белка нужно именно вам</span><span class="chip">живой расчет</span></div>
-      <div class="pro-grid">
-        <div>
-          <div class="slider-label"><span>Ваш вес</span><output id="proWVal">80 кг</output></div>
-          <input type="range" id="proW" min="45" max="140" step="1" value="80" aria-label="Вес в килограммах">
-          <div class="syschips mt16" id="proGoals"></div>
-          <p class="note" id="proNote"></p>
-        </div>
-        <div aria-live="polite">
-          <div class="pro-out" id="proOut">96-128 г</div>
-          <div class="pro-sub">белка в день из обычной еды</div>
-          <div class="plates" id="proPlates"></div>
-          <p class="note mt16">Разовая порция от 25 до 40 г белка запускает синтез мышечного белка эффективнее, чем один большой белковый ужин. Распределяйте на 3-4 приема.</p>
-        </div>
-      </div>
-    </div>
-    <div class="grid2 mt24">
-      <div class="card rise" style="--d:4">
-        <h3 style="margin-bottom:10px">Шпаргалка: где взять белок</h3>
-        <ul class="foodlist">
-          <li><span class="em">🍗</span>Курица или индейка, 100 г готовой<span class="mono">≈ 25-30 г</span></li>
-          <li><span class="em">🐟</span>Рыба, 100 г<span class="mono">≈ 20-22 г</span></li>
-          <li><span class="em">🥣</span>Творог 5%, 100 г<span class="mono">≈ 16-18 г</span></li>
-          <li><span class="em">🥚</span>Яйцо, 1 штука<span class="mono">≈ 6-7 г</span></li>
-          <li><span class="em">🫘</span>Фасоль вареная, 100 г<span class="mono">≈ 8-9 г</span></li>
-        </ul>
-        <p class="note mt16">Пример приема на 30 г: 150 г творога плюс яйцо, или 120 г рыбы с гарниром. При болезнях почек норму белка определяет только врач.</p>
-      </div>
-      <div class="card rise" style="--d:5">
-        <h3 style="margin-bottom:10px">Сон: от 7 до 9 часов</h3>
-        <ul class="sleepfacts">
-          <li>Гормон роста выделяется в глубоком сне первых циклов ночи: это главный ночной «ремонтник» мышц.</li>
-          <li>Неделя сна по 5 часов снижает тестостерон у мужчин на 10-15% (исследование JAMA, 2011).</li>
-          <li>Недосып усиливает голод и тягу к калорийной еде: худеть становится труднее.</li>
-          <li>Нервная система восстанавливает управляемость мышцами именно во сне: плохая ночь ощущается как «ватные» веса.</li>
-          <li>Стабильное время отбоя работает лучше, чем попытки отоспаться на выходных.</li>
-        </ul>
-      </div>
-    </div>
-    <div class="grid2 mt16">
-      <div class="card rule rise" style="--d:6"><b>Вода</b><p>Ориентир около 30 мл на кг веса в день, больше в жару и при нагрузке (но для большинства достаточно ориентироваться на чувство жажды и цвет мочи). Обезвоживание всего на 2% массы тела уже снижает силу и выносливость. При сердечной недостаточности и болезнях почек питьевой режим согласуйте с врачом.</p></div>
-      <div class="card rule rise" style="--d:7"><b>Добавки: коротко и честно</b><p>Креатин моногидрат 3-5 г в день: наиболее изученная добавка для силы, в том числе у пожилых. Дефицит витамина D может быть связан с мышечной слабостью: проверьте уровень. Все остальное вторично по отношению к белку, сну и регулярности. Любую добавку обсудите с врачом.</p></div>
-    </div>
-  </div>
+<section aria-label="Раздел 12: Питание и сон" aria-roledescription="слайд" class="slide" data-accent="teal" data-desc="Белок, вода и глубокий сон" data-group="Восстановление" data-title="Питание и сон" role="group">
+<div class="wrap">
+<div class="slide-head">
+<div class="head-row rise" style="--d:0"><span class="numchip">12</span><span class="kicker">Восстановление</span></div>
+<h2 class="rise" style="--d:1" tabindex="-1">Питание и сон: где растет мышца</h2>
+<p class="lede rise" style="--d:2">Мышца растет не на тренировке, а после нее: из белка пищи и во сне. Тренировка только дает сигнал. Без строительного материала и ночного ремонта сигнал уходит в пустоту.</p>
+</div>
+<div class="widget rise" style="--d:3">
+<div class="widget-head"><span class="widget-title">Сколько белка нужно именно вам</span><span class="chip">живой расчет</span></div>
+<div class="pro-grid">
+<div>
+<div class="slider-label"><span>Ваш вес</span><output id="proWVal">80 кг</output></div>
+<input aria-label="Вес в килограммах" id="proW" max="140" min="45" step="1" type="range" value="80"/>
+<div class="syschips mt16" id="proGoals"></div>
+<p class="note" id="proNote"></p>
+</div>
+<div aria-live="polite">
+<div class="pro-out" id="proOut">96-128 г</div>
+<div class="pro-sub">белка в день из обычной еды</div>
+<div class="plates" id="proPlates"></div>
+<p class="note mt16">Разовая порция от 25 до 40 г белка запускает синтез мышечного белка эффективнее, чем один большой белковый ужин. Распределяйте на 3-4 приема.</p>
+</div>
+</div>
+</div>
+<div class="grid2 mt24">
+<div class="card rise" style="--d:4">
+<h3 style="margin-bottom:10px">Шпаргалка: где взять белок</h3>
+<ul class="foodlist">
+<li><span class="em">🍗</span>Курица или индейка, 100 г готовой<span class="mono">≈ 25-30 г</span></li>
+<li><span class="em">🐟</span>Рыба, 100 г<span class="mono">≈ 20-22 г</span></li>
+<li><span class="em">🥣</span>Творог 5%, 100 г<span class="mono">≈ 16-18 г</span></li>
+<li><span class="em">🥚</span>Яйцо, 1 штука<span class="mono">≈ 6-7 г</span></li>
+<li><span class="em">🫘</span>Фасоль вареная, 100 г<span class="mono">≈ 8-9 г</span></li>
+</ul>
+<p class="note mt16">Пример приема на 30 г: 150 г творога плюс яйцо, или 120 г рыбы с гарниром. При болезнях почек норму белка определяет только врач.</p>
+</div>
+<div class="card rise" style="--d:5">
+<h3 style="margin-bottom:10px">Сон: от 7 до 9 часов</h3>
+<ul class="sleepfacts">
+<li>Гормон роста выделяется в глубоком сне первых циклов ночи: это главный ночной «ремонтник» мышц.</li>
+<li>Неделя сна по 5 часов снижает тестостерон у мужчин на 10-15% (исследование JAMA, 2011).</li>
+<li>Недосып усиливает голод и тягу к калорийной еде: худеть становится труднее.</li>
+<li>Нервная система восстанавливает управляемость мышцами именно во сне: плохая ночь ощущается как «ватные» веса.</li>
+<li>Стабильное время отбоя работает лучше, чем попытки отоспаться на выходных.</li>
+</ul>
+</div>
+</div>
+<div class="grid2 mt16">
+<div class="card rule rise" style="--d:6"><b>Вода</b><p>Ориентир около 30 мл на кг веса в день, больше в жару и при нагрузке (но для большинства достаточно ориентироваться на чувство жажды и цвет мочи). Обезвоживание всего на 2% массы тела уже снижает силу и выносливость. При сердечной недостаточности и болезнях почек питьевой режим согласуйте с врачом.</p></div>
+<div class="card rule rise" style="--d:7"><b>Добавки: коротко и честно</b><p>Креатин моногидрат 3-5 г в день: наиболее изученная добавка для силы, в том числе у пожилых. Дефицит витамина D может быть связан с мышечной слабостью: проверьте уровень. Все остальное вторично по отношению к белку, сну и регулярности. Любую добавку обсудите с врачом.</p></div>
+</div>
+</div>
 </section>
-
 <!-- 13. ИТОГ -->
-<section class="slide" data-title="Ваша неделя" data-desc="Чек-лист недели и красные флаги" data-group="Итог" data-accent="green" role="group" aria-roledescription="слайд" aria-label="Раздел 13: Ваша неделя">
-  <div class="wrap">
-    <div class="slide-head">
-      <div class="head-row rise" style="--d:0"><span class="numchip">13</span><span class="kicker">Итог</span></div>
-      <h2 class="rise" style="--d:1" tabindex="-1">Ваша неделя: чек-лист и выжимка</h2>
-      <p class="lede rise" style="--d:2">Вся памятка сводится к пяти опорам недели. Отмечайте выполненное и наблюдайте за ритмом: именно он, а не отдельные подвиги, защищает мышцы на десятилетия.</p>
-    </div>
-    <div class="grid2">
-      <div class="card rise" style="--d:3">
-        <div style="display:flex;gap:18px;align-items:center;margin-bottom:16px;flex-wrap:wrap">
-          <div class="checkring">
-            <svg viewBox="0 0 120 120">
-              <circle class="cr-bg" cx="60" cy="60" r="50" fill="none" stroke-width="9"/>
-              <circle class="cr-fg" id="checkRingFg" cx="60" cy="60" r="50" fill="none" stroke-width="9" stroke-linecap="round" stroke-dasharray="314.16" stroke-dashoffset="314.16"/>
-            </svg>
-            <b id="checkNum">0/5</b>
-          </div>
-          <div style="flex:1;min-width:180px"><h3>Чек-лист недели</h3><p class="note" id="checkMsg" aria-live="polite">Отмечайте выполненное: цель собрана из пяти простых опор.</p></div>
-        </div>
-        <div id="checkList">
-          <label class="check"><input type="checkbox"><span>Ходьба или другое кардио: суммарно 150 минут</span></label>
-          <label class="check"><input type="checkbox"><span>Две силовые тренировки на все тело</span></label>
-          <label class="check"><input type="checkbox"><span>Разминка перед каждым занятием</span></label>
-          <label class="check"><input type="checkbox"><span>Белок в каждом основном приеме пищи</span></label>
-          <label class="check"><input type="checkbox"><span>Сон от 7 до 9 часов</span></label>
-        </div>
-      </div>
-      <div class="card rise" style="--d:4">
-        <h3 style="margin-bottom:10px">Пять правил, если запомнить только их</h3>
-        <ol class="rules5">
-          <li>Тренируйте мышцы: они защищают сердце, кости и мозг одновременно + помогают контролировать сахар крови.</li>
-          <li>Начинайте постепенно и легко и добавляйте не более 10% объема в неделю.</li>
-          <li>Кардио и силовые вместе: одно не заменяет другое.</li>
-          <li>Разминка обязательна. Боль в груди и головокружение: немедленный стоп.</li>
-          <li>Достаточно спите, чтобы мышцы росли во сне и потребляйте достаточное количество белка. Отдых часть тренировки: нервная система восстанавливается дольше мышц.</li>
-        </ol>
-      </div>
-    </div>
-    <div class="callout danger mt24 rise" style="--d:5">
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3L22 20H2z"/><path d="M12 10v4M12 17.2v.1"/></svg>
-      <div>
-        <b>Сначала к врачу, если есть:</b>
-        <ul class="doclist" style="margin-top:8px">
-          <li>боль или давление в груди при нагрузке, одышка в покое</li>
-          <li>давление выше 160/100 без лечения</li>
-          <li>диабет на инсулине: нагрузка может вызвать гипогликемию, нужен план</li>
-          <li>падения за последний год, ИМТ 35 и выше</li>
-          <li>недавние операции, обострения хронических болезней</li>
-        </ul>
-      </div>
-    </div>
-    <details class="src mt24 rise" style="--d:6">
-      <summary>Источники и доказательная база (8)</summary>
-      <ol>
-        <li>ВОЗ. Руководство по физической активности и малоподвижному образу жизни. 2020.</li>
-        <li>Bull F. et al. World Health Organization 2020 guidelines on physical activity and sedentary behaviour. British Journal of Sports Medicine. 2020.</li>
-        <li>Cruz-Jentoft A. et al. Sarcopenia: revised European consensus on definition and diagnosis (EWGSOP2). Age and Ageing. 2019.</li>
-        <li>Malmstrom T., Miller D., Morley J. The SARC-F questionnaire: a simple tool to screen for sarcopenia. JAMDA. 2013.</li>
-        <li>Momma H. et al. Muscle strengthening activities and risk of mortality: systematic review and meta-analysis. British Journal of Sports Medicine. 2022.</li>
-        <li>Morton R. et al. Protein supplementation and resistance training: systematic review and meta-analysis. British Journal of Sports Medicine. 2018.</li>
-        <li>Severinsen M., Pedersen B. Muscle organ crosstalk: the emerging roles of myokines. Endocrine Reviews. 2020.</li>
-        <li>Leproult R., Van Cauter E. Effect of 1 week of sleep restriction on testosterone levels in healthy young men. JAMA. 2011.</li>
-      </ol>
-    </details>
-    <p class="note mt24 rise" style="--d:7">Памятка носит образовательный характер и не заменяет очную консультацию. Обсудите план нагрузок с вашим лечащим врачом, особенно при хронических заболеваниях. · 2026</p>
-    <div class="cta-row rise" style="--d:8">
-      <button class="btn primary" id="toStart">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5M11 6l-6 6 6 6"/></svg>
+<section aria-label="Раздел 13: Ваша неделя" aria-roledescription="слайд" class="slide" data-accent="green" data-desc="Чек-лист недели и красные флаги" data-group="Итог" data-title="Ваша неделя" role="group">
+<div class="wrap">
+<div class="slide-head">
+<div class="head-row rise" style="--d:0"><span class="numchip">13</span><span class="kicker">Итог</span></div>
+<h2 class="rise" style="--d:1" tabindex="-1">Ваша неделя: чек-лист и выжимка</h2>
+<p class="lede rise" style="--d:2">Вся памятка сводится к пяти опорам недели. Отмечайте выполненное и наблюдайте за ритмом: именно он, а не отдельные подвиги, защищает мышцы на десятилетия.</p>
+</div>
+<div class="grid2">
+<div class="card rise" style="--d:3">
+<div style="display:flex;gap:18px;align-items:center;margin-bottom:16px;flex-wrap:wrap">
+<div class="checkring">
+<svg viewbox="0 0 120 120">
+<circle class="cr-bg" cx="60" cy="60" fill="none" r="50" stroke-width="9"></circle>
+<circle class="cr-fg" cx="60" cy="60" fill="none" id="checkRingFg" r="50" stroke-dasharray="314.16" stroke-dashoffset="314.16" stroke-linecap="round" stroke-width="9"></circle>
+</svg>
+<b id="checkNum">0/5</b>
+</div>
+<div style="flex:1;min-width:180px"><h3>Чек-лист недели</h3><p aria-live="polite" class="note" id="checkMsg">Отмечайте выполненное: цель собрана из пяти простых опор.</p></div>
+</div>
+<div id="checkList">
+<label class="check"><input type="checkbox"/><span>Ходьба или другое кардио: суммарно 150 минут</span></label>
+<label class="check"><input type="checkbox"/><span>Две силовые тренировки на все тело</span></label>
+<label class="check"><input type="checkbox"/><span>Разминка перед каждым занятием</span></label>
+<label class="check"><input type="checkbox"/><span>Белок в каждом основном приеме пищи</span></label>
+<label class="check"><input type="checkbox"/><span>Сон от 7 до 9 часов</span></label>
+</div>
+</div>
+<div class="card rise" style="--d:4">
+<h3 style="margin-bottom:10px">Пять правил, если запомнить только их</h3>
+<ol class="rules5">
+<li>Тренируйте мышцы: они защищают сердце, кости и мозг одновременно + помогают контролировать сахар крови.</li>
+<li>Начинайте постепенно и легко и добавляйте не более 10% объема в неделю.</li>
+<li>Кардио и силовые вместе: одно не заменяет другое.</li>
+<li>Разминка обязательна. Боль в груди и головокружение: немедленный стоп.</li>
+<li>Достаточно спите, чтобы мышцы росли во сне и потребляйте достаточное количество белка. Отдых часть тренировки: нервная система восстанавливается дольше мышц.</li>
+</ol>
+</div>
+</div>
+<div class="callout danger mt24 rise" style="--d:5">
+<svg fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24"><path d="M12 3L22 20H2z"></path><path d="M12 10v4M12 17.2v.1"></path></svg>
+<div>
+<b>Сначала к врачу, если есть:</b>
+<ul class="doclist" style="margin-top:8px">
+<li>боль или давление в груди при нагрузке, одышка в покое</li>
+<li>давление выше 160/100 без лечения</li>
+<li>диабет на инсулине: нагрузка может вызвать гипогликемию, нужен план</li>
+<li>падения за последний год, ИМТ 35 и выше</li>
+<li>недавние операции, обострения хронических болезней</li>
+</ul>
+</div>
+</div>
+<details class="src mt24 rise" style="--d:6">
+<summary>Источники и доказательная база (8)</summary>
+<ol>
+<li>ВОЗ. Руководство по физической активности и малоподвижному образу жизни. 2020.</li>
+<li>Bull F. et al. World Health Organization 2020 guidelines on physical activity and sedentary behaviour. British Journal of Sports Medicine. 2020.</li>
+<li>Cruz-Jentoft A. et al. Sarcopenia: revised European consensus on definition and diagnosis (EWGSOP2). Age and Ageing. 2019.</li>
+<li>Malmstrom T., Miller D., Morley J. The SARC-F questionnaire: a simple tool to screen for sarcopenia. JAMDA. 2013.</li>
+<li>Momma H. et al. Muscle strengthening activities and risk of mortality: systematic review and meta-analysis. British Journal of Sports Medicine. 2022.</li>
+<li>Morton R. et al. Protein supplementation and resistance training: systematic review and meta-analysis. British Journal of Sports Medicine. 2018.</li>
+<li>Severinsen M., Pedersen B. Muscle organ crosstalk: the emerging roles of myokines. Endocrine Reviews. 2020.</li>
+<li>Leproult R., Van Cauter E. Effect of 1 week of sleep restriction on testosterone levels in healthy young men. JAMA. 2011.</li>
+</ol>
+</details>
+<p class="note mt24 rise" style="--d:7">Памятка носит образовательный характер и не заменяет очную консультацию. Обсудите план нагрузок с вашим лечащим врачом, особенно при хронических заболеваниях. · 2026</p>
+<div class="cta-row rise" style="--d:8">
+<button class="btn primary" id="toStart">
+<svg fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.2" viewbox="0 0 24 24"><path d="M19 12H5M11 6l-6 6 6 6"></path></svg>
         В начало памятки
       </button>
-      <button class="btn" id="ctaMenu2">Открыть содержание</button>
-    </div>
-  </div>
+<button class="btn" id="ctaMenu2">Открыть содержание</button>
+</div>
+</div>
 </section>
-
 </main>
-
 <!-- ================= НИЖНЯЯ ПАНЕЛЬ: листание ================= -->
 <footer class="bottombar">
-  <button id="prevBottom" class="btn navpill" aria-label="Предыдущий раздел">
-    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 6l-6 6 6 6"/></svg>
-    <span class="navlabel">Назад</span>
-  </button>
-  <div class="bottom-mid">
-    <div id="bottomLabel" class="bottom-label">Раздел 1 из 13 · Мышцы и движение</div>
-    <div id="dots" class="dots" role="tablist" aria-label="Разделы памятки"></div>
-  </div>
-  <button id="nextBottom" class="btn navpill primary" aria-label="Следующий раздел">
-    <span class="navlabel">Далее</span>
-    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 6l6 6-6 6"/></svg>
-  </button>
-</footer>
-
-<!-- ================= МЕНЮ ================= -->
-<div id="menuOverlay" class="menu-overlay" hidden>
-  <div class="menu-scrim" data-close></div>
-  <nav class="menu-panel" role="dialog" aria-modal="true" aria-label="Содержание памятки">
-    <div class="menu-head">
-      <div><div class="menu-kicker">Памятка · 13 разделов</div><h3>Содержание</h3></div>
-      <button class="iconbtn" id="menuClose" data-close aria-label="Закрыть меню">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg>
-      </button>
-    </div>
-    <div id="menuList" class="menu-list"></div>
-    <div class="menu-foot"><span id="menuProgress">Открыто 1 из 13</span><div class="menu-bar"><i id="menuBarFill"></i></div></div>
-  </nav>
+<button aria-label="Предыдущий раздел" class="btn navpill" id="prevBottom">
+<svg fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.2" viewbox="0 0 24 24"><path d="M14 6l-6 6 6 6"></path></svg>
+<span class="navlabel">Назад</span>
+</button>
+<div class="bottom-mid">
+<div class="bottom-label" id="bottomLabel">Раздел 1 из 13 · Мышцы и движение</div>
+<div aria-label="Разделы памятки" class="dots" id="dots" role="tablist"></div>
 </div>
-
+<button aria-label="Следующий раздел" class="btn navpill primary" id="nextBottom">
+<span class="navlabel">Далее</span>
+<svg fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.2" viewbox="0 0 24 24"><path d="M10 6l6 6-6 6"></path></svg>
+</button>
+</footer>
+<!-- ================= МЕНЮ ================= -->
+<div class="menu-overlay" hidden="" id="menuOverlay">
+<div class="menu-scrim" data-close=""></div>
+<nav aria-label="Содержание памятки" aria-modal="true" class="menu-panel" role="dialog">
+<div class="menu-head">
+<div><div class="menu-kicker">Памятка · 13 разделов</div><h3>Содержание</h3></div>
+<button aria-label="Закрыть меню" class="iconbtn" data-close="" id="menuClose">
+<svg fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="2.2" viewbox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"></path></svg>
+</button>
+</div>
+<div class="menu-list" id="menuList"></div>
+<div class="menu-foot"><span id="menuProgress">Открыто 1 из 13</span><div class="menu-bar"><i id="menuBarFill"></i></div></div>
+</nav>
+</div>
 <noscript><div class="ns">Для работы интерактивной памятки нужен включенный JavaScript.</div></noscript>
-
 <footer class="site-footer" style="background:var(--paper);border-top:1px solid var(--line);padding:20px;text-align:center;z-index:10;position:relative;margin-top:20px">
 <p class="disclaimer" style="color:var(--ink2);font-size:12px;max-width:800px;margin:0 auto 15px">
 Памятка носит образовательный характер и не заменяет очную консультацию. Обсудите план нагрузок с вашим лечащим врачом, особенно при хронических заболеваниях.
 </p>
 <div class="messenger-buttons" style="display:flex;justify-content:center;gap:15px">
-<a href="https://t.me/+79398854899" target="_blank" class="messenger-btn telegram" data-tooltip="Telegram" aria-label="Написать в Telegram" style="background:var(--card);border:1px solid var(--line);border-radius:50%;width:40px;height:40px;display:flex;align-items:center;justify-content:center">
-<svg viewBox="0 0 24 24" style="width:20px;height:20px;fill:var(--ink)"><path d="M11.944 0A12 12 0 0 0 0 12a12 12 0 0 0 12 12 12 12 0 0 0 12-12A12 12 0 0 0 12 0a12 12 0 0 0-.056 0zm4.962 7.224c.1-.002.321.023.465.14a.506.506 0 0 1 .171.325c.016.093.036.306.02.472-.18 1.898-.962 6.502-1.36 8.627-.168.9-.499 1.201-.82 1.23-.696.065-1.225-.46-1.9-.902-1.056-.693-1.653-1.124-2.678-1.8-1.185-.78-.417-1.21.258-1.91.177-.184 3.247-2.977 3.307-3.23.007-.032.014-.15-.056-.212s-.174-.041-.249-.024c-.106.024-1.793 1.14-5.061 3.345-.48.33-.913.49-1.302.48-.428-.008-1.252-.241-1.865-.44-.752-.245-1.349-.374-1.297-.789.027-.216.325-.437.893-.663 3.498-1.524 5.83-2.529 6.998-3.014 3.332-1.386 4.025-1.627 4.476-1.635z"/></svg>
+<a aria-label="Написать в Telegram" class="messenger-btn telegram" data-tooltip="Telegram" href="https://t.me/+79398854899" style="background:var(--card);border:1px solid var(--line);border-radius:50%;width:40px;height:40px;display:flex;align-items:center;justify-content:center" target="_blank">
+<svg style="width:20px;height:20px;fill:var(--ink)" viewbox="0 0 24 24"><path d="M11.944 0A12 12 0 0 0 0 12a12 12 0 0 0 12 12 12 12 0 0 0 12-12A12 12 0 0 0 12 0a12 12 0 0 0-.056 0zm4.962 7.224c.1-.002.321.023.465.14a.506.506 0 0 1 .171.325c.016.093.036.306.02.472-.18 1.898-.962 6.502-1.36 8.627-.168.9-.499 1.201-.82 1.23-.696.065-1.225-.46-1.9-.902-1.056-.693-1.653-1.124-2.678-1.8-1.185-.78-.417-1.21.258-1.91.177-.184 3.247-2.977 3.307-3.23.007-.032.014-.15-.056-.212s-.174-.041-.249-.024c-.106.024-1.793 1.14-5.061 3.345-.48.33-.913.49-1.302.48-.428-.008-1.252-.241-1.865-.44-.752-.245-1.349-.374-1.297-.789.027-.216.325-.437.893-.663 3.498-1.524 5.83-2.529 6.998-3.014 3.332-1.386 4.025-1.627 4.476-1.635z"></path></svg>
 </a>
-<a href="https://max.ru/u/f9LHodD0cOIwd5iSD2n_pCuLBZJlBy1OhJFJv6uYXerlUNM49s83I0X_vfY" target="_blank" class="messenger-btn max" data-tooltip="Max" aria-label="Написать в Max" style="background:var(--card);border:1px solid var(--line);border-radius:50%;width:40px;height:40px;display:flex;align-items:center;justify-content:center">
-<svg viewBox="0 0 24 24" style="width:20px;height:20px;fill:var(--ink)"><path d="M20 2H4c-1.1 0-2 .9-2 2v18l4-4h14c1.1 0 2-.9 2-2V4c0-1.1-.9-2-2-2z"/></svg>
+<a aria-label="Написать в Max" class="messenger-btn max" data-tooltip="Max" href="https://max.ru/u/f9LHodD0cOIwd5iSD2n_pCuLBZJlBy1OhJFJv6uYXerlUNM49s83I0X_vfY" style="background:var(--card);border:1px solid var(--line);border-radius:50%;width:40px;height:40px;display:flex;align-items:center;justify-content:center" target="_blank">
+<svg style="width:20px;height:20px;fill:var(--ink)" viewbox="0 0 24 24"><path d="M20 2H4c-1.1 0-2 .9-2 2v18l4-4h14c1.1 0 2-.9 2-2V4c0-1.1-.9-2-2-2z"></path></svg>
 </a>
-<a href="https://vk.com/apystogov" target="_blank" class="messenger-btn vk" data-tooltip="ВКонтакте" aria-label="Написать ВКонтакте" style="background:var(--card);border:1px solid var(--line);border-radius:50%;width:40px;height:40px;display:flex;align-items:center;justify-content:center">
-<svg viewBox="0 0 24 24" style="width:20px;height:20px;fill:var(--ink)"><path d="M12.785 16.241s.288-.032.435-.194c.136-.148.132-.427.132-.427s-.019-1.304.587-1.496c.598-.189 1.367 1.259 2.182 1.815.617.42 1.085.328 1.085.328l2.177-.03s1.14-.07.599-.964c-.044-.073-.314-.661-1.617-1.869-1.364-1.263-1.181-1.059.462-3.246.999-1.33 1.398-2.146 1.273-2.494-.12-.331-.856-.244-.856-.244l-2.45.015s-.182-.025-.316.056c-.132.079-.217.263-.217.263s-.39 1.037-.91 1.92c-1.096 1.86-1.534 1.96-1.713 1.842-.44-.286-.33-1.147-.33-1.758 0-1.908.29-2.704-.564-2.91-.284-.068-.492-.113-1.215-.12-.928-.009-1.713.003-2.156.221-.295.145-.523.469-.385.487.171.023.559.105.765.385.265.362.256 1.177.256 1.177s.152 2.247-.355 2.522c-.348.189-.826-.197-1.847-1.965-.523-.906-.918-1.908-.918-1.908s-.076-.187-.212-.288c-.165-.122-.396-.161-.396-.161l-2.327.015s-.35.01-.478.162c-.114.135-.009.413-.009.413s1.817 4.244 3.874 6.383c1.887 1.963 4.028 1.834 4.028 1.834h.971z"/></svg>
+<a aria-label="Написать ВКонтакте" class="messenger-btn vk" data-tooltip="ВКонтакте" href="https://vk.com/apystogov" style="background:var(--card);border:1px solid var(--line);border-radius:50%;width:40px;height:40px;display:flex;align-items:center;justify-content:center" target="_blank">
+<svg style="width:20px;height:20px;fill:var(--ink)" viewbox="0 0 24 24"><path d="M12.785 16.241s.288-.032.435-.194c.136-.148.132-.427.132-.427s-.019-1.304.587-1.496c.598-.189 1.367 1.259 2.182 1.815.617.42 1.085.328 1.085.328l2.177-.03s1.14-.07.599-.964c-.044-.073-.314-.661-1.617-1.869-1.364-1.263-1.181-1.059.462-3.246.999-1.33 1.398-2.146 1.273-2.494-.12-.331-.856-.244-.856-.244l-2.45.015s-.182-.025-.316.056c-.132.079-.217.263-.217.263s-.39 1.037-.91 1.92c-1.096 1.86-1.534 1.96-1.713 1.842-.44-.286-.33-1.147-.33-1.758 0-1.908.29-2.704-.564-2.91-.284-.068-.492-.113-1.215-.12-.928-.009-1.713.003-2.156.221-.295.145-.523.469-.385.487.171.023.559.105.765.385.265.362.256 1.177.256 1.177s.152 2.247-.355 2.522c-.348.189-.826-.197-1.847-1.965-.523-.906-.918-1.908-.918-1.908s-.076-.187-.212-.288c-.165-.122-.396-.161-.396-.161l-2.327.015s-.35.01-.478.162c-.114.135-.009.413-.009.413s1.817 4.244 3.874 6.383c1.887 1.963 4.028 1.834 4.028 1.834h.971z"></path></svg>
 </a>
 </div>
 </footer>
-
 <script>
-
 </script>
-
 <script>
 (function(){
 'use strict';

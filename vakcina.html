@@ -1,10 +1,10 @@
 <!DOCTYPE html>
 <html lang="ru">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>План вакцинации — Приказ 1122н</title>
-  <style>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>План вакцинации — Приказ 1122н</title>
+<style>
     * { margin: 0; padding: 0; box-sizing: border-box; }
     body {
       font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
@@ -166,356 +166,338 @@
       @page { margin: 1.5cm; }
     }
   </style>
-</head>
+<script type="application/ld+json">{
+  "@context": "https://schema.org",
+  "@type": "MedicalWebPage",
+  "name": "План вакцинации — Приказ 1122н",
+  "datePublished": "2026-11-23",
+  "dateModified": "2026-11-23",
+  "lastReviewed": "2026-11-23",
+  "reviewedBy": {
+    "@type": "Person",
+    "name": "Пыстогов Андрей Сергеевич",
+    "jobTitle": "Врач эндокринолог, клинический нутрициолог"
+  },
+  "author": {
+    "@type": "Person",
+    "name": "Пыстогов Андрей Сергеевич"
+  }
+}</script></head>
 <body>
-  <div class="container">
-    <h1>План вакцинации — персональный сервис</h1>
-    <p><strong>Основа:</strong> Приказ Минздрава России от 06.12.2021 № 1122н (ред. от 12.12.2023) «Об утверждении национального календаря профилактических прививок…».</p>
-    <p><strong>Актуальность:</strong> 15.05.2026.</p>
-
-    <div class="disclaimer">
-      <strong>⚠ Важно.</strong> Сервис носит информационный характер и не заменяет консультацию врача.
+<div class="container">
+<h1>План вакцинации — персональный сервис</h1><div class="article-dates"><span>Опубликовано: 23 ноября 2026</span> <span class="date-sep">·</span> <span>Обновлено: 23 ноября 2026</span></div>
+<p><strong>Основа:</strong> Приказ Минздрава России от 06.12.2021 № 1122н (ред. от 12.12.2023) «Об утверждении национального календаря профилактических прививок…».</p>
+<p><strong>Актуальность:</strong> 15.05.2026.</p>
+<div class="disclaimer">
+<strong>⚠ Важно.</strong> Сервис носит информационный характер и не заменяет консультацию врача.
       Перед вакцинацией необходима консультация специалиста. Все данные обрабатываются локально
       в вашем браузере — ничего не отправляется на сервер.
     </div>
-
-    <div class="steps-nav">
-      <div class="step-tab active" data-step="1">1. Общие данные</div>
-      <div class="step-tab" data-step="2">2. Здоровье</div>
-      <div class="step-tab" data-step="3">3. Анамнез</div>
-      <div class="step-tab" data-step="4">4. Результат</div>
-    </div>
-
-    <!-- ШАГ 1 -->
-    <div class="step-content active" id="step-1">
-      <h2>Шаг 1 — Общие данные</h2>
-
-      <div class="form-group">
-        <label>Пол</label>
-        <div class="radio-group">
-          <label><input type="radio" name="gender" value="male" checked> Мужчина</label>
-          <label><input type="radio" name="gender" value="female"> Женщина</label>
-        </div>
-      </div>
-
-      <div class="form-group" id="pregnancy-status-group">
-        <label>Статус (для женщин)</label>
-        <div class="radio-group">
-          <label><input type="radio" name="pregnancyStatus" value="pregnant"> Беременна</label>
-          <label><input type="radio" name="pregnancyStatus" value="lactation"> Лактация</label>
-          <label><input type="radio" name="pregnancyStatus" value="not_pregnant" checked> Не беременна, не кормлю</label>
-        </div>
-      </div>
-
-      <div class="form-group" id="pregnancy-details-group" style="display: none;">
-        <label>Срок беременности</label>
-        <div class="trimester-group">
-          <div class="radio-group">
-            <label><input type="radio" name="trimester" value="1"> 1 триместр (1–13 нед.)</label>
-            <label><input type="radio" name="trimester" value="2"> 2 триместр (14–26 нед.)</label>
-            <label><input type="radio" name="trimester" value="3"> 3 триместр (27–40 нед.)</label>
-          </div>
-          <div class="form-group" style="margin-top: 10px;">
-            <label for="pregnancyWeeks">Точный срок, недель</label>
-            <input type="number" id="pregnancyWeeks" min="1" max="42" style="width: 200px;">
-          </div>
-        </div>
-      </div>
-
-      <div class="form-group">
-        <label for="age">Возраст: <span class="age-display" id="ageDisplay">30</span> лет</label>
-        <input type="range" id="age" min="18" max="120" value="30">
-        <div class="hint">Ползунок — основной способ ввода. Числовое поле — для точного значения.</div>
-        <input type="number" id="ageNumber" min="18" max="120" value="30" style="width: 200px; margin-top: 10px;">
-      </div>
-
-      <div class="form-group">
-        <label for="birthDate">Дата рождения (необязательно)</label>
-        <input type="date" id="birthDate">
-        <div class="hint">Точная дата влияет на расчёт ревакцинаций и интервалов</div>
-      </div>
-
-      <div class="form-group">
-        <label for="region">Регион проживания</label>
-        <select id="region">
-          <option value="">— выберите регион —</option>
-          <optgroup label="Эндемичные по клещевому энцефалиту">
-            <option value="Ивановская область">Ивановская область</option>
-            <option value="Костромская область">Костромская область</option>
-            <option value="Московская область (Дмитровский, Талдомский р-ны)">Московская область (Дмитровский, Талдомский р-ны)</option>
-            <option value="Тверская область (ряд районов)">Тверская область (ряд районов)</option>
-            <option value="Ярославская область">Ярославская область</option>
-            <option value="Архангельская область">Архангельская область</option>
-            <option value="Вологодская область">Вологодская область</option>
-            <option value="Калининградская область">Калининградская область</option>
-            <option value="Республика Карелия">Республика Карелия</option>
-            <option value="Республика Коми (ряд районов)">Республика Коми (ряд районов)</option>
-            <option value="Ленинградская область">Ленинградская область</option>
-            <option value="Новгородская область">Новгородская область</option>
-            <option value="Псковская область">Псковская область</option>
-            <option value="Санкт-Петербург (ряд районов)">Санкт-Петербург (ряд районов)</option>
-            <option value="Республика Крым (ряд районов)">Республика Крым (ряд районов)</option>
-            <option value="Севастополь">Севастополь</option>
-            <option value="Кировская область">Кировская область</option>
-            <option value="Нижегородская область (ряд районов)">Нижегородская область (ряд районов)</option>
-            <option value="Оренбургская область (ряд районов)">Оренбургская область (ряд районов)</option>
-            <option value="Пермский край">Пермский край</option>
-            <option value="Республика Башкортостан">Республика Башкортостан</option>
-            <option value="Республика Марий Эл">Республика Марий Эл</option>
-            <option value="Республика Татарстан (ряд районов)">Республика Татарстан (ряд районов)</option>
-            <option value="Самарская область">Самарская область</option>
-            <option value="Удмуртская Республика">Удмуртская Республика</option>
-            <option value="Ульяновская область (ряд районов)">Ульяновская область (ряд районов)</option>
-            <option value="Курганская область">Курганская область</option>
-            <option value="Свердловская область">Свердловская область</option>
-            <option value="Тюменская область">Тюменская область</option>
-            <option value="Ханты-Мансийский АО (ряд районов)">Ханты-Мансийский АО (ряд районов)</option>
-            <option value="Челябинская область">Челябинская область</option>
-            <option value="Республика Алтай">Республика Алтай</option>
-            <option value="Алтайский край">Алтайский край</option>
-            <option value="Иркутская область">Иркутская область</option>
-            <option value="Кемеровская область">Кемеровская область</option>
-            <option value="Красноярский край">Красноярский край</option>
-            <option value="Новосибирская область">Новосибирская область</option>
-            <option value="Омская область">Омская область</option>
-            <option value="Томская область">Томская область</option>
-            <option value="Республика Тыва">Республика Тыва</option>
-            <option value="Республика Хакасия">Республика Хакасия</option>
-            <option value="Амурская область">Амурская область</option>
-            <option value="Республика Бурятия">Республика Бурятия</option>
-            <option value="Забайкальский край">Забайкальский край</option>
-            <option value="Еврейская автономная область">Еврейская автономная область</option>
-            <option value="Приморский край">Приморский край</option>
-            <option value="Республика Саха (Якутия, южные районы)">Республика Саха (Якутия, южные районы)</option>
-            <option value="Сахалинская область">Сахалинская область</option>
-            <option value="Хабаровский край">Хабаровский край</option>
-          </optgroup>
-          <optgroup label="Неэндемичные">
-            <option value="Белгородская область">Белгородская область</option>
-            <option value="Брянская область">Брянская область</option>
-            <option value="Владимирская область">Владимирская область</option>
-            <option value="Воронежская область">Воронежская область</option>
-            <option value="Калужская область">Калужская область</option>
-            <option value="Курская область">Курская область</option>
-            <option value="Липецкая область">Липецкая область</option>
-            <option value="Московская область (остальные районы)">Московская область (остальные районы)</option>
-            <option value="Орловская область">Орловская область</option>
-            <option value="Рязанская область">Рязанская область</option>
-            <option value="Смоленская область">Смоленская область</option>
-            <option value="Тамбовская область">Тамбовская область</option>
-            <option value="Тульская область">Тульская область</option>
-            <option value="Москва">Москва</option>
-            <option value="Мурманская область">Мурманская область</option>
-            <option value="Ненецкий АО">Ненецкий АО</option>
-            <option value="Республика Адыгея">Республика Адыгея</option>
-            <option value="Астраханская область">Астраханская область</option>
-            <option value="Волгоградская область">Волгоградская область</option>
-            <option value="Республика Калмыкия">Республика Калмыкия</option>
-            <option value="Краснодарский край">Краснодарский край</option>
-            <option value="Ростовская область">Ростовская область</option>
-            <option value="Республика Дагестан">Республика Дагестан</option>
-            <option value="Республика Ингушетия">Республика Ингушетия</option>
-            <option value="Кабардино-Балкарская Республика">Кабардино-Балкарская Республика</option>
-            <option value="Карачаево-Черкесская Республика">Карачаево-Черкесская Республика</option>
-            <option value="Республика Северная Осетия—Алания">Республика Северная Осетия—Алания</option>
-            <option value="Ставропольский край">Ставропольский край</option>
-            <option value="Чеченская Республика">Чеченская Республика</option>
-            <option value="Пензенская область">Пензенская область</option>
-            <option value="Республика Мордовия">Республика Мордовия</option>
-            <option value="Саратовская область">Саратовская область</option>
-            <option value="Чувашская Республика">Чувашская Республика</option>
-            <option value="Ямало-Ненецкий АО">Ямало-Ненецкий АО</option>
-            <option value="Камчатский край">Камчатский край</option>
-            <option value="Магаданская область">Магаданская область</option>
-            <option value="Чукотский АО">Чукотский АО</option>
-          </optgroup>
-          <option value="other">Другой (не эндемичный по клещевому энцефалиту)</option>
-        </select>
-      </div>
-
-      <div class="form-group">
-        <label for="profession">Профессия (группа риска)</label>
-        <select id="profession">
-          <option value="">— выберите группу —</option>
-          <option value="медики">Медики</option>
-          <option value="учителя_воспитатели">Учителя, воспитатели</option>
-          <option value="общепит_торговля_жкх">Общепит, торговля, ЖКХ</option>
-          <option value="сельхоз_лесники_геологи">Сельское хозяйство, лесники, геологи</option>
-          <option value="ветеринары_охотники">Ветеринары, охотники</option>
-          <option value="студенты_военнослужащие">Студенты, военнослужащие</option>
-          <option value="other">Другое</option>
-        </select>
-      </div>
-
-      <div class="form-group">
-        <label><input type="checkbox" id="travel"> Планирую поездки</label>
-        <div class="hint">Без указания конкретной страны/даты — только справочный блок.</div>
-      </div>
-
-      <div class="button-group">
-        <div class="button-group-left">
-          <button type="button" class="primary" onclick="nextStep(2)">Далее</button>
-        </div>
-        <div class="button-group-right">
-          <button type="button" class="danger" onclick="resetForm()">Сбросить всё</button>
-        </div>
-      </div>
-    </div>
-
-    <!-- ШАГ 2 -->
-    <div class="step-content" id="step-2">
-      <h2>Шаг 2 — Здоровье</h2>
-
-      <h3>Хронические заболевания</h3>
-      <div class="checkbox-group">
-        <label><input type="checkbox" id="immunodeficiency"> Есть иммунодефицит / иммуносупрессия</label>
-        <label><input type="checkbox" id="oncology"> Онкология / химиотерапия / лучевая терапия</label>
-      </div>
-
-      <div class="form-group">
-        <label>Спленэктомия (удалена селезёнка)</label>
-        <div class="hint">Отдельное состояние: при спленэктомии обязательно показаны пневмококковая, менингококковая вакцина и вакцина против гемофильной инфекции типа b.</div>
-        <div class="radio-group">
-          <label><input type="radio" name="splenectomy" value="no" checked> Нет</label>
-          <label><input type="radio" name="splenectomy" value="yes"> Да</label>
-        </div>
-      </div>
-
-      <div class="form-group">
-        <label>Курение</label>
-        <div class="hint">Влияет на рекомендации: курильщикам рекомендуется пневмококковая вакцина.</div>
-        <div class="radio-group">
-          <label><input type="radio" name="smoking" value="no" checked> Нет</label>
-          <label><input type="radio" name="smoking" value="yes"> Да</label>
-        </div>
-      </div>
-
-      <div class="form-group">
-        <label>Аллергоанамнез</label>
-        <div class="checkbox-group">
-          <label><input type="checkbox" name="allergy" value="none" checked> Нет тяжёлой аллергии</label>
-          <label><input type="checkbox" name="allergy" value="egg"> Аллергия на куриный/перепелиный белок</label>
-          <label><input type="checkbox" name="allergy" value="yeast"> Аллергия на дрожжи</label>
-          <label><input type="checkbox" name="allergy" value="neomycin"> Аллергия на неомицин, полимиксин В</label>
-          <label><input type="checkbox" name="allergy" value="formaldehyde"> Аллергия на формальдегид</label>
-          <label><input type="checkbox" name="allergy" value="latex"> Аллергия на латекс</label>
-          <label><input type="checkbox" name="allergy" value="previous_dose"> Анафилаксия на предыдущую дозу вакцины</label>
-          <label><input type="checkbox" name="allergy" value="other"> Другие тяжёлые аллергические реакции</label>
-        </div>
-        <div class="hint">Выберите все подходящие варианты. Программа автоматически учтёт ограничения.</div>
-      </div>
-
-      <div class="form-group">
-        <label>Обострение хронического заболевания сейчас</label>
-        <div class="hint">При «Да» — все плановые вакцинации временно откладываются до выздоровления.</div>
-        <div class="radio-group">
-          <label><input type="radio" name="exacerbation" value="no" checked> Нет</label>
-          <label><input type="radio" name="exacerbation" value="yes"> Да</label>
-        </div>
-      </div>
-
-      <div class="form-group">
-        <label>Острая инфекция / температура сейчас</label>
-        <div class="hint">При «Да» — все вакцинации временно откладываются до выздоровления.</div>
-        <div class="radio-group">
-          <label><input type="radio" name="acuteInfection" value="no" checked> Нет</label>
-          <label><input type="radio" name="acuteInfection" value="yes"> Да</label>
-        </div>
-      </div>
-
-      <div class="button-group">
-        <div class="button-group-left">
-          <button type="button" class="secondary" onclick="prevStep(1)">Назад</button>
-          <button type="button" class="primary" onclick="nextStep(3)">Далее</button>
-        </div>
-        <div class="button-group-right">
-          <button type="button" class="danger" onclick="resetForm()">Сбросить всё</button>
-        </div>
-      </div>
-    </div>
-
-    <!-- ШАГ 3 -->
-    <div class="step-content" id="step-3">
-      <h2>Шаг 3 — Вакцинальный анамнез</h2>
-      <p class="hint">
+<div class="steps-nav">
+<div class="step-tab active" data-step="1">1. Общие данные</div>
+<div class="step-tab" data-step="2">2. Здоровье</div>
+<div class="step-tab" data-step="3">3. Анамнез</div>
+<div class="step-tab" data-step="4">4. Результат</div>
+</div>
+<!-- ШАГ 1 -->
+<div class="step-content active" id="step-1">
+<h2>Шаг 1 — Общие данные</h2>
+<div class="form-group">
+<label>Пол</label>
+<div class="radio-group">
+<label><input checked="" name="gender" type="radio" value="male"/> Мужчина</label>
+<label><input name="gender" type="radio" value="female"/> Женщина</label>
+</div>
+</div>
+<div class="form-group" id="pregnancy-status-group">
+<label>Статус (для женщин)</label>
+<div class="radio-group">
+<label><input name="pregnancyStatus" type="radio" value="pregnant"/> Беременна</label>
+<label><input name="pregnancyStatus" type="radio" value="lactation"/> Лактация</label>
+<label><input checked="" name="pregnancyStatus" type="radio" value="not_pregnant"/> Не беременна, не кормлю</label>
+</div>
+</div>
+<div class="form-group" id="pregnancy-details-group" style="display: none;">
+<label>Срок беременности</label>
+<div class="trimester-group">
+<div class="radio-group">
+<label><input name="trimester" type="radio" value="1"/> 1 триместр (1–13 нед.)</label>
+<label><input name="trimester" type="radio" value="2"/> 2 триместр (14–26 нед.)</label>
+<label><input name="trimester" type="radio" value="3"/> 3 триместр (27–40 нед.)</label>
+</div>
+<div class="form-group" style="margin-top: 10px;">
+<label for="pregnancyWeeks">Точный срок, недель</label>
+<input id="pregnancyWeeks" max="42" min="1" style="width: 200px;" type="number"/>
+</div>
+</div>
+</div>
+<div class="form-group">
+<label for="age">Возраст: <span class="age-display" id="ageDisplay">30</span> лет</label>
+<input id="age" max="120" min="18" type="range" value="30"/>
+<div class="hint">Ползунок — основной способ ввода. Числовое поле — для точного значения.</div>
+<input id="ageNumber" max="120" min="18" style="width: 200px; margin-top: 10px;" type="number" value="30"/>
+</div>
+<div class="form-group">
+<label for="birthDate">Дата рождения (необязательно)</label>
+<input id="birthDate" type="date"/>
+<div class="hint">Точная дата влияет на расчёт ревакцинаций и интервалов</div>
+</div>
+<div class="form-group">
+<label for="region">Регион проживания</label>
+<select id="region">
+<option value="">— выберите регион —</option>
+<optgroup label="Эндемичные по клещевому энцефалиту">
+<option value="Ивановская область">Ивановская область</option>
+<option value="Костромская область">Костромская область</option>
+<option value="Московская область (Дмитровский, Талдомский р-ны)">Московская область (Дмитровский, Талдомский р-ны)</option>
+<option value="Тверская область (ряд районов)">Тверская область (ряд районов)</option>
+<option value="Ярославская область">Ярославская область</option>
+<option value="Архангельская область">Архангельская область</option>
+<option value="Вологодская область">Вологодская область</option>
+<option value="Калининградская область">Калининградская область</option>
+<option value="Республика Карелия">Республика Карелия</option>
+<option value="Республика Коми (ряд районов)">Республика Коми (ряд районов)</option>
+<option value="Ленинградская область">Ленинградская область</option>
+<option value="Новгородская область">Новгородская область</option>
+<option value="Псковская область">Псковская область</option>
+<option value="Санкт-Петербург (ряд районов)">Санкт-Петербург (ряд районов)</option>
+<option value="Республика Крым (ряд районов)">Республика Крым (ряд районов)</option>
+<option value="Севастополь">Севастополь</option>
+<option value="Кировская область">Кировская область</option>
+<option value="Нижегородская область (ряд районов)">Нижегородская область (ряд районов)</option>
+<option value="Оренбургская область (ряд районов)">Оренбургская область (ряд районов)</option>
+<option value="Пермский край">Пермский край</option>
+<option value="Республика Башкортостан">Республика Башкортостан</option>
+<option value="Республика Марий Эл">Республика Марий Эл</option>
+<option value="Республика Татарстан (ряд районов)">Республика Татарстан (ряд районов)</option>
+<option value="Самарская область">Самарская область</option>
+<option value="Удмуртская Республика">Удмуртская Республика</option>
+<option value="Ульяновская область (ряд районов)">Ульяновская область (ряд районов)</option>
+<option value="Курганская область">Курганская область</option>
+<option value="Свердловская область">Свердловская область</option>
+<option value="Тюменская область">Тюменская область</option>
+<option value="Ханты-Мансийский АО (ряд районов)">Ханты-Мансийский АО (ряд районов)</option>
+<option value="Челябинская область">Челябинская область</option>
+<option value="Республика Алтай">Республика Алтай</option>
+<option value="Алтайский край">Алтайский край</option>
+<option value="Иркутская область">Иркутская область</option>
+<option value="Кемеровская область">Кемеровская область</option>
+<option value="Красноярский край">Красноярский край</option>
+<option value="Новосибирская область">Новосибирская область</option>
+<option value="Омская область">Омская область</option>
+<option value="Томская область">Томская область</option>
+<option value="Республика Тыва">Республика Тыва</option>
+<option value="Республика Хакасия">Республика Хакасия</option>
+<option value="Амурская область">Амурская область</option>
+<option value="Республика Бурятия">Республика Бурятия</option>
+<option value="Забайкальский край">Забайкальский край</option>
+<option value="Еврейская автономная область">Еврейская автономная область</option>
+<option value="Приморский край">Приморский край</option>
+<option value="Республика Саха (Якутия, южные районы)">Республика Саха (Якутия, южные районы)</option>
+<option value="Сахалинская область">Сахалинская область</option>
+<option value="Хабаровский край">Хабаровский край</option>
+</optgroup>
+<optgroup label="Неэндемичные">
+<option value="Белгородская область">Белгородская область</option>
+<option value="Брянская область">Брянская область</option>
+<option value="Владимирская область">Владимирская область</option>
+<option value="Воронежская область">Воронежская область</option>
+<option value="Калужская область">Калужская область</option>
+<option value="Курская область">Курская область</option>
+<option value="Липецкая область">Липецкая область</option>
+<option value="Московская область (остальные районы)">Московская область (остальные районы)</option>
+<option value="Орловская область">Орловская область</option>
+<option value="Рязанская область">Рязанская область</option>
+<option value="Смоленская область">Смоленская область</option>
+<option value="Тамбовская область">Тамбовская область</option>
+<option value="Тульская область">Тульская область</option>
+<option value="Москва">Москва</option>
+<option value="Мурманская область">Мурманская область</option>
+<option value="Ненецкий АО">Ненецкий АО</option>
+<option value="Республика Адыгея">Республика Адыгея</option>
+<option value="Астраханская область">Астраханская область</option>
+<option value="Волгоградская область">Волгоградская область</option>
+<option value="Республика Калмыкия">Республика Калмыкия</option>
+<option value="Краснодарский край">Краснодарский край</option>
+<option value="Ростовская область">Ростовская область</option>
+<option value="Республика Дагестан">Республика Дагестан</option>
+<option value="Республика Ингушетия">Республика Ингушетия</option>
+<option value="Кабардино-Балкарская Республика">Кабардино-Балкарская Республика</option>
+<option value="Карачаево-Черкесская Республика">Карачаево-Черкесская Республика</option>
+<option value="Республика Северная Осетия—Алания">Республика Северная Осетия—Алания</option>
+<option value="Ставропольский край">Ставропольский край</option>
+<option value="Чеченская Республика">Чеченская Республика</option>
+<option value="Пензенская область">Пензенская область</option>
+<option value="Республика Мордовия">Республика Мордовия</option>
+<option value="Саратовская область">Саратовская область</option>
+<option value="Чувашская Республика">Чувашская Республика</option>
+<option value="Ямало-Ненецкий АО">Ямало-Ненецкий АО</option>
+<option value="Камчатский край">Камчатский край</option>
+<option value="Магаданская область">Магаданская область</option>
+<option value="Чукотский АО">Чукотский АО</option>
+</optgroup>
+<option value="other">Другой (не эндемичный по клещевому энцефалиту)</option>
+</select>
+</div>
+<div class="form-group">
+<label for="profession">Профессия (группа риска)</label>
+<select id="profession">
+<option value="">— выберите группу —</option>
+<option value="медики">Медики</option>
+<option value="учителя_воспитатели">Учителя, воспитатели</option>
+<option value="общепит_торговля_жкх">Общепит, торговля, ЖКХ</option>
+<option value="сельхоз_лесники_геологи">Сельское хозяйство, лесники, геологи</option>
+<option value="ветеринары_охотники">Ветеринары, охотники</option>
+<option value="студенты_военнослужащие">Студенты, военнослужащие</option>
+<option value="other">Другое</option>
+</select>
+</div>
+<div class="form-group">
+<label><input id="travel" type="checkbox"/> Планирую поездки</label>
+<div class="hint">Без указания конкретной страны/даты — только справочный блок.</div>
+</div>
+<div class="button-group">
+<div class="button-group-left">
+<button class="primary" onclick="nextStep(2)" type="button">Далее</button>
+</div>
+<div class="button-group-right">
+<button class="danger" onclick="resetForm()" type="button">Сбросить всё</button>
+</div>
+</div>
+</div>
+<!-- ШАГ 2 -->
+<div class="step-content" id="step-2">
+<h2>Шаг 2 — Здоровье</h2>
+<h3>Хронические заболевания</h3>
+<div class="checkbox-group">
+<label><input id="immunodeficiency" type="checkbox"/> Есть иммунодефицит / иммуносупрессия</label>
+<label><input id="oncology" type="checkbox"/> Онкология / химиотерапия / лучевая терапия</label>
+</div>
+<div class="form-group">
+<label>Спленэктомия (удалена селезёнка)</label>
+<div class="hint">Отдельное состояние: при спленэктомии обязательно показаны пневмококковая, менингококковая вакцина и вакцина против гемофильной инфекции типа b.</div>
+<div class="radio-group">
+<label><input checked="" name="splenectomy" type="radio" value="no"/> Нет</label>
+<label><input name="splenectomy" type="radio" value="yes"/> Да</label>
+</div>
+</div>
+<div class="form-group">
+<label>Курение</label>
+<div class="hint">Влияет на рекомендации: курильщикам рекомендуется пневмококковая вакцина.</div>
+<div class="radio-group">
+<label><input checked="" name="smoking" type="radio" value="no"/> Нет</label>
+<label><input name="smoking" type="radio" value="yes"/> Да</label>
+</div>
+</div>
+<div class="form-group">
+<label>Аллергоанамнез</label>
+<div class="checkbox-group">
+<label><input checked="" name="allergy" type="checkbox" value="none"/> Нет тяжёлой аллергии</label>
+<label><input name="allergy" type="checkbox" value="egg"/> Аллергия на куриный/перепелиный белок</label>
+<label><input name="allergy" type="checkbox" value="yeast"/> Аллергия на дрожжи</label>
+<label><input name="allergy" type="checkbox" value="neomycin"/> Аллергия на неомицин, полимиксин В</label>
+<label><input name="allergy" type="checkbox" value="formaldehyde"/> Аллергия на формальдегид</label>
+<label><input name="allergy" type="checkbox" value="latex"/> Аллергия на латекс</label>
+<label><input name="allergy" type="checkbox" value="previous_dose"/> Анафилаксия на предыдущую дозу вакцины</label>
+<label><input name="allergy" type="checkbox" value="other"/> Другие тяжёлые аллергические реакции</label>
+</div>
+<div class="hint">Выберите все подходящие варианты. Программа автоматически учтёт ограничения.</div>
+</div>
+<div class="form-group">
+<label>Обострение хронического заболевания сейчас</label>
+<div class="hint">При «Да» — все плановые вакцинации временно откладываются до выздоровления.</div>
+<div class="radio-group">
+<label><input checked="" name="exacerbation" type="radio" value="no"/> Нет</label>
+<label><input name="exacerbation" type="radio" value="yes"/> Да</label>
+</div>
+</div>
+<div class="form-group">
+<label>Острая инфекция / температура сейчас</label>
+<div class="hint">При «Да» — все вакцинации временно откладываются до выздоровления.</div>
+<div class="radio-group">
+<label><input checked="" name="acuteInfection" type="radio" value="no"/> Нет</label>
+<label><input name="acuteInfection" type="radio" value="yes"/> Да</label>
+</div>
+</div>
+<div class="button-group">
+<div class="button-group-left">
+<button class="secondary" onclick="prevStep(1)" type="button">Назад</button>
+<button class="primary" onclick="nextStep(3)" type="button">Далее</button>
+</div>
+<div class="button-group-right">
+<button class="danger" onclick="resetForm()" type="button">Сбросить всё</button>
+</div>
+</div>
+</div>
+<!-- ШАГ 3 -->
+<div class="step-content" id="step-3">
+<h2>Шаг 3 — Вакцинальный анамнез</h2>
+<p class="hint">
         По умолчанию выбрано «Не помню» — при необходимости измените статус.
         Если не помните — сервис подскажет, какой анализ сдать.
       </p>
-
-      <div id="history-container"></div>
-
-      <div class="button-group">
-        <div class="button-group-left">
-          <button type="button" class="secondary" onclick="prevStep(2)">Назад</button>
-          <button type="button" class="primary" onclick="calculatePlan()">Рассчитать план</button>
-        </div>
-        <div class="button-group-right">
-          <button type="button" class="danger" onclick="resetForm()">Сбросить всё</button>
-        </div>
-      </div>
-    </div>
-
-    <!-- ШАГ 4 -->
-    <div class="step-content" id="step-4">
-      <h2>Шаг 4 — Результат</h2>
-
-      <div class="disclaimer">
-        <strong>⚠ Результат</strong> носит информационный характер и не заменяет
+<div id="history-container"></div>
+<div class="button-group">
+<div class="button-group-left">
+<button class="secondary" onclick="prevStep(2)" type="button">Назад</button>
+<button class="primary" onclick="calculatePlan()" type="button">Рассчитать план</button>
+</div>
+<div class="button-group-right">
+<button class="danger" onclick="resetForm()" type="button">Сбросить всё</button>
+</div>
+</div>
+</div>
+<!-- ШАГ 4 -->
+<div class="step-content" id="step-4">
+<h2>Шаг 4 — Результат</h2>
+<div class="disclaimer">
+<strong>⚠ Результат</strong> носит информационный характер и не заменяет
         консультацию врача. Перед вакцинацией обязательна консультация специалиста.
       </div>
-
-      <div id="result-container"></div>
-
-      <div class="button-group">
-        <div class="button-group-left">
-          <button type="button" class="secondary" onclick="goToStep(1)">Назад к общим данным</button>
-          <button type="button" class="secondary" onclick="goToStep(2)">К здоровью</button>
-          <button type="button" class="secondary" onclick="goToStep(3)">К анамнезу</button>
-          <button type="button" class="primary" onclick="window.print()">Распечатать / Сохранить как PDF</button>
-        </div>
-        <div class="button-group-right">
-          <button type="button" class="danger" onclick="resetForm()">Сбросить всё</button>
-        </div>
-      </div>
-    </div>
-
-    <div class="notes-section">
-      <h3>Как читать результат</h3>
-      <ul>
-        <li><strong style="color:#155724">🟢 Планово</strong> — вакцинация по возрасту/календарю, без срочности.</li>
-        <li><strong style="color:#004085">🔵 Рекомендуется</strong> — по эпидпоказаниям, группе риска или состоянию.</li>
-        <li><strong style="color:#856404">🟡 Обсудить с врачом</strong> — требуется индивидуальная оценка.</li>
-        <li><strong style="color:#383d41">⚪ Сдать анализы</strong> — сначала нужно сдать анализы на антитела.</li>
-        <li><strong style="color:#721c24">🔴 Противопоказано</strong> — временно или постоянно нельзя.</li>
-      </ul>
-
-      <h3>Про антитела</h3>
-      <p>Если вы не помните, болели ли вы или были ли привиты, сервис вместо вакцинации рекомендует сдать анализ:
+<div id="result-container"></div>
+<div class="button-group">
+<div class="button-group-left">
+<button class="secondary" onclick="goToStep(1)" type="button">Назад к общим данным</button>
+<button class="secondary" onclick="goToStep(2)" type="button">К здоровью</button>
+<button class="secondary" onclick="goToStep(3)" type="button">К анамнезу</button>
+<button class="primary" onclick="window.print()" type="button">Распечатать / Сохранить как PDF</button>
+</div>
+<div class="button-group-right">
+<button class="danger" onclick="resetForm()" type="button">Сбросить всё</button>
+</div>
+</div>
+</div>
+<div class="notes-section">
+<h3>Как читать результат</h3>
+<ul>
+<li><strong style="color:#155724">🟢 Планово</strong> — вакцинация по возрасту/календарю, без срочности.</li>
+<li><strong style="color:#004085">🔵 Рекомендуется</strong> — по эпидпоказаниям, группе риска или состоянию.</li>
+<li><strong style="color:#856404">🟡 Обсудить с врачом</strong> — требуется индивидуальная оценка.</li>
+<li><strong style="color:#383d41">⚪ Сдать анализы</strong> — сначала нужно сдать анализы на антитела.</li>
+<li><strong style="color:#721c24">🔴 Противопоказано</strong> — временно или постоянно нельзя.</li>
+</ul>
+<h3>Про антитела</h3>
+<p>Если вы не помните, болели ли вы или были ли привиты, сервис вместо вакцинации рекомендует сдать анализ:
       для гепатита В — anti-HBs (HBsAg); для кори/краснухи/паротита — IgG к каждому возбудителю;
       для клещевого энцефалита — IgG к ВКЭ; для ветряной оспы — IgG к VZV. По результатам врач решит,
       нужна ли прививка. Пневмококк — без анализа, по возрасту/риску.</p>
-
-      <h3>Адасель / АДС-М</h3>
-      <p>АДС-М защищает от дифтерии и столбняка, но не от коклюша. Поэтому при беременности рекомендуется именно
+<h3>Адасель / АДС-М</h3>
+<p>АДС-М защищает от дифтерии и столбняка, но не от коклюша. Поэтому при беременности рекомендуется именно
       Адасель (дифтерия, столбняк, коклюш) — однократно на сроке 27–36 недель при каждой беременности.
       Вне беременности — плановая ревакцинация АДС-М каждые 10 лет.</p>
-
-      <h3>Живые вакцины</h3>
-      <p>Живые вакцины (корь, краснуха, паротит, ветряная оспа, БЦЖ) нельзя при беременности и при выраженной
+<h3>Живые вакцины</h3>
+<p>Живые вакцины (корь, краснуха, паротит, ветряная оспа, БЦЖ) нельзя при беременности и при выраженной
       иммуносупрессии. При беременности план ограничен: разрешены Адасель (27–36 нед.) и грипп (2–3 триместр),
       остальное — «по усмотрению врача» или «противопоказано».</p>
-
-      <h3>Спленэктомия</h3>
-      <p>Пациентам с удалённой селезёнкой обязательно показаны: пневмококковая, менингококковая вакцина и вакцина
+<h3>Спленэктомия</h3>
+<p>Пациентам с удалённой селезёнкой обязательно показаны: пневмококковая, менингококковая вакцина и вакцина
       против гемофильной инфекции типа b — из-за высокого риска заражения инкапсулированными бактериями. Программа автоматически
       добавит их в рекомендации.</p>
-
-      <h3>Курение</h3>
-      <p>Курильщикам рекомендуется пневмококковая вакцина — у них повышенный риск инвазивной пневмококковой инфекции.</p>
-    </div>
-  </div>
-
-  <script>
+<h3>Курение</h3>
+<p>Курильщикам рекомендуется пневмококковая вакцина — у них повышенный риск инвазивной пневмококковой инфекции.</p>
+</div>
+</div>
+<script>
     const VACCINE_CALENDAR = {
       meta: {
         version: "1.2",
@@ -1219,6 +1201,4 @@
     updatePregnancyVisibility();
   </script>
 </body>
-
 </html>
-
