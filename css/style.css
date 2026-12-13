@@ -771,6 +771,31 @@ footer .offer-link { font-weight: 800 !important; font-size: 1em !important; col
     border-left-color: var(--callout-blue-border);
 }
 .callout strong { color: inherit; }
+/* ===== МЯГКИЙ CTA ПОД БЛОКАМИ ===== */
+.cta-soft {
+    margin: 30px auto 0;
+    max-width: 640px;
+    padding: 24px 20px;
+    text-align: center;
+    background: var(--card-bg);
+    border: 1px dashed var(--accent-blue);
+    border-radius: 12px;
+}
+.cta-soft p {
+    margin: 0 0 15px 0;
+    font-size: 1.05rem;
+    color: var(--text-primary);
+    font-weight: 500;
+}
+.cta-soft .card-button { margin: 0; }
+.cta-soft-alt {
+    margin: 15px 0 0 0 !important;
+    font-size: 0.9rem !important;
+    font-weight: 400 !important;
+    color: var(--text-secondary) !important;
+}
+.cta-soft-alt a { color: var(--accent-blue); text-decoration: none; font-weight: 500; }
+.cta-soft-alt a:hover { text-decoration: underline; }
 /* ===== ПОИСК ПО МАТЕРИАЛАМ ===== */
 .search-wrap {
   max-width: 640px;
