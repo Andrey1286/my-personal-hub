@@ -989,6 +989,7 @@ footer .offer-link { font-weight: 800 !important; font-size: 1em !important; col
         overflow-wrap: break-word;
     }
     .hero .subtitle { font-size: 0.95rem; line-height: 1.4; }
+        .hero h1 .h1-sub { font-size: 0.8em; }
         .hero .hero-hook { font-size: 0.9rem; margin-bottom: 15px; }
         .hero .photo { display: block; }
         .hero .photo {
