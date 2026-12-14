@@ -1,0 +1,15 @@
+{
+  "name": "Пыстогов Андрей Сергеевич — эндокринолог",
+  "short_name": "Эндокринолог",
+  "icons": [
+    {
+      "src": "apple-touch-icon.png",
+      "sizes": "180x180",
+      "type": "image/png"
+    }
+  ],
+  "theme_color": "#3182CE",
+  "background_color": "#F7FAFC",
+  "display": "standalone",
+  "start_url": "/"
+}
