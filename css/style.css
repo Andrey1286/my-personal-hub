@@ -115,7 +115,7 @@ body::before {
 }
 
 .hero {
-    background-color: var(--hero-bg);
+        background: linear-gradient(120deg, #e8f0fe 0%, #f3eefc 35%, #fdf6f0 70%, #fce8d5 100%);
     padding: 60px 20px;
     width: 100%;
     max-width: 100%;
@@ -125,7 +125,9 @@ body::before {
     box-shadow: none;
     transition: background-color 0.3s ease;
 }
-
+[data-theme="dark"] .hero {
+    background: var(--hero-bg);
+}
 .hero-inner {
     max-width: 1000px;
     margin: 0 auto;
@@ -157,12 +159,15 @@ body::before {
   justify-content: center;
   gap: 8px;
   padding: 12px 20px;
-  background: var(--card-bg);
+    background: linear-gradient(90deg, #f7ede0 0%, #fdf4e8 50%, #f5e8d8 100%);
   border-bottom: 1px solid var(--border-color);
   position: sticky;
   top: 0;
   z-index: 100;
   flex-wrap: wrap;
+}
+[data-theme="dark"] .menu {
+    background: var(--card-bg);
 }
 .menu-burger {
   display: none;
@@ -311,6 +316,11 @@ body::before {
     flex-direction: column;
     align-items: flex-start;
     position: relative;
+}
+[data-theme="dark"] .card {
+    background-color: var(--card-bg);
+    backdrop-filter: none;
+    -webkit-backdrop-filter: none;
 }
 .card:hover { transform: translateY(-5px); box-shadow: 0 12px 24px rgba(49, 130, 206, 0.12); border-color: var(--accent-blue); }
 .card-icon { font-size: 2rem; margin-bottom: 15px; }
