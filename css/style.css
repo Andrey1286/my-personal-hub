@@ -115,7 +115,7 @@ body::before {
 }
 
 .hero {
-        background: linear-gradient(120deg, #e8f0fe 0%, #f3eefc 35%, #fdf6f0 70%, #fce8d5 100%);
+                background: linear-gradient(120deg, #e6eff8 0%, #f1f5fa 35%, #fdf8f3 70%, #fce8d5 100%);
     padding: 60px 20px;
     width: 100%;
     max-width: 100%;
