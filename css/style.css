@@ -1260,3 +1260,29 @@ footer .offer-link { font-weight: 800 !important; font-size: 1em !important; col
     box-shadow: none !important;
 }
 .section-divider { display: none !important; }
+/* ===== СЕЗОННЫЕ ФОНЫ (светлая тема) ===== */
+/* По умолчанию (сезон 1, янв–март и окт–дек) — текущий градиент */
+html[data-season="1"] body::before,
+html[data-season="1"] .hero {
+    background: linear-gradient(120deg, #e6eff8 0%, #f1f5fa 35%, #fdf8f3 70%, #fce8d5 100%);
+}
+
+/* Сезон 2 (апр–июнь) — кораллово-бирюзовый, бледный */
+html[data-season="2"] body::before,
+html[data-season="2"] .hero {
+    background: linear-gradient(135deg, #f6ded8 0%, #f3e6e0 30%, #e8eef0 60%, #d3e8e6 100%);
+}
+
+/* Сезон 3 (июль–сентябрь) — фиолетово-персиковый, бледный */
+html[data-season="3"] body::before,
+html[data-season="3"] .hero {
+    background: linear-gradient(120deg, #e4e2f2 0%, #efe6ee 40%, #f8e6dc 75%, #f6d9d0 100%);
+}
+
+/* Тёмная тема — сезонные градиенты отключены, фон как раньше */
+[data-theme="dark"] body::before {
+    display: none;
+}
+[data-theme="dark"] .hero {
+    background: var(--hero-bg);
+}
