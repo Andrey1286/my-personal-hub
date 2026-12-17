@@ -1270,13 +1270,13 @@ html[data-season="1"] .hero {
 /* Сезон 2 (апр–июнь) — кораллово-бирюзовый, бледный */
 html[data-season="2"] body::before,
 html[data-season="2"] .hero {
-    background: linear-gradient(135deg, #f6ded8 0%, #f3e6e0 30%, #e8eef0 60%, #d3e8e6 100%);
+    background: linear-gradient(135deg, #fbf1ee 0%, #f9f3f0 35%, #f3f7f8 65%, #eaf5f3 100%);
 }
 
 /* Сезон 3 (июль–сентябрь) — фиолетово-персиковый, бледный */
 html[data-season="3"] body::before,
 html[data-season="3"] .hero {
-    background: linear-gradient(120deg, #e4e2f2 0%, #efe6ee 40%, #f8e6dc 75%, #f6d9d0 100%);
+    background: linear-gradient(120deg, #f1f0fa 0%, #f7f2f7 40%, #fcf4ef 75%, #faece6 100%);
 }
 
 /* Тёмная тема — сезонные градиенты отключены, фон как раньше */
