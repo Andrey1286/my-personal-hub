@@ -1259,3 +1259,4 @@ footer .offer-link { font-weight: 800 !important; font-size: 1em !important; col
     border: none !important;
     box-shadow: none !important;
 }
+.section-divider { display: none !important; }
