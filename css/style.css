@@ -1248,3 +1248,13 @@ footer .offer-link { font-weight: 800 !important; font-size: 1em !important; col
         color: var(--text-primary) !important;
     }
 }
+/* ===== ПРОЗРАЧНЫЕ БЛОКИ (эксперимент; для отката — удалить этот блок целиком) ===== */
+.about-text,
+.calculator-box,
+.warning-box,
+.telemost-block,
+.cta-soft {
+    background: transparent !important;
+    border: none !important;
+    box-shadow: none !important;
+}
