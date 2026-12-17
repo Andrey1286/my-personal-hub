@@ -1253,7 +1253,8 @@ footer .offer-link { font-weight: 800 !important; font-size: 1em !important; col
 .calculator-box,
 .warning-box,
 .telemost-block,
-.cta-soft {
+.cta-soft,
+.section-divider {
     background: transparent !important;
     border: none !important;
     box-shadow: none !important;
