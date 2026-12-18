@@ -1238,7 +1238,7 @@ footer .offer-link { font-weight: 800 !important; font-size: 1em !important; col
     html[data-theme="dark"] .theme-toggle .icon-sun { display: none !important; }
     html[data-theme="dark"] .theme-toggle .icon-moon { display: block !important; }
 
-    /* Текст */
+        /* Текст */
     .theme-toggle .theme-label {
         display: inline-block !important;
         flex: 0 1 auto !important;
@@ -1246,6 +1246,21 @@ footer .offer-link { font-weight: 800 !important; font-size: 1em !important; col
         font-weight: 500 !important;
         white-space: nowrap !important;
         color: var(--text-primary) !important;
+    }
+
+    .menu-theme-toggle {
+        width: 42px !important;
+        max-width: 42px !important;
+        height: 42px !important;
+        min-height: 42px !important;
+        max-height: 42px !important;
+        margin: 0 0 0 8px !important;
+        border-radius: 50% !important;
+        padding: 0 !important;
+        order: 2 !important;
+    }
+    .menu-theme-toggle .theme-label {
+        display: none !important;
     }
 }
 /* ===== ПРОЗРАЧНЫЕ БЛОКИ (эксперимент; для отката — удалить этот блок целиком) ===== */
