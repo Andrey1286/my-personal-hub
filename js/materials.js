@@ -40,8 +40,11 @@
         });
     }
 
-    function render() {
+        function render() {
         if (!container) return;
+
+        var loading = document.getElementById('materials-loading');
+        if (loading) loading.style.display = 'none';
 
         var filtered = getFiltered();
 
@@ -114,8 +117,10 @@
                 if (item && item.link) searchIndex[item.link] = item.keywords || [];
             });
             render();
-        }).catch(function (err) {
+                }).catch(function (err) {
             console.error('Ошибка загрузки материалов:', err);
+            var loading = document.getElementById('materials-loading');
+            if (loading) loading.style.display = 'none';
             if (container) {
                 container.innerHTML =
                     '<p style="text-align:center;color:var(--text-secondary);">Не удалось загрузить материалы. Пожалуйста, обновите страницу.</p>';
