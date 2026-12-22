@@ -680,7 +680,12 @@ function startHint(mode) {
 
 withFoodBtn.addEventListener("click", () => startHint("food"));
 emptyStomachBtn.addEventListener("click", () => startHint("empty"));
-clearBtn.addEventListener("click", () => { selected.clear(); renderAll(); });
+clearBtn.addEventListener("click", () => {
+    selected.clear();
+    if (hintTimer) clearTimeout(hintTimer);
+    hintMode = null;
+    renderAll();
+});
 printBtn.addEventListener("click", () => {
     const now = new Date();
     const dateStr = now.toLocaleDateString("ru-RU", { day: "2-digit", month: "long", year: "numeric" });
