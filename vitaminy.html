@@ -257,7 +257,7 @@ const DEFAULT_RULE = { status: "none", verdict: "Значимых взаимод
 const STATUS_LABEL = { proven: "Доказанное взаимодействие", hypo: "Механистическая гипотеза (не доказано клинически)", none: "Значимых взаимодействий не описано" };
 const FOOD_BADGE = { required: { label: "с едой (жиры)", cls: "vit-badge-food" }, food: { label: "с едой", cls: "vit-badge-food" }, empty: { label: "натощак", cls: "vit-badge-empty" }, any: { label: "в любое время", cls: "vit-badge-any" } };
 
-const selected = new Set(["d3", "k2", "ca", "mg"]);
+const selected = new Set();
 let intakeMode = "withFood";
 
 const chipsEl = document.getElementById("chips");
