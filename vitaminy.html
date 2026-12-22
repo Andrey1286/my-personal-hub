@@ -708,8 +708,9 @@ function startHint(mode) {
         renderChips();
         return;
     }
+    selected.clear();
     hintMode = mode;
-    renderChips();
+    renderAll();
     hintTimer = setTimeout(() => {
         hintMode = null;
         renderChips();
