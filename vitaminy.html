@@ -509,7 +509,11 @@ const printMeta = document.getElementById("printMeta");
 
 function itemName(id) { const it = ITEMS.find(x => x.id === id); return it ? it.name : id; }
 function itemFood(id) { const it = ITEMS.find(x => x.id === id); return it ? it.food : "any"; }
-function getRule(a, b) { if (a === b) return null; const key = [a, b].sort().join("|"); return RULES[key] || DEFAULT_RULE; }
+function getRule(a, b) {
+    if (a === b) return null;
+    const key = [a, b].sort().join("|");
+    return RULES[key] || RULES[a + "|" + b] || RULES[b + "|" + a] || DEFAULT_RULE;
+}
 
 function renderChips() {
     chipsEl.innerHTML = "";
