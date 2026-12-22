@@ -670,12 +670,17 @@ function renderAll() {
 
 function startHint(mode) {
     if (hintTimer) clearTimeout(hintTimer);
+    if (hintMode === mode) {
+        hintMode = null;
+        renderChips();
+        return;
+    }
     hintMode = mode;
     renderChips();
     hintTimer = setTimeout(() => {
         hintMode = null;
         renderChips();
-    }, 20000);
+    }, 10000);
 }
 
 withFoodBtn.addEventListener("click", () => startHint("food"));
