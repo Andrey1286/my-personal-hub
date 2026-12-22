@@ -25,6 +25,7 @@
 .vit-chip { padding: 8px 14px; border: 1px solid var(--border-color); border-radius: 999px; background: var(--card-bg); color: var(--text-primary); font-size: 0.88rem; cursor: pointer; user-select: none; transition: all 0.15s; }
 .vit-chip:hover { border-color: var(--accent-blue); }
 .vit-chip.active { background: var(--accent-blue); color: #fff; border-color: var(--accent-blue); }
+    .vit-chip.hint-active { background: rgba(46, 125, 50, 0.25); color: var(--text-primary); border-color: transparent; }
 .vit-controls { display: flex; flex-wrap: wrap; gap: 14px; align-items: center; margin-bottom: 18px; padding: 12px 16px; background: var(--hero-bg); border-radius: 12px; }
 .vit-toggle-group { display: flex; gap: 8px; align-items: center; font-size: 0.88rem; }
 .vit-toggle-group label { font-weight: 600; color: var(--text-secondary); }
@@ -500,7 +501,8 @@ const STATUS_LABEL = { proven: "Доказанное взаимодействи�
 const FOOD_BADGE = { required: { label: "с едой (жиры)", cls: "vit-badge-food" }, food: { label: "с едой", cls: "vit-badge-food" }, empty: { label: "натощак", cls: "vit-badge-empty" }, any: { label: "в любое время", cls: "vit-badge-any" } };
 
 const selected = new Set();
-let intakeMode = "withFood";
+let hintMode = null;
+let hintTimer = null;
 
 const chipsEl = document.getElementById("chips");
 const outputEl = document.getElementById("output");
@@ -522,7 +524,11 @@ function renderChips() {
     chipsEl.innerHTML = "";
     ITEMS.forEach(item => {
         const chip = document.createElement("div");
-        chip.className = "vit-chip" + (selected.has(item.id) ? " active" : "");
+        let cls = "vit-chip";
+        if (selected.has(item.id)) cls += " active";
+        if (hintMode === "food" && (item.food === "food" || item.food === "required")) cls += " hint-active";
+        if (hintMode === "empty" && item.food === "empty") cls += " hint-active";
+        chip.className = cls;
         chip.textContent = item.name;
         chip.addEventListener("click", () => {
             if (selected.has(item.id)) selected.delete(item.id);
@@ -666,13 +672,18 @@ function renderAll() {
     outputEl.appendChild(renderNote());
 }
 
-function updateToggleUI() {
-    withFoodBtn.classList.toggle("active", intakeMode === "withFood");
-    emptyStomachBtn.classList.toggle("active", intakeMode === "emptyStomach");
+function startHint(mode) {
+    if (hintTimer) clearTimeout(hintTimer);
+    hintMode = mode;
+    renderChips();
+    hintTimer = setTimeout(() => {
+        hintMode = null;
+        renderChips();
+    }, 20000);
 }
 
-withFoodBtn.addEventListener("click", () => { intakeMode = "withFood"; updateToggleUI(); renderAll(); });
-emptyStomachBtn.addEventListener("click", () => { intakeMode = "emptyStomach"; updateToggleUI(); renderAll(); });
+withFoodBtn.addEventListener("click", () => startHint("food"));
+emptyStomachBtn.addEventListener("click", () => startHint("empty"));
 clearBtn.addEventListener("click", () => { selected.clear(); renderAll(); });
 printBtn.addEventListener("click", () => {
     const now = new Date();
@@ -681,7 +692,6 @@ printBtn.addEventListener("click", () => {
     window.print();
 });
 
-updateToggleUI();
 renderAll();
 </script>
 </body>
