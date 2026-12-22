@@ -1,0 +1,443 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Взаимодействия витаминов и микроэлементов | Пыстогов А. С.</title>
+<meta name="description" content="Интерактивный инструмент: выберите добавки и узнайте, какие сочетания доказаны, какие являются гипотезами, а какие нейтральны. На основе NIH Office of Dietary Supplements и PubMed.">
+<link rel="icon" href="favicon.ico?v=3" type="image/x-icon">
+<link rel="stylesheet" href="css/style.css?v=61">
+<link rel="stylesheet" href="css/article.css?v=1">
+<script>
+(function() {
+    try {
+        var savedTheme = localStorage.getItem("theme") || "light";
+        document.documentElement.setAttribute("data-theme", savedTheme);
+    } catch(e) {}
+})();
+</script>
+<style>
+/* ===== СПЕЦИФИЧНЫЕ СТИЛИ ВИДЖЕТА (с префиксом vit-) ===== */
+.vit-widget { background: var(--card-bg); border: 1px solid var(--border-color); border-radius: 16px; padding: 28px; box-shadow: 0 8px 24px rgba(0,0,0,0.04); }
+.vit-widget h1 { font-size: 1.4rem; margin: 0 0 8px; color: var(--accent-blue); }
+.vit-subtitle { color: var(--text-secondary); font-size: 0.92rem; margin-bottom: 18px; line-height: 1.45; }
+.vit-chips { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 16px; }
+.vit-chip { padding: 8px 14px; border: 1px solid var(--border-color); border-radius: 999px; background: var(--card-bg); color: var(--text-primary); font-size: 0.88rem; cursor: pointer; user-select: none; transition: all 0.15s; }
+.vit-chip:hover { border-color: var(--accent-blue); }
+.vit-chip.active { background: var(--accent-blue); color: #fff; border-color: var(--accent-blue); }
+.vit-controls { display: flex; flex-wrap: wrap; gap: 14px; align-items: center; margin-bottom: 18px; padding: 12px 16px; background: var(--hero-bg); border-radius: 12px; }
+.vit-toggle-group { display: flex; gap: 8px; align-items: center; font-size: 0.88rem; }
+.vit-toggle-group label { font-weight: 600; color: var(--text-secondary); }
+.vit-toggle-btn { padding: 6px 12px; border-radius: 8px; border: 1px solid var(--border-color); background: var(--card-bg); cursor: pointer; font-size: 0.82rem; color: var(--text-primary); }
+.vit-toggle-btn.active { background: var(--accent-blue); color: #fff; border-color: var(--accent-blue); }
+.vit-btn-primary { padding: 10px 16px; border-radius: 10px; border: 1px solid var(--accent-blue); background: var(--accent-blue); color: #fff; font-size: 0.88rem; cursor: pointer; }
+.vit-btn-ghost { padding: 10px 16px; border-radius: 10px; border: 1px solid var(--border-color); background: var(--card-bg); color: var(--text-primary); font-size: 0.88rem; cursor: pointer; }
+.vit-section-title { font-size: 1rem; font-weight: 700; margin: 22px 0 10px; color: var(--text-primary); }
+.vit-legend { display: flex; flex-wrap: wrap; gap: 14px; font-size: 0.8rem; color: var(--text-secondary); margin-bottom: 14px; }
+.vit-legend span { display: inline-flex; align-items: center; gap: 6px; }
+.vit-dot { width: 10px; height: 10px; border-radius: 50%; display: inline-block; }
+.vit-dot.proven { background: var(--callout-border); }
+.vit-dot.hypo { background: #b26a00; }
+.vit-dot.none { background: var(--muted); }
+.vit-drug-note { margin-top: 4px; padding: 12px 14px; border-radius: 10px; background: var(--warning-bg); border-left: 4px solid var(--warning-text); font-size: 0.84rem; line-height: 1.55; color: var(--warning-text); }
+.vit-drug-note ul { margin: 6px 0 0; padding-left: 18px; }
+.vit-drug-note li { margin-bottom: 4px; }
+.vit-details { margin-top: 8px; display: flex; flex-direction: column; gap: 10px; }
+.vit-detail-card { padding: 14px 16px; border-radius: 10px; border-left: 5px solid var(--muted); background: var(--bg-color); }
+.vit-detail-card.proven { border-left-color: var(--callout-border); background: var(--callout-bg); }
+.vit-detail-card.hypo { border-left-color: #b26a00; background: var(--warning-bg); }
+.vit-detail-card .pair { font-weight: 700; margin-bottom: 4px; font-size: 0.95rem; color: var(--text-primary); }
+.vit-detail-card .status-label { font-size: 0.75rem; font-weight: 600; text-transform: uppercase; letter-spacing: 0.03em; margin-bottom: 6px; }
+.vit-detail-card.proven .status-label { color: var(--callout-border); }
+.vit-detail-card.hypo .status-label { color: #b26a00; }
+.vit-detail-card.none .status-label { color: var(--muted); }
+.vit-detail-card .why { font-size: 0.88rem; line-height: 1.5; margin: 0 0 8px; color: var(--text-secondary); }
+.vit-detail-card .source { font-size: 0.78rem; color: var(--muted); }
+.vit-schedule { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; margin-top: 8px; }
+@media (max-width: 640px) { .vit-schedule { grid-template-columns: 1fr; } }
+.vit-slot { border: 1px solid var(--border-color); border-radius: 12px; padding: 14px; background: var(--card-bg); }
+.vit-slot h3 { margin: 0 0 8px; font-size: 0.9rem; color: var(--accent-blue); }
+.vit-slot ul { margin: 0; padding-left: 18px; font-size: 0.86rem; line-height: 1.7; color: var(--text-secondary); }
+.vit-slot .badge { display: inline-block; font-size: 0.68rem; padding: 2px 6px; border-radius: 6px; margin-left: 6px; vertical-align: middle; }
+.vit-badge-food { background: #fff4e2; color: #b26a00; }
+.vit-badge-empty { background: #eaf6ec; color: var(--callout-border); }
+.vit-badge-any { background: #eef2f7; color: var(--muted); }
+.vit-note-box { margin-top: 14px; padding: 12px 14px; border-radius: 10px; background: var(--callout-blue-bg); border-left: 4px solid var(--callout-blue-border); font-size: 0.84rem; line-height: 1.5; color: var(--text-secondary); }
+.vit-empty-note { color: var(--text-secondary); font-size: 0.9rem; font-style: italic; }
+.vit-disclaimer { margin-top: 24px; font-size: 0.78rem; color: var(--muted); line-height: 1.45; border-top: 1px dashed var(--border-color); padding-top: 16px; }
+.vit-print-header { display: none; }
+@media print {
+    body { background: #fff; padding: 0; display: block; }
+    .vit-widget { box-shadow: none; border: none; padding: 0; max-width: 100%; }
+    .no-print { display: none !important; }
+    .vit-print-header { display: block; margin-bottom: 16px; }
+    .vit-print-header h1 { font-size: 1.2rem; }
+    .vit-print-header .meta { font-size: 0.82rem; color: #555; }
+    .vit-schedule { grid-template-columns: repeat(3, 1fr); }
+    .vit-slot, .vit-detail-card { page-break-inside: avoid; }
+}
+</style>
+</head>
+<body>
+
+<div id="progress-bar"></div>
+
+<header class="hero fade-in" style="padding: 30px 20px;">
+    <div class="hero-inner" style="flex-direction: column; align-items: flex-start; gap: 15px;">
+        <a href="index.html" class="vit-back" style="display:inline-block; color:var(--accent-blue); text-decoration:none; font-weight:500; font-size:0.95rem; margin-bottom:15px;">← На главную страницу</a>
+        <h1 style="margin: 0;">🧪 Взаимодействия витаминов и микроэлементов</h1>
+        <p class="vit-subtitle">Интерактивный инструмент на основе данных NIH Office of Dietary Supplements и PubMed</p>
+        <button class="theme-toggle" id="themeToggle" aria-label="Переключить тему" title="Переключить тему">
+            <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <circle cx="12" cy="12" r="5"></circle>
+                <line x1="12" y1="1" x2="12" y2="3"></line>
+                <line x1="12" y1="21" x2="12" y2="23"></line>
+                <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line>
+                <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line>
+                <line x1="1" y1="12" x2="3" y2="12"></line>
+                <line x1="21" y1="12" x2="23" y2="12"></line>
+                <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line>
+                <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line>
+            </svg>
+            <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+                <circle cx="18" cy="5" r="1.5" fill="currentColor" stroke="none"></circle>
+            </svg>
+        </button>
+    </div>
+</header>
+
+<main class="materials fade-in" style="max-width: 900px; margin: 40px auto; padding: 0 20px;">
+
+<div class="vit-widget">
+  <div class="vit-print-header">
+    <h1>Памятка: взаимодействия добавок (образовательный материал)</h1>
+    <div class="meta" id="printMeta"></div>
+  </div>
+
+  <p class="vit-subtitle no-print">
+    Образовательный инструмент на основе данных NIH Office of Dietary Supplements и PubMed.
+    Не является рекомендацией по приёму добавок. Статусы отражают уровень доказательности:
+    доказанное взаимодействие, механистическая гипотеза или отсутствие описанных взаимодействий.
+  </p>
+
+  <div class="vit-chips no-print" id="chips"></div>
+
+  <div class="vit-controls no-print">
+    <div class="vit-toggle-group">
+      <label>Приём:</label>
+      <button type="button" class="vit-toggle-btn" id="withFoodBtn">С едой</button>
+      <button type="button" class="vit-toggle-btn" id="emptyStomachBtn">Натощак</button>
+    </div>
+    <button type="button" class="vit-btn-ghost" id="clearBtn">Очистить</button>
+    <button type="button" class="vit-btn-primary" id="printBtn">Скачать памятку (PDF)</button>
+  </div>
+
+  <div class="vit-legend no-print">
+    <span><span class="vit-dot proven"></span> Доказанное взаимодействие (NIH ODS / PubMed)</span>
+    <span><span class="vit-dot hypo"></span> Механистическая гипотеза (клинически не доказано)</span>
+    <span><span class="vit-dot none"></span> Значимых взаимодействий не описано</span>
+  </div>
+
+  <div class="vit-drug-note">
+    <strong>Лекарственные взаимодействия (это лекарства, а не добавки):</strong>
+    <ul>
+      <li><strong>Витамин K и K2</strong> могут снижать эффективность варфарина и других антикоагулянтов, антагонистов витамина K (NIH ODS Vitamin K Fact Sheet).</li>
+      <li><strong>Витамин E</strong> в высоких дозах повышает риск кровотечений на фоне антикоагулянтов и антиагрегантов; описано взаимодействие с симвастатином и ниацином (NIH ODS Vitamin E Fact Sheet).</li>
+      <li><strong>Омега-3</strong> в высоких дозах может повышать риск кровотечений на фоне антикоагулянтов и антиагрегантов (NIH ODS Omega-3 Fact Sheet).</li>
+      <li><strong>CoQ10</strong> может снижать эффективность варфарина; при совместном приёме нужен контроль МНО (NIH ODS CoQ10 Fact Sheet).</li>
+    </ul>
+  </div>
+
+  <div id="output"></div>
+
+  <div class="vit-disclaimer">
+    Материал носит образовательный характер. Он не заменяет консультацию врача и не является
+    рекомендацией принимать или не принимать какие-либо добавки. Решения о приёме добавок
+    принимаются только после консультации со специалистом. Источники: NIH Office of Dietary Supplements,
+    PubMed. Ссылки на конкретные источники указаны в карточках взаимодействий.
+  </div>
+</div>
+
+</main>
+
+<footer>
+    <p class="disclaimer">
+        Информация на странице носит ознакомительный характер и не заменяет очную консультацию врача.
+        Постановка диагноза и назначение лечения возможны только при личном приёме.
+        В экстренных случаях обращайтесь в скорую медицинскую помощь.
+    </p>
+</footer>
+
+<div class="messenger-buttons">
+    <a href="https://t.me/+79398854899" target="_blank" class="messenger-btn telegram" data-tooltip="Telegram" aria-label="Написать в Telegram">
+        <svg viewBox="0 0 24 24"><path d="M11.944 0A12 12 0 0 0 0 12a12 12 0 0 0 12 12 12 12 0 0 0 12-12A12 12 0 0 0 12 0a12 12 0 0 0-.056 0zm4.962 7.224c.1-.002.321.023.465.14a.506.506 0 0 1 .171.325c.016.093.036.306.02.472-.18 1.898-.962 6.502-1.36 8.627-.168.9-.499 1.201-.82 1.23-.696.065-1.225-.46-1.9-.902-1.056-.693-1.653-1.124-2.678-1.8-1.185-.78-.417-1.21.258-1.91.177-.184 3.247-2.977 3.307-3.23.007-.032.014-.15-.056-.212s-.174-.041-.249-.024c-.106.024-1.793 1.14-5.061 3.345-.48.33-.913.49-1.302.48-.428-.008-1.252-.241-1.865-.44-.752-.245-1.349-.374-1.297-.789.027-.216.325-.437.893-.663 3.498-1.524 5.83-2.529 6.998-3.014 3.332-1.386 4.025-1.627 4.476-1.635z"/></svg>
+    </a>
+    <a href="https://max.ru/u/f9LHodD0cOIwd5iSD2n_pCuLBZJlBy1OhJFJv6uYXerlUNM49s83I0X_vfY" target="_blank" class="messenger-btn max" data-tooltip="Max" aria-label="Написать в Max">
+        <svg viewBox="0 0 24 24"><path d="M20 2H4c-1.1 0-2 .9-2 2v18l4-4h14c1.1 0 2-.9 2-2V4c0-1.1-.9-2-2-2z"/></svg>
+    </a>
+    <a href="https://vk.com/apystogov" target="_blank" class="messenger-btn vk" data-tooltip="ВКонтакте" aria-label="Написать ВКонтакте">
+        <svg viewBox="0 0 24 24"><path d="M12.785 16.241s.288-.032.435-.194c.136-.148.132-.427.132-.427s-.019-1.304.587-1.496c.598-.189 1.367 1.259 2.182 1.815.617.42 1.085.328 1.085.328l2.177-.03s1.14-.07.599-.964c-.044-.073-.314-.661-1.617-1.869-1.364-1.263-1.181-1.059.462-3.246.999-1.33 1.398-2.146 1.273-2.494-.12-.331-.856-.244-.856-.244l-2.45.015s-.182-.025-.316.056c-.132.079-.217.263-.217.263s-.39 1.037-.91 1.92c-1.096 1.86-1.534 1.96-1.713 1.842-.44-.286-.33-1.147-.33-1.758 0-1.908.29-2.704-.564-2.91-.284-.068-.492-.113-1.215-.12-.928-.009-1.713.003-2.156.221-.295.145-.523.469-.385.487.171.023.559.105.765.385.265.362.256 1.177.256 1.177s.152 2.247-.355 2.522c-.348.189-.826-.197-1.847-1.965-.523-.906-.918-1.908-.918-1.908s-.076-.187-.212-.288c-.165-.122-.396-.161-.396-.161l-2.327.015s-.35.01-.478.162c-.114.135-.009.413-.009.413s1.817 4.244 3.874 6.383c1.887 1.963 4.028 1.834 4.028 1.834h.971z"/></svg>
+    </a>
+</div>
+
+<button id="backToTop" title="Наверх">↑</button>
+
+<script>
+const themeToggle = document.getElementById("themeToggle");
+const html = document.documentElement;
+themeToggle.addEventListener("click", function() {
+    const next = html.getAttribute("data-theme") === "dark" ? "light" : "dark";
+    html.setAttribute("data-theme", next);
+    try { localStorage.setItem('theme', next); } catch(e) {}
+});
+
+const backToTopButton = document.getElementById("backToTop");
+const progressBar = document.getElementById("progress-bar");
+window.onscroll = function() {
+    let winScroll = document.body.scrollTop || document.documentElement.scrollTop;
+    let height = document.documentElement.scrollHeight - document.documentElement.clientHeight;
+    let scrolled = (winScroll / height) * 100;
+    progressBar.style.width = scrolled + "%";
+    if (winScroll > 300) backToTopButton.classList.add("show");
+    else backToTopButton.classList.remove("show");
+};
+backToTopButton.addEventListener("click", function() {
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+});
+
+const ITEMS = [
+    { id: "d3", name: "Витамин D3", food: "required" },
+    { id: "k2", name: "Витамин K2", food: "required" },
+    { id: "ca", name: "Кальций", food: "food" },
+    { id: "mg", name: "Магний", food: "any" },
+    { id: "fe", name: "Железо", food: "empty" },
+    { id: "zn", name: "Цинк", food: "food" },
+    { id: "cu", name: "Медь", food: "any" },
+    { id: "b12", name: "Витамин B12", food: "any" },
+    { id: "folate", name: "Фолат (B9)", food: "any" },
+    { id: "c", name: "Витамин C", food: "any" },
+    { id: "e", name: "Витамин E", food: "required" },
+    { id: "a", name: "Витамин A", food: "required" },
+    { id: "omega3", name: "Омега-3", food: "required" },
+    { id: "iodine", name: "Йод", food: "any" },
+    { id: "selenium", name: "Селен", food: "any" },
+    { id: "coq10", name: "CoQ10", food: "required" }
+];
+
+const RULES = {
+    "fe|c": { status: "proven", verdict: "Витамин C усиливает всасывание железа", why: "Аскорбиновая кислота (витамин C) усиливает биодоступность негемового железа. Железо лучше принимать утром натощак; кальций, чай и кофе снижают всасывание.", source: "NIH ODS Iron Fact Sheet (Consumer / Health Professional)" },
+    "fe|ca": { status: "proven", verdict: "Кальций снижает всасывание железа: рекомендуется разделять приём", why: "Кальций может снижать биодоступность как гемового, так и негемового железа. NIH ODS прямо указывает: эксперты рекомендуют принимать добавки кальция и железа в разное время.", source: "NIH ODS Iron Fact Sheet; PubMed PMID: 8490006 (Hallberg et al., 1993)" },
+    "zn|cu": { status: "proven", verdict: "Высокие дозы цинка могут нарушать баланс меди", why: "NIH ODS указывает: высокие дозы цинка могут мешать всасыванию меди и приводить к её дефициту. Это хорошо документированная конкуренция.", source: "NIH ODS Copper Fact Sheet (Consumer)" },
+    "e|k2": { status: "proven", verdict: "Высокие дозы витамина E антагонизируют витамин K", why: "NIH ODS указывает: высокие дозы витамина E ингибируют агрегацию тромбоцитов и антагонизируют витамин-K-зависимые факторы свёртывания, что может повышать риск кровотечений. Планировщик поэтому разводит витамин E и K2 по разным приёмам.", source: "NIH ODS Vitamin E Fact Sheet (Health Professional)" },
+    "iodine|selenium": { status: "proven", verdict: "Дефицит селена может усугублять дефицит йода", why: "NIH ODS отмечает: дефицит селена может ухудшать дефицит йода, повышая риск заболеваний щитовидной железы. Это не означает, что добавки селена и йода нужно принимать вместе; речь идёт о взаимосвязи дефицитов.", source: "NIH ODS Selenium Fact Sheet (Health Professional)" },
+    "folate|b12": { status: "proven", verdict: "Высокие дозы фолата могут маскировать дефицит B12", why: "NIH ODS предупреждает: большие дозы фолата могут скрывать дефицит витамина B12, корректируя анемию, но не предотвращая повреждение нервной системы.", source: "NIH ODS Folate Fact Sheet (Consumer)" },
+    "d3|k2": { status: "hypo", verdict: "Механистическая гипотеза: D3 + K2", why: "Предполагается, что K2 направляет кальций в костную ткань. Однако NIH ODS по витамину K указывает: роль различных форм витамина K в кальцификации сосудов и риске ИБС неясна; клинические испытания не дали оснований для клинических рекомендаций. Это не доказанная комбинация.", source: "NIH ODS Vitamin K Fact Sheet (Health Professional)" },
+    "d3|mg": { status: "hypo", verdict: "Механистическая связь: магний и витамин D", why: "Магний участвует в биохимических путях, связанных с метаболизмом витамина D. В РКИ магний по-разному влиял на уровень метаболитов витамина D в зависимости от исходного статуса; однозначного прироста 25(OH)D при нормальном статусе показано не было.", source: "van Ballegooijen et al., Am J Clin Nutr 2020 (PMC6693398); Uwitonze & Razzaque, J Am Board Fam Med 2018" },
+    "c|e": { status: "hypo", verdict: "Гипотеза in vitro: витамин C и E", why: "В лабораторных условиях витамин C регенерирует окисленный витамин E. Однако исследование in vivo на морских свинках показало, что этот sparing action имеет пренебрежимо малое значение у животных без окислительного стресса. Клиническое значение у людей не доказано.", source: "PubMed PMID: 2345493 (Burton et al., 1990)" },
+    "fe|zn": { status: "hypo", verdict: "Железо может снижать всасывание цинка", why: "PubMed-обзор подтверждает: железо действительно может уменьшать абсорбцию цинка. Клиническое значение при обычных дозах не установлено.", source: "PubMed PMID: 15173386 (Kordas & Stoltzfus, 2004, review)" },
+    "a|d3": { status: "hypo", verdict: "Жирорастворимые витамины A и D", why: "Оба жирорастворимы и могут накапливаться. Высокие дозы требуют контроля, но конкретное клинически значимое взаимодействие A и D не описано как доказанное.", source: "NIH ODS Vitamin A Fact Sheet; NIH ODS Vitamin D Fact Sheet" },
+    "a|e": { status: "hypo", verdict: "Витамины A и E: направление эффекта противоречиво", why: "NIH ODS не описывает взаимодействия добавок A и E. Экспериментальные данные противоречивы. Клинически значимый эффект при обычных дозах не установлен.", source: "NIH ODS Vitamin E Fact Sheet; NIH ODS Vitamin A Fact Sheet" },
+    "d3|ca": { status: "none", verdict: "Значимых взаимодействий добавок не описано", why: "Витамин D физиологически улучшает всасывание кальция, но это не означает, что добавки D и кальция нужно принимать вместе как синергию. NIH ODS не описывает прямого взаимодействия добавок D и кальция как клинически значимого.", source: "NIH ODS Vitamin D Fact Sheet; NIH ODS Calcium Fact Sheet" },
+    "k2|ca": { status: "none", verdict: "Значимых взаимодействий добавок не описано", why: "K2 участвует в метаболизме кальция, но клиническое взаимодействие добавок K2 и кальция не описано как значимое.", source: "NIH ODS Vitamin K Fact Sheet; NIH ODS Calcium Fact Sheet" },
+    "mg|ca": { status: "none", verdict: "Конкуренция не подтверждена", why: "Исследование на изолированных петлях Генле кролика не нашло интерактивного процесса между кальцием и магнием. Оно относится к почечному транспорту, а не к кишечному всасыванию добавок. NIH ODS не включает магний в список взаимодействий кальция.", source: "PubMed PMID: 7076846 (Shareghi & Agus, 1982)" },
+    "fe|mg": { status: "none", verdict: "Значимых взаимодействий не описано", why: "NIH ODS не описывает клинически значимого взаимодействия железа и магния.", source: "NIH ODS Iron Fact Sheet; NIH ODS Magnesium Fact Sheet" },
+    "fe|cu": { status: "none", verdict: "Значимых взаимодействий не описано", why: "NIH ODS не описывает прямого клинически значимого взаимодействия железа и меди при обычных дозах.", source: "NIH ODS Iron Fact Sheet; PubMed PMID: 26294671 (Shawki et al., 2015)" },
+    "fe|b12": { status: "none", verdict: "Значимых взаимодействий не описано", why: "NIH ODS не описывает взаимодействия железа и B12.", source: "NIH ODS Iron Fact Sheet; NIH ODS Vitamin B12 Fact Sheet" },
+    "ca|c": { status: "none", verdict: "Значимых взаимодействий не описано", why: "NIH ODS не описывает взаимодействия кальция и витамина C.", source: "NIH ODS Calcium Fact Sheet; NIH ODS Vitamin C Fact Sheet" },
+    "zn|selenium": { status: "none", verdict: "Конкуренция не подтверждается доказательствами", why: "NIH ODS не описывает клинически значимого взаимодействия цинка и селена при обычных дозах.", source: "NIH ODS Zinc Fact Sheet; NIH ODS Selenium Fact Sheet" },
+    "d3|omega3": { status: "none", verdict: "Значимых взаимодействий не описано", why: "Оба жирорастворимы, но конкретное взаимодействие D3 и омега-3 не описано как клинически значимое.", source: "NIH ODS Vitamin D Fact Sheet; NIH ODS Omega-3 Fact Sheet" },
+    "e|omega3": { status: "none", verdict: "Значимых взаимодействий не описано", why: "NIH ODS не описывает взаимодействия витамина E и омега-3.", source: "NIH ODS Vitamin E Fact Sheet; NIH ODS Omega-3 Fact Sheet" },
+    "coq10|omega3": { status: "none", verdict: "Значимых взаимодействий не описано", why: "NIH ODS не описывает взаимодействия CoQ10 и омега-3.", source: "NIH ODS CoQ10 Fact Sheet; NIH ODS Omega-3 Fact Sheet" },
+    "coq10|e": { status: "none", verdict: "Значимых взаимодействий не описано", why: "NIH ODS не описывает взаимодействия CoQ10 и витамина E.", source: "NIH ODS CoQ10 Fact Sheet; NIH ODS Vitamin E Fact Sheet" }
+};
+
+const DEFAULT_RULE = { status: "none", verdict: "Значимых взаимодействий не описано", why: "Для этой пары нет описанных клинически значимых взаимодействий в источниках NIH ODS. Это не означает, что комбинация рекомендована.", source: "NIH ODS" };
+
+const STATUS_LABEL = { proven: "Доказанное взаимодействие", hypo: "Механистическая гипотеза (не доказано клинически)", none: "Значимых взаимодействий не описано" };
+const FOOD_BADGE = { required: { label: "с едой (жиры)", cls: "vit-badge-food" }, food: { label: "с едой", cls: "vit-badge-food" }, empty: { label: "натощак", cls: "vit-badge-empty" }, any: { label: "в любое время", cls: "vit-badge-any" } };
+
+const selected = new Set(["d3", "k2", "ca", "mg"]);
+let intakeMode = "withFood";
+
+const chipsEl = document.getElementById("chips");
+const outputEl = document.getElementById("output");
+const clearBtn = document.getElementById("clearBtn");
+const printBtn = document.getElementById("printBtn");
+const withFoodBtn = document.getElementById("withFoodBtn");
+const emptyStomachBtn = document.getElementById("emptyStomachBtn");
+const printMeta = document.getElementById("printMeta");
+
+function itemName(id) { const it = ITEMS.find(x => x.id === id); return it ? it.name : id; }
+function itemFood(id) { const it = ITEMS.find(x => x.id === id); return it ? it.food : "any"; }
+function getRule(a, b) { if (a === b) return null; const key = [a, b].sort().join("|"); return RULES[key] || DEFAULT_RULE; }
+
+function renderChips() {
+    chipsEl.innerHTML = "";
+    ITEMS.forEach(item => {
+        const chip = document.createElement("div");
+        chip.className = "vit-chip" + (selected.has(item.id) ? " active" : "");
+        chip.textContent = item.name;
+        chip.addEventListener("click", () => {
+            if (selected.has(item.id)) selected.delete(item.id);
+            else selected.add(item.id);
+            renderAll();
+        });
+        chipsEl.appendChild(chip);
+    });
+}
+
+function collectPairs(ids) {
+    const pairs = [];
+    for (let i = 0; i < ids.length; i++) {
+        for (let j = i + 1; j < ids.length; j++) {
+            const rule = getRule(ids[i], ids[j]);
+            if (!rule) continue;
+            pairs.push({ a: ids[i], b: ids[j], rule });
+        }
+    }
+    const order = { proven: 0, hypo: 1, none: 2 };
+    pairs.sort((x, y) => order[x.rule.status] - order[y.rule.status]);
+    return pairs;
+}
+
+function renderDetails(pairs) {
+    const container = document.createElement("div");
+    container.className = "vit-details";
+    if (pairs.length === 0) {
+        const note = document.createElement("p");
+        note.className = "vit-empty-note";
+        note.textContent = "Выберите хотя бы две добавки.";
+        container.appendChild(note);
+        return container;
+    }
+    pairs.forEach(({ a, b, rule }) => {
+        const card = document.createElement("div");
+        card.className = "vit-detail-card " + rule.status;
+        card.innerHTML = `
+            <div class="pair">${itemName(a)} + ${itemName(b)}</div>
+            <div class="status-label">${STATUS_LABEL[rule.status]}</div>
+            <p class="why">${rule.why}</p>
+            <div class="source">Источник: ${rule.source}</div>
+        `;
+        container.appendChild(card);
+    });
+    return container;
+}
+
+function buildSchedule(ids) {
+    const slots = { morning: [], day: [], evening: [] };
+    const prefer = { fe: "morning", c: "morning", ca: "morning", d3: "morning", k2: "morning", b12: "morning", folate: "morning", a: "day", e: "day", omega3: "day", coq10: "day", zn: "day", iodine: "day", selenium: "day", mg: "evening", cu: "day" };
+    const ordered = [...ids].sort((x, y) => (prefer[x] ? 0 : 1) - (prefer[y] ? 0 : 1));
+    ordered.forEach(id => {
+        const pref = prefer[id] || "day";
+        const order = [pref, ...["morning", "day", "evening"].filter(s => s !== pref)];
+        let placed = false;
+        for (const slot of order) {
+            const conflict = slots[slot].some(other => {
+                const rule = getRule(id, other);
+                return rule && rule.status === "proven";
+            });
+            if (!conflict) { slots[slot].push(id); placed = true; break; }
+        }
+        if (!placed) slots[pref].push(id);
+    });
+    return slots;
+}
+
+function renderSchedule(ids) {
+    const slots = buildSchedule(ids);
+    const labels = { morning: "Утро", day: "День", evening: "Вечер" };
+    const container = document.createElement("div");
+    container.className = "vit-schedule";
+    ["morning", "day", "evening"].forEach(key => {
+        const slot = document.createElement("div");
+        slot.className = "vit-slot";
+        const h3 = document.createElement("h3");
+        h3.textContent = labels[key];
+        slot.appendChild(h3);
+        const ul = document.createElement("ul");
+        if (slots[key].length === 0) {
+            const li = document.createElement("li"); li.textContent = "—"; ul.appendChild(li);
+        } else {
+            slots[key].forEach(id => {
+                const li = document.createElement("li");
+                li.textContent = itemName(id);
+                const badge = FOOD_BADGE[itemFood(id)];
+                const span = document.createElement("span");
+                span.className = "badge " + badge.cls;
+                span.textContent = badge.label;
+                li.appendChild(span);
+                ul.appendChild(li);
+            });
+        }
+        slot.appendChild(ul);
+        container.appendChild(slot);
+    });
+    return container;
+}
+
+function renderNote() {
+    const box = document.createElement("div");
+    box.className = "vit-note-box";
+    if (intakeMode === "emptyStomach") {
+        box.innerHTML = "<strong>Режим натощак:</strong> жирорастворимые добавки (D3, K2, E, A, омега-3, CoQ10) лучше всасываются с едой, содержащей жир. Железо действительно лучше натощак, но может раздражать желудок. Карбонат кальция лучше принимать с едой, цитрат в любое время. Планировщик разводит по времени только пары со статусом доказано; при терапевтических дозах железо и цинк также принято разделять. Это справочная информация, а не рекомендация.";
+    } else {
+        box.innerHTML = "<strong>Режим с едой:</strong> жирорастворимые добавки всасываются лучше с едой. Железо с едой усваивается хуже, по возможности принимайте его натощак вместе с витамином C. Карбонат кальция лучше принимать с едой, цитрат в любое время. Планировщик разводит по времени только пары со статусом доказано; при терапевтических дозах железо и цинк также принято разделять. Это справочная информация, а не рекомендация.";
+    }
+    return box;
+}
+
+function renderAll() {
+    renderChips();
+    outputEl.innerHTML = "";
+    const ids = ITEMS.map(x => x.id).filter(id => selected.has(id));
+
+    const title1 = document.createElement("div");
+    title1.className = "vit-section-title";
+    title1.textContent = `Выбрано: ${ids.length}`;
+    outputEl.appendChild(title1);
+
+    if (ids.length < 2) {
+        const note = document.createElement("p");
+        note.className = "vit-empty-note";
+        note.textContent = "Выберите минимум две добавки.";
+        outputEl.appendChild(note);
+        return;
+    }
+
+    const titleDetails = document.createElement("div");
+    titleDetails.className = "vit-section-title";
+    titleDetails.textContent = "Взаимодействия (сначала доказанные)";
+    outputEl.appendChild(titleDetails);
+    outputEl.appendChild(renderDetails(collectPairs(ids)));
+
+    const titleSchedule = document.createElement("div");
+    titleSchedule.className = "vit-section-title no-print";
+    titleSchedule.textContent = "Условный пример разведения по времени";
+    outputEl.appendChild(titleSchedule);
+    outputEl.appendChild(renderSchedule(ids));
+    outputEl.appendChild(renderNote());
+}
+
+function updateToggleUI() {
+    withFoodBtn.classList.toggle("active", intakeMode === "withFood");
+    emptyStomachBtn.classList.toggle("active", intakeMode === "emptyStomach");
+}
+
+withFoodBtn.addEventListener("click", () => { intakeMode = "withFood"; updateToggleUI(); renderAll(); });
+emptyStomachBtn.addEventListener("click", () => { intakeMode = "emptyStomach"; updateToggleUI(); renderAll(); });
+clearBtn.addEventListener("click", () => { selected.clear(); renderAll(); });
+printBtn.addEventListener("click", () => {
+    const now = new Date();
+    const dateStr = now.toLocaleDateString("ru-RU", { day: "2-digit", month: "long", year: "numeric" });
+    printMeta.textContent = `Дата: ${dateStr} · Это образовательный материал, не рекомендация`;
+    window.print();
+});
+
+updateToggleUI();
+renderAll();
+</script>
+
+</body>
+</html>
