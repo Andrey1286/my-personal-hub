@@ -41,7 +41,7 @@
 .vit-dot.proven { background: var(--callout-border); }
 .vit-dot.hypo { background: #b26a00; }
 .vit-dot.none { background: var(--muted); }
-.vit-drug-note { margin-top: 4px; padding: 12px 14px; border-radius: 10px; background: var(--warning-bg); border-left: 4px solid var(--warning-text); font-size: 0.84rem; line-height: 1.55; color: var(--warning-text); }
+.vit-drug-note { margin-top: 16px; padding: 12px 14px; border-radius: 10px; background: var(--callout-blue-bg); border-left: 4px solid var(--callout-blue-border); font-size: 0.84rem; line-height: 1.55; color: var(--text-secondary); }
 .vit-drug-note ul { margin: 6px 0 0; padding-left: 18px; }
 .vit-drug-note li { margin-bottom: 4px; }
 .vit-details { margin-top: 8px; display: flex; flex-direction: column; gap: 10px; }
@@ -165,15 +165,7 @@
 <span><span class="vit-dot hypo"></span> Гипотеза (клинически не доказано)</span>
 <span><span class="vit-dot none"></span> Значимых взаимодействий не описано</span>
 </div>
-<div class="vit-drug-note">
-<strong>Лекарственные взаимодействия (это лекарства, а не добавки):</strong>
-<ul>
-<li><strong>Витамин K и K2</strong> могут снижать эффективность варфарина и других антикоагулянтов, антагонистов витамина K (NIH ODS Vitamin K Fact Sheet).</li>
-<li><strong>Витамин E</strong> в высоких дозах повышает риск кровотечений на фоне антикоагулянтов и антиагрегантов; описано взаимодействие с симвастатином и ниацином (NIH ODS Vitamin E Fact Sheet).</li>
-<li><strong>Омега-3</strong> в высоких дозах может повышать риск кровотечений на фоне антикоагулянтов и антиагрегантов (NIH ODS Omega-3 Fact Sheet).</li>
-<li><strong>CoQ10</strong> может снижать эффективность варфарина; при совместном приёме нужен контроль МНО (NIH ODS CoQ10 Fact Sheet).</li>
-</ul>
-</div>
+
 <div class="vit-ref-modal" id="refModal" style="display:none;">
 <div class="vit-ref-panel">
 <div class="vit-ref-header">
@@ -185,6 +177,15 @@
 </div>
 </div>
 <div id="output"></div>
+    <div class="vit-drug-note">
+<strong>Лекарственные взаимодействия (важно учитывать при приёме лекарств):</strong>
+<ul>
+<li><strong>Витамин K и K2</strong> могут снижать эффективность варфарина и других антикоагулянтов, антагонистов витамина K (NIH ODS Vitamin K Fact Sheet).</li>
+<li><strong>Витамин E</strong> в высоких дозах повышает риск кровотечений на фоне антикоагулянтов и антиагрегантов; описано взаимодействие с симвастатином и ниацином (NIH ODS Vitamin E Fact Sheet).</li>
+<li><strong>Омега-3</strong> в высоких дозах может повышать риск кровотечений на фоне антикоагулянтов и антиагрегантов (NIH ODS Omega-3 Fact Sheet).</li>
+<li><strong>CoQ10</strong> может снижать эффективность варфарина; при совместном приёме нужен контроль МНО (NIH ODS CoQ10 Fact Sheet).</li>
+</ul>
+</div>
 <div class="vit-disclaimer">
     Материал носит образовательный характер. Он не заменяет консультацию врача и не является
     рекомендацией принимать или не принимать какие-либо добавки. Решения о приёме добавок
