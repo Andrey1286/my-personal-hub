@@ -5,6 +5,7 @@ from pathlib import Path
 from bs4 import BeautifulSoup
 
 ARTICLES = [
+    'vitaminy.html',
     'imt.html',
     'macronutri.html', 'psy.html', 'muscles.html', 'gdm-diabet.html',
     'iron.html', 'riski.html', 'GB.html', 'dislipidemia.html',
