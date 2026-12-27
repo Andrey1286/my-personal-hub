@@ -17,7 +17,7 @@
     <link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png">
 <link rel="manifest" href="manifest.json">
     <script src="js/season-bg.js"></script>
-    <link rel="stylesheet" href="css/style.css?v=62">
+    <link rel="stylesheet" href="css/style.css?v=63">
     <noscript>
 <style>
 .type-button .type-sizer { visibility: visible !important; }
@@ -1079,31 +1079,16 @@ if (menuBurger && menuLinksEl) {
             document.getElementById('calc-goal').value = 'maintain';
             document.getElementById('calories-result').style.display = 'none';
         }
-        // ===== СЕРДЦЕ ПРИ НАЖАТИИ НА НАВИГАЦИЮ =====
+       // ===== СЕРДЦЕ ПРИ НАЖАТИИ НА НАВИГАЦИЮ =====
 (function() {
     var pressTargets = document.querySelectorAll('.menu-link, .menu-burger');
-    var HOLD_MS = 250; // минимальное время показа сердца
 
     pressTargets.forEach(function(el) {
-        var timer = null;
-        var releaseTimer = null;
-
         function press() {
-            if (releaseTimer) { clearTimeout(releaseTimer); releaseTimer = null; }
             el.classList.add('is-pressed');
-            if (timer) clearTimeout(timer);
-            timer = setTimeout(function() {
-                el.classList.remove('is-pressed');
-                timer = null;
-            }, HOLD_MS);
         }
-
         function release() {
-            if (releaseTimer) clearTimeout(releaseTimer);
-            releaseTimer = setTimeout(function() {
-                el.classList.remove('is-pressed');
-                releaseTimer = null;
-            }, 0);
+            el.classList.remove('is-pressed');
         }
 
         el.addEventListener('pointerdown', press);
