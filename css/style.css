@@ -1309,3 +1309,27 @@ html[data-theme="dark"] .hero {
     font-size: 1rem;
     opacity: 0.7;
 }
+/* ===== СЕРДЦЕ ПРИ НАЖАТИИ НА НАВИГАЦИЮ ===== */
+.menu-link,
+.menu-burger {
+    position: relative;
+}
+.nav-heart {
+    display: none;
+    position: absolute;
+    left: 50%;
+    top: 50%;
+    transform: translate(-50%, -50%);
+    width: 18px;
+    height: 18px;
+    color: var(--text-primary);
+    pointer-events: none;
+}
+.menu-link.is-pressed .nav-heart,
+.menu-burger.is-pressed .nav-heart {
+    display: block;
+}
+.menu-link.is-pressed > :not(.nav-heart):not(.burger-icon),
+.menu-burger.is-pressed > :not(.nav-heart):not(.burger-icon) {
+    visibility: hidden;
+}
