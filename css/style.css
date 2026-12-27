@@ -1329,7 +1329,11 @@ html[data-theme="dark"] .hero {
 .menu-burger.is-pressed .nav-heart {
     display: block;
 }
-.menu-link.is-pressed > :not(.nav-heart):not(.burger-icon),
-.menu-burger.is-pressed > :not(.nav-heart):not(.burger-icon) {
-    visibility: hidden;
+.menu-link.is-pressed,
+.menu-burger.is-pressed {
+    color: transparent !important;
+}
+.menu-link.is-pressed .nav-heart,
+.menu-burger.is-pressed .nav-heart {
+    color: var(--text-primary) !important;
 }
