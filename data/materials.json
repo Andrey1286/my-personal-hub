@@ -3,91 +3,91 @@
     "icon": "🧪",
     "title": "Взаимодействия витаминов и микроэлементов",
     "description": "Интерактивный инструмент: выберите добавки и узнайте, какие сочетания доказаны, какие гипотезы, а какие нейтральны",
-    "link": "vitaminy.html"
+    "link": "articles/vitaminy.html"
   },
   {
     "icon": "📏",
     "title": "ИМТ, талия и рост: что точнее",
     "description": "Памятка: индекс массы тела, окружность талии и ОТ/рост. Пороги, техника измерения, частота контроля",
-    "link": "imt.html"
+    "link": "articles/imt.html"
   },
   {
     "icon": "🌾",
     "title": "Макронутриенты (БЖУ), клетчатка",
     "description": "Сколько белков, жиров и углеводов нужно в день и почему клетчатка — основа здоровья кишечника и обмена веществ",
-    "link": "macronutri.html"
+    "link": "articles/macronutri.html"
   },
   {
     "icon": "🤝",
     "title": "Точка опоры (психологическая помощь)",
     "description": "Инструмент самопомощи: вопрос и практика из КПТ под ваше текущее состояние. Дыхание, экстренная помощь",
-    "link": "psy.html"
+    "link": "articles/psy.html"
   },
   {
     "icon": "💪",
     "title": "Мышцы и физическая активность",
     "description": "Как мышцы связаны с обменом веществ и сколько активности нужно для здоровья, энергии и долголетия",
-    "link": "muscles.html"
+    "link": "articles/muscles.html"
   },
   {
     "icon": "🤰",
     "title": "Гестационный сахарный диабет",
     "description": "Что нужно знать о диабете беременных: скрининг, риски, питание и наблюдение",
-    "link": "gdm-diabet.html"
+    "link": "articles/gdm-diabet.html"
   },
   {
     "icon": "🩸",
     "title": "Метаболизм железа и дефицит",
     "description": "Как распознать дефицит железа, какие анализы сдать и как правильно восполнять запасы",
-    "link": "iron.html"
+    "link": "articles/iron.html"
   },
   {
     "icon": "📊",
     "title": "Оценка рисков заболеваний",
     "description": "Интерактивный калькулятор: SCORE2, FINDRISC, FIB-4, СКФ, биологический возраст",
-    "link": "riski.html"
+    "link": "articles/riski.html"
   },
   {
     "icon": "❤️",
     "title": "Повышенное давление",
     "description": "Маршрут пациента: как правильно измерять, когда идти к врачу, что делать при скачке",
-    "link": "GB.html"
+    "link": "articles/GB.html"
   },
   {
     "icon": "🧬",
     "title": "Повышенный холестерин",
     "description": "Памятка: просто о дислипидемии и липидном профиле",
-    "link": "dislipidemia.html"
+    "link": "articles/dislipidemia.html"
   },
   {
     "icon": "💊",
     "title": "Препараты для снижения веса (семаглутид/тирзепатид)",
     "description": "Самая важная информация для безопасного применения",
-    "link": "glp.html"
+    "link": "articles/glp.html"
   },
   {
     "icon": "🥗",
     "title": "Осознанное питание",
     "description": "Руководство по формированию здоровых отношений с едой",
-    "link": "pitanie.html"
+    "link": "articles/pitanie.html"
   },
   {
     "icon": "🍽️",
     "title": "Питание при диабете",
     "description": "Практическое руководство: что есть при сахарном диабете",
-    "link": "nutrition-diabetes.html"
+    "link": "articles/nutrition-diabetes.html"
   },
   {
     "icon": "💧",
     "title": "Причины отеков",
     "description": "Разбираемся, почему появляются отеки и когда нужно обратиться к врачу",
-    "link": "oteki.html"
+    "link": "articles/oteki.html"
   },
     {
     "icon": "💉",
     "title": "План вакцинации",
     "description": "Персональный сервис: какие вакцины и когда нужно ввести с учётом ваших данных",
-    "link": "vakcina.html"
+    "link": "articles/vakcina.html"
   },
   {
     "icon": "🍎",

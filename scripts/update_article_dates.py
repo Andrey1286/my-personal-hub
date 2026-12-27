@@ -5,12 +5,12 @@ from pathlib import Path
 from bs4 import BeautifulSoup
 
 ARTICLES = [
-    'vitaminy.html',
-    'imt.html',
-    'macronutri.html', 'psy.html', 'muscles.html', 'gdm-diabet.html',
-    'iron.html', 'riski.html', 'GB.html', 'dislipidemia.html',
-    'glp.html', 'pitanie.html', 'nutrition-diabetes.html', 'oteki.html',
-    'vakcina.html'
+    'articles/vitaminy.html',
+    'articles/imt.html',
+    'articles/macronutri.html', 'articles/psy.html', 'articles/muscles.html', 'articles/gdm-diabet.html',
+    'articles/iron.html', 'articles/riski.html', 'articles/GB.html', 'articles/dislipidemia.html',
+    'articles/glp.html', 'articles/pitanie.html', 'articles/nutrition-diabetes.html', 'articles/oteki.html',
+    'articles/vakcina.html'
 ]
 
 MONTHS_RU = {

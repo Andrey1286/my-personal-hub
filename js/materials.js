@@ -100,13 +100,13 @@
     }
 
     function load() {
-                var materialsReq = fetch('materials.json')
+                var materialsReq = fetch('data/materials.json')
             .then(function (r) {
                 if (!r.ok) throw new Error('materials.json: ' + r.status);
                 return r.json();
             });
 
-                var keywordsReq = fetch('search-keywords.json')
+                var keywordsReq = fetch('data/search-keywords.json')
             .then(function (r) { return r.ok ? r.json() : []; })
             .catch(function () { return []; });
 
