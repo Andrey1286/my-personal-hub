@@ -5,6 +5,7 @@ on:
     branches: [main]
     paths:
       - '*.html'
+      - 'articles/*.html'
   workflow_dispatch:
 
 permissions:
