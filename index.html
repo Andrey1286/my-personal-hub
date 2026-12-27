@@ -288,15 +288,16 @@ modal.addEventListener('click', function(e) {
     </header>
 
     <nav class="menu">
-  <button class="menu-burger" id="menuBurger" aria-expanded="false" aria-label="Главное меню">
+    <button class="menu-burger" id="menuBurger" aria-expanded="false" aria-label="Главное меню">
     <span class="burger-icon"></span>
     <span class="burger-text">Навигация</span>
+    <svg class="nav-heart"><use href="#nav-heart"/></svg>
   </button>
   <div class="menu-links" id="menuLinks">
-    <a href="#home" class="menu-link" data-section="home">Главная</a>
-    <a href="#about" class="menu-link" data-section="about">Обо мне</a>
-    <a href="#services" class="menu-link" data-section="services">Услуги</a>
-    <a href="#calculators" class="menu-link" data-section="calculators">Быстро посчитать</a>
+        <a href="#home" class="menu-link" data-section="home">Главная<svg class="nav-heart"><use href="#nav-heart"/></svg></a>
+    <a href="#about" class="menu-link" data-section="about">Обо мне<svg class="nav-heart"><use href="#nav-heart"/></svg></a>
+    <a href="#services" class="menu-link" data-section="services">Услуги<svg class="nav-heart"><use href="#nav-heart"/></svg></a>
+    <a href="#calculators" class="menu-link" data-section="calculators">Быстро посчитать<svg class="nav-heart"><use href="#nav-heart"/></svg></a>
     
   </div>
   <button class="theme-toggle menu-theme-toggle" id="themeToggle" aria-label="Переключить тему" title="Переключить тему">
@@ -1078,6 +1079,42 @@ if (menuBurger && menuLinksEl) {
             document.getElementById('calc-goal').value = 'maintain';
             document.getElementById('calories-result').style.display = 'none';
         }
+        // ===== СЕРДЦЕ ПРИ НАЖАТИИ НА НАВИГАЦИЮ =====
+(function() {
+    var pressTargets = document.querySelectorAll('.menu-link, .menu-burger');
+    var HOLD_MS = 250; // минимальное время показа сердца
+
+    pressTargets.forEach(function(el) {
+        var timer = null;
+        var releaseTimer = null;
+
+        function press() {
+            if (releaseTimer) { clearTimeout(releaseTimer); releaseTimer = null; }
+            el.classList.add('is-pressed');
+            if (timer) clearTimeout(timer);
+            timer = setTimeout(function() {
+                el.classList.remove('is-pressed');
+                timer = null;
+            }, HOLD_MS);
+        }
+
+        function release() {
+            if (releaseTimer) clearTimeout(releaseTimer);
+            releaseTimer = setTimeout(function() {
+                el.classList.remove('is-pressed');
+                releaseTimer = null;
+            }, 0);
+        }
+
+        el.addEventListener('pointerdown', press);
+        el.addEventListener('pointerup', release);
+        el.addEventListener('pointercancel', release);
+        el.addEventListener('pointerleave', release);
+        el.addEventListener('touchstart', press, { passive: true });
+        el.addEventListener('touchend', release);
+        el.addEventListener('touchcancel', release);
+    });
+})();
     </script>
 <script>
 (function() {
