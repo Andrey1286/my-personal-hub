@@ -159,7 +159,7 @@
         currentShape = name;
                 var cx = W * (0.25 + Math.random() * 0.5);
         var cy = H * (0.3 + Math.random() * 0.4);
-        var scale = Math.min(W, H) * 0.22;
+                var scale = Math.min(W, H) * 0.28;
         shapePositions = shapeToScreen(shapes[name], cx, cy, scale);
     }
 
@@ -176,10 +176,10 @@
         // ===== Смена состояний =====
         var elapsed = now - stateStart;
 
-              if (state === 'wander') {
+                      if (state === 'wander') {
             wanderT += dt * 0.0005;
-            wanderCenter.x = W * 0.5 + Math.sin(wanderT) * W * 0.3;
-            wanderCenter.y = H * 0.5 + Math.cos(wanderT * 1.3) * H * 0.3;
+            wanderCenter.x = W * 0.5 + Math.sin(wanderT) * W * 0.35;
+            wanderCenter.y = H * 0.5 + Math.cos(wanderT * 1.3) * H * 0.35;
             if (elapsed > WANDER_DURATION) {
                 pickRandomShape();
                 state = 'forming';
@@ -224,11 +224,11 @@
                     ty += (Math.random() - 0.5) * 80;
                 }
             } else {
-                // гуляние: точки около wanderCenter с шумом
+                                // гуляние: точки около wanderCenter с шумом
                 var angle = (i / N) * Math.PI * 2;
-                var rad = 60 + Math.sin(wanderT * 2 + i) * 25;
-                tx = wanderCenter.x + Math.cos(angle) * rad + (Math.random() - 0.5) * 20;
-                ty = wanderCenter.y + Math.sin(angle) * rad + (Math.random() - 0.5) * 20;
+                var rad = 140 + Math.sin(wanderT * 2 + i) * 40;
+                tx = wanderCenter.x + Math.cos(angle) * rad + (Math.random() - 0.5) * 30;
+                ty = wanderCenter.y + Math.sin(angle) * rad + (Math.random() - 0.5) * 30;
             }
             // плавно к цели
             var ease = state === 'forming' ? 0.06 : 0.04;
