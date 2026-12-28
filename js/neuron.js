@@ -236,10 +236,11 @@
                 }
             } else {
                                 // гуляние: точки около wanderCenter с шумом
-                               var angle = (i / N) * Math.PI * 2;
-                var rad = 80 + Math.sin(wanderT * 2 + i) * 25;
-                tx = wanderCenter.x + Math.cos(angle) * rad + (Math.random() - 0.5) * 18;
-                ty = wanderCenter.y + Math.sin(angle) * rad + (Math.random() - 0.5) * 18;
+                                               var angle = (i / N) * Math.PI * 2;
+                var idle = (now - lastMouseMove) > 15000;
+                var rad = idle ? 30 : (80 + Math.sin(wanderT * 2 + i) * 25);
+                tx = wanderCenter.x + Math.cos(angle) * rad + (Math.random() - 0.5) * (idle ? 6 : 18);
+                ty = wanderCenter.y + Math.sin(angle) * rad + (Math.random() - 0.5) * (idle ? 6 : 18);
             }
             // плавно к цели
             var ease = state === 'forming' ? 0.06 : 0.04;
@@ -262,6 +263,11 @@
         stateStart = performance.now();
         currentShape = name;
     };
+            // «Сон» при простое: если мышь не двигается 15 секунд — сжимаем облако
+    var lastMouseMove = performance.now();
+    document.addEventListener('mousemove', function() {
+        lastMouseMove = performance.now();
+    });
         requestAnimationFrame(loop);
     }
 
