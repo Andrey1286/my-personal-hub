@@ -157,8 +157,8 @@
     function pickRandomShape() {
         var name = shapeNames[Math.floor(Math.random() * shapeNames.length)];
         currentShape = name;
-        var cx = wanderCenter.x;
-        var cy = wanderCenter.y;
+                var cx = W * (0.25 + Math.random() * 0.5);
+        var cy = H * (0.3 + Math.random() * 0.4);
         var scale = Math.min(W, H) * 0.22;
         shapePositions = shapeToScreen(shapes[name], cx, cy, scale);
     }
@@ -170,23 +170,16 @@
         var dt = Math.min(now - lastTime, 50);
         lastTime = now;
 
-        // скрываем при скролле (если шапка ушла)
-        var scrollY = window.scrollY || document.documentElement.scrollTop;
-        if (scrollY > 200 && state !== 'button') {
-            canvas.style.opacity = '0';
-        } else {
-            canvas.style.opacity = '';
-        }
 
         ctx.clearRect(0, 0, W, H);
 
         // ===== Смена состояний =====
         var elapsed = now - stateStart;
 
-        if (state === 'wander') {
+              if (state === 'wander') {
             wanderT += dt * 0.0005;
-            wanderCenter.x = W * 0.5 + Math.sin(wanderT) * W * 0.18;
-            wanderCenter.y = H * 0.22 + Math.cos(wanderT * 1.3) * H * 0.08;
+            wanderCenter.x = W * 0.5 + Math.sin(wanderT) * W * 0.3;
+            wanderCenter.y = H * 0.5 + Math.cos(wanderT * 1.3) * H * 0.3;
             if (elapsed > WANDER_DURATION) {
                 pickRandomShape();
                 state = 'forming';
