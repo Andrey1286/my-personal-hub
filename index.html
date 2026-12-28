@@ -838,6 +838,11 @@ function showSection(name) {
     if (name === 'about' && !carouselInited) {
         setTimeout(initCarousel, 50);
     }
+        // Микро-фидбек: вспышка нейронки при переключении вкладки
+    if (window.neuronPulse) {
+        var shapeBySection = { home: 'heart', about: 'heart', services: 'plate', calculators: 'apple' };
+        window.neuronPulse(shapeBySection[name] || 'heart');
+    }
 }
 
 function goToBooking() {
