@@ -49,45 +49,34 @@
 
     // ===== Формы (нормализованные координаты -1..1) =====
     // Каждая форма — функция, возвращающая точку по индексу i (0..N-1)
-    var shapes = {
+        var shapes = {
         heart: function(i, n) {
+            // сердце: округлые лопасти, мягкий нижний кончик (как на картинке)
             var t = (i / n) * Math.PI * 2;
-            // параметрическое сердце
             var x = 16 * Math.pow(Math.sin(t), 3);
             var y = -(13 * Math.cos(t) - 5 * Math.cos(2 * t) - 2 * Math.cos(3 * t) - Math.cos(4 * t));
             return { x: x / 18, y: y / 18 };
         },
-        thyroid: function(i, n) {
-            // «бабочка»: две доли + перешеек
+        plate: function(i, n) {
+            // тарелка с тремя секторами (белки, углеводы, овощи/фрукты)
             var t = (i / n) * Math.PI * 2;
-            var side = i % 2 === 0 ? 1 : -1;
-            var lobe = Math.abs(Math.sin(t));
-            var x = side * (0.35 + 0.45 * lobe);
-            var y = 0.55 * Math.sin(t * 2) * (0.5 + 0.5 * lobe);
-            return { x: x, y: y };
+            var seg = Math.floor(t / (Math.PI * 2 / 3)) % 3;
+            var angle = t + seg * 0.15; // лёгкий поворот секторов
+            var r = 0.75;
+            return { x: Math.cos(angle) * r, y: Math.sin(angle) * r };
         },
-        kidneys: function(i, n) {
-            // два «боба»
+        apple: function(i, n) {
+            // яблоко: округлое тело + листик сверху
             var t = (i / n) * Math.PI * 2;
-            var side = i % 2 === 0 ? 1 : -1;
-            var r = 0.35 + 0.25 * Math.sin(t * 2);
-            var x = side * (0.55 + 0.25 * Math.cos(t)) ;
-            var y = 0.55 * Math.sin(t) * (0.6 + 0.4 * Math.cos(t));
-            return { x: x, y: y };
-        },
-        liver: function(i, n) {
-            // крупная «клякса» с выемкой
-            var t = (i / n) * Math.PI * 2;
-            var r = 0.75 + 0.15 * Math.cos(t * 3) - 0.1 * Math.cos(t);
-            var x = r * Math.cos(t) * 1.1;
-            var y = r * Math.sin(t) * 0.7 - 0.1;
-            return { x: x, y: y };
-        },
-        pancreas: function(i, n) {
-            // вытянутая изогнутая
-            var t = (i / n) * Math.PI * 2;
-            var x = 0.9 * Math.cos(t);
-            var y = 0.35 * Math.sin(t) + 0.2 * Math.sin(t * 2);
+            var body = 0.65 + 0.12 * Math.cos(t * 2);
+            var x = body * Math.cos(t);
+            var y = body * Math.sin(t) * 0.9;
+            // верхняя выемка
+            if (Math.sin(t) < -0.7) y += 0.1;
+            // листик
+            if (i % 7 === 0) {
+                return { x: 0.25 + 0.15 * Math.cos(t), y: -0.95 + 0.1 * Math.sin(t) };
+            }
             return { x: x, y: y };
         }
     };
@@ -159,7 +148,7 @@
         currentShape = name;
                 var cx = W * (0.25 + Math.random() * 0.5);
         var cy = H * (0.3 + Math.random() * 0.4);
-                var scale = Math.min(W, H) * 0.28;
+                       var scale = Math.min(W, H) * 0.18;
         shapePositions = shapeToScreen(shapes[name], cx, cy, scale);
     }
 
@@ -176,10 +165,10 @@
         // ===== Смена состояний =====
         var elapsed = now - stateStart;
 
-                      if (state === 'wander') {
-            wanderT += dt * 0.0005;
-            wanderCenter.x = W * 0.5 + Math.sin(wanderT) * W * 0.35;
-            wanderCenter.y = H * 0.5 + Math.cos(wanderT * 1.3) * H * 0.35;
+                              if (state === 'wander') {
+            wanderT += dt * 0.0003;
+            wanderCenter.x = W * 0.5 + Math.sin(wanderT) * W * 0.25;
+            wanderCenter.y = H * 0.5 + Math.cos(wanderT * 1.3) * H * 0.25;
             if (elapsed > WANDER_DURATION) {
                 pickRandomShape();
                 state = 'forming';
@@ -225,10 +214,10 @@
                 }
             } else {
                                 // гуляние: точки около wanderCenter с шумом
-                var angle = (i / N) * Math.PI * 2;
-                var rad = 140 + Math.sin(wanderT * 2 + i) * 40;
-                tx = wanderCenter.x + Math.cos(angle) * rad + (Math.random() - 0.5) * 30;
-                ty = wanderCenter.y + Math.sin(angle) * rad + (Math.random() - 0.5) * 30;
+                               var angle = (i / N) * Math.PI * 2;
+                var rad = 80 + Math.sin(wanderT * 2 + i) * 25;
+                tx = wanderCenter.x + Math.cos(angle) * rad + (Math.random() - 0.5) * 18;
+                ty = wanderCenter.y + Math.sin(angle) * rad + (Math.random() - 0.5) * 18;
             }
             // плавно к цели
             var ease = state === 'forming' ? 0.06 : 0.04;
