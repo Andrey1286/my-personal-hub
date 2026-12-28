@@ -112,19 +112,24 @@
         document.querySelectorAll(buttonSelectors).forEach(function(btn) {
             if (btn.__neuronAttached) return;
             btn.__neuronAttached = true;
-            btn.addEventListener('mouseenter', function() {
+                        btn.addEventListener('mouseenter', function() {
                 var r = btn.getBoundingClientRect();
                 var cx = r.left + r.width / 2;
                 var cy = r.top + r.height / 2;
-                // обвивание: точки распределяются по контуру кнопки
+                // прямоугольное обвивание: точки идут по периметру прямоугольника
                 var arr = [];
                 var w = r.width + 30, h = r.height + 30;
+                var perim = 2 * (w + h);
                 for (var i = 0; i < N; i++) {
-                    var t = (i / N) * Math.PI * 2;
-                    var rad = Math.max(w, h) / 2;
+                    var d = (i / N) * perim;
+                    var x, y;
+                    if (d < w) { x = cx - w / 2 + d; y = cy - h / 2; }
+                    else if (d < w + h) { x = cx + w / 2; y = cy - h / 2 + (d - w); }
+                    else if (d < 2 * w + h) { x = cx + w / 2 - (d - w - h); y = cy + h / 2; }
+                    else { x = cx - w / 2; y = cy + h / 2 - (d - 2 * w - h); }
                     arr.push({
-                        x: cx + Math.cos(t) * (w / 2) + (Math.random() - 0.5) * 10,
-                        y: cy + Math.sin(t) * (h / 2) + (Math.random() - 0.5) * 10
+                        x: x + (Math.random() - 0.5) * 8,
+                        y: y + (Math.random() - 0.5) * 8
                     });
                 }
                 buttonTargets = arr;
@@ -158,17 +163,34 @@
     function loop(now) {
         var dt = Math.min(now - lastTime, 50);
         lastTime = now;
-
+        // «Навигационный маяк»: если блок записи близко к центру экрана — сердце рядом с ним
+        var bookingEl = document.querySelector('.booking-wrapper');
+        if (bookingEl && state === 'wander') {
+            var br = bookingEl.getBoundingClientRect();
+            var viewMid = window.innerHeight * 0.6;
+            if (br.top < viewMid && br.bottom > window.innerHeight * 0.2) {
+                // блок записи в зоне видимости — собираем сердце рядом с ним
+                var hx = br.left - 60;
+                var hy = br.top + br.height / 2;
+                var scale = Math.min(W, H) * 0.12;
+                shapePositions = shapeToScreen(shapes.heart, hx, hy, scale);
+                state = 'holding';
+                stateStart = now;
+                currentShape = 'heart';
+            }
+        }
 
         ctx.clearRect(0, 0, W, H);
 
         // ===== Смена состояний =====
         var elapsed = now - stateStart;
 
-                              if (state === 'wander') {
+                                      if (state === 'wander') {
             wanderT += dt * 0.0003;
-            wanderCenter.x = W * 0.5 + Math.sin(wanderT) * W * 0.25;
-            wanderCenter.y = H * 0.5 + Math.cos(wanderT * 1.3) * H * 0.25;
+            // гуляние по периферии: центр экрана свободен, сгусток у краёв
+            var edge = (W < H ? W : H) * 0.38;
+            wanderCenter.x = W * 0.5 + Math.sin(wanderT) * (W * 0.5 - edge * 0.4);
+            wanderCenter.y = H * 0.5 + Math.cos(wanderT * 1.3) * (H * 0.5 - edge * 0.4);
             if (elapsed > WANDER_DURATION) {
                 pickRandomShape();
                 state = 'forming';
@@ -228,7 +250,18 @@
             ctx.fillStyle = dotColor;
             ctx.fill();
         }
-
+    // Микро-фидбек: вспышка формы при переключении вкладки
+    window.neuronPulse = function(shapeName) {
+        if (state === 'button') return; // не мешаем наведению
+        var name = shapeName && shapes[shapeName] ? shapeName : 'heart';
+        var cx = W * 0.5;
+        var cy = H * 0.15;
+        var scale = Math.min(W, H) * 0.14;
+        shapePositions = shapeToScreen(shapes[name], cx, cy, scale);
+        state = 'holding';
+        stateStart = performance.now();
+        currentShape = name;
+    };
         requestAnimationFrame(loop);
     }
 
