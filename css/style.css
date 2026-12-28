@@ -1346,11 +1346,11 @@ html[data-theme="dark"] .hero {
     height: 100%;
     z-index: 200;
     pointer-events: none;
-    opacity: 0.22;
+    opacity: 0.3;
     transition: opacity 0.4s ease;
 }
 [data-theme="dark"] #neuronCanvas {
-    opacity: 0.18;
+    opacity: 0.24;
 }
 @media (max-width: 768px) {
     #neuronCanvas { display: none; }
