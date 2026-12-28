@@ -1346,7 +1346,7 @@ html[data-theme="dark"] .hero {
     height: 100%;
     z-index: 200;
     pointer-events: none;
-    opacity: 0.3;
+    opacity: 0.22;
     transition: opacity 0.4s ease;
 }
 [data-theme="dark"] #neuronCanvas {
