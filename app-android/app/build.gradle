@@ -6,12 +6,25 @@ android {
     namespace 'ru.pystogov.doc'
     compileSdk 35
 
+    def envCode = System.getenv("APP_VERSION_CODE")
+    def vCode = 1
+    if (envCode != null) {
+        def t = envCode.trim()
+        if (t.length() > 0) {
+            try {
+                vCode = Integer.parseInt(t)
+            } catch (Exception e) {
+                vCode = 1
+            }
+        }
+    }
+
     defaultConfig {
         applicationId "ru.pystogov.doc"
         minSdk 21
         targetSdk 35
-        versionCode (System.getenv("APP_VERSION_CODE") ?: "1") as Integer
-        versionName "1." + (System.getenv("APP_VERSION_CODE") ?: "1")
+        versionCode vCode
+        versionName "1." + vCode
     }
 
     signingConfigs {

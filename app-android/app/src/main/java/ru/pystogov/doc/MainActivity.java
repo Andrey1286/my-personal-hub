@@ -58,7 +58,7 @@ public class MainActivity extends Activity {
             SharedPreferences p = getSharedPreferences(PREFS, MODE_PRIVATE);
             if (p.getLong(KEY_PENDING, -1) == id) {
                 p.edit().putLong(KEY_PENDING, -1).apply();
-                installApk(id);
+                installApk(id, p.getInt(KEY_PENDING_VERSION, 0));
             }
         }
     };
@@ -249,7 +249,7 @@ public class MainActivity extends Activity {
         }
     }
 
-    private void installApk(long id) {
+    private void installApk(long id, final int version) {
         try {
             DownloadManager dm = (DownloadManager) getSystemService(DOWNLOAD_SERVICE);
             Uri uri = dm.getUriForDownloadedFile(id);
@@ -265,6 +265,10 @@ public class MainActivity extends Activity {
             i.setDataAndType(uri, "application/vnd.android.package-archive");
             i.addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION | Intent.FLAG_ACTIVITY_NEW_TASK);
             startActivity(i);
+            if (version > 0) {
+                getSharedPreferences(PREFS, MODE_PRIVATE)
+                        .edit().putInt(KEY_VERSION, version).apply();
+            }
         } catch (Exception e) {
             Toast.makeText(this, "Установка: " + e.getMessage(), Toast.LENGTH_LONG).show();
         }
