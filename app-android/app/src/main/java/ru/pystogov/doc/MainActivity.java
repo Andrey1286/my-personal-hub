@@ -18,6 +18,7 @@ import android.os.Environment;
 import android.os.Handler;
 import android.os.Looper;
 import android.provider.Settings;
+import android.util.Log;
 import android.view.Gravity;
 import android.view.View;
 import android.view.ViewGroup;
@@ -67,7 +68,14 @@ public class MainActivity extends Activity {
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
+        try {
+            init(savedInstanceState);
+        } catch (Throwable t) {
+            showFatal(t);
+        }
+    }
 
+    private void init(Bundle savedInstanceState) {
         root = new FrameLayout(this);
 
         web = new WebView(this);
@@ -104,6 +112,22 @@ public class MainActivity extends Activity {
 
         web.loadUrl(SITE + "/");
         checkUpdate();
+    }
+
+    private void showFatal(Throwable t) {
+        try {
+            LinearLayout box = new LinearLayout(this);
+            box.setOrientation(LinearLayout.VERTICAL);
+            int pad = (int) (24 * getResources().getDisplayMetrics().density);
+            box.setPadding(pad, pad, pad, pad);
+            TextView tv = new TextView(this);
+            tv.setText("Ошибка запуска:\n\n" + Log.getStackTraceString(t));
+            tv.setTextSize(12);
+            tv.setTextColor(Color.parseColor("#2D3748"));
+            box.addView(tv);
+            setContentView(box);
+        } catch (Throwable ignored) {
+        }
     }
 
     private boolean handleUrl(String url) {
