@@ -1,0 +1,37 @@
+plugins {
+    id 'com.android.application'
+}
+
+android {
+    namespace 'ru.pystogov.doc'
+    compileSdk 35
+
+    defaultConfig {
+        applicationId "ru.pystogov.doc"
+        minSdk 21
+        targetSdk 35
+        versionCode (System.getenv("APP_VERSION_CODE") ?: "1") as Integer
+        versionName "1." + (System.getenv("APP_VERSION_CODE") ?: "1")
+    }
+
+    signingConfigs {
+        release {
+            storeFile rootProject.file('keystore.jks')
+            storePassword new File(rootProject.file('keystore.pass')).text.trim()
+            keyAlias 'pystogov'
+            keyPassword new File(rootProject.file('keystore.pass')).text.trim()
+        }
+    }
+
+    buildTypes {
+        release {
+            signingConfig signingConfigs.release
+            minifyEnabled false
+        }
+    }
+
+    compileOptions {
+        sourceCompatibility JavaVersion.VERSION_17
+        targetCompatibility JavaVersion.VERSION_17
+    }
+}
