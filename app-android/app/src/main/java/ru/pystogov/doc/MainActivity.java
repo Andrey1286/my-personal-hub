@@ -108,7 +108,12 @@ public class MainActivity extends Activity {
 
         setContentView(root);
 
-        registerReceiver(dlReceiver, new IntentFilter(DownloadManager.ACTION_DOWNLOAD_COMPLETE));
+        IntentFilter dlFilter = new IntentFilter(DownloadManager.ACTION_DOWNLOAD_COMPLETE);
+        if (Build.VERSION.SDK_INT >= 33) {
+            registerReceiver(dlReceiver, dlFilter, Context.RECEIVER_EXPORTED);
+        } else {
+            registerReceiver(dlReceiver, dlFilter);
+        }
 
         web.loadUrl(SITE + "/");
         checkUpdate();
