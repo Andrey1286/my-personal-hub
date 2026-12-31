@@ -55,11 +55,17 @@ jobs:
 
       - name: Generate launcher icons
         run: |
-          for entry in "mdpi 48" "hdpi 72" "xhdpi 96" "xxhdpi 144" "xxxhdpi 192"; do
-            set -- $entry
-            mkdir -p app-android/app/src/main/res/mipmap-$1
-            convert apple-touch-icon.png -resize $2x$2 -gravity center -background none -extent $2x$2 app-android/app/src/main/res/mipmap-$1/ic_launcher.png
-          done
+          pip install --quiet pillow
+          python3 - <<'PYEOF'
+          from PIL import Image
+          import os
+          src = Image.open('apple-touch-icon.png').convert('RGBA')
+          for name, size in [('mdpi', 48), ('hdpi', 72), ('xhdpi', 96), ('xxhdpi', 144), ('xxxhdpi', 192)]:
+              d = 'app-android/app/src/main/res/mipmap-%s' % name
+              os.makedirs(d, exist_ok=True)
+              src.resize((size, size), Image.LANCZOS).save(os.path.join(d, 'ic_launcher.png'))
+          print('icons generated')
+          PYEOF
 
       - name: Build APK
         env:
