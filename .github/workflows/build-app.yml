@@ -1,0 +1,79 @@
+name: Build Android app
+
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - 'app-android/**'
+
+permissions:
+  contents: write
+
+concurrency:
+  group: build-app
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Set up Java
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+
+      - name: Set up Gradle
+        uses: gradle/actions/setup-gradle@v4
+        with:
+          gradle-version: '8.9'
+
+      - name: Ensure signing keystore
+        run: |
+          cd app-android
+          if [ ! -f keystore.jks ] || [ ! -f keystore.pass ]; then
+            PW=$(openssl rand -hex 16)
+            printf '%s' "$PW" > keystore.pass
+            keytool -genkeypair -v \
+              -keystore keystore.jks \
+              -alias pystogov \
+              -keyalg RSA -keysize 2048 -validity 10950 \
+              -storepass "$PW" -keypass "$PW" \
+              -dname "CN=Pystogov Doc, OU=App, O=Pystogov, L=Krasnodar, C=RU"
+            cd ..
+            git config user.name "github-actions[bot]"
+            git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+            git add app-android/keystore.jks app-android/keystore.pass
+            git commit -m "chore: generate signing keystore"
+            git push
+          fi
+
+      - name: Generate launcher icons
+        run: |
+          for entry in "mdpi 48" "hdpi 72" "xhdpi 96" "xxhdpi 144" "xxxhdpi 192"; do
+            set -- $entry
+            mkdir -p app-android/app/src/main/res/mipmap-$1
+            convert apple-touch-icon.png -resize $2x$2 -gravity center -background none -extent $2x$2 app-android/app/src/main/res/mipmap-$1/ic_launcher.png
+          done
+
+      - name: Build APK
+        env:
+          APP_VERSION_CODE: ${{ github.run_number }}
+        working-directory: app-android
+        run: gradle assembleRelease --no-daemon
+
+      - name: Publish APK to site
+        run: |
+          mkdir -p app
+          cp app-android/app/build/outputs/apk/release/app-release.apk app/pystogov-doc.apk
+          printf '{"version": %s, "apk": "/app/pystogov-doc.apk", "updated": "%s"}\n' "${{ github.run_number }}" "$(date -u +%Y-%m-%d)" > app/version.json
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add app/pystogov-doc.apk app/version.json
+          git commit -m "app: publish build ${{ github.run_number }}"
+          git push
