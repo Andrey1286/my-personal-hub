@@ -30,9 +30,9 @@ android {
     signingConfigs {
         release {
             storeFile rootProject.file('keystore.jks')
-            storePassword new File(rootProject.file('keystore.pass')).text.trim()
+            storePassword rootProject.file('keystore.pass').text.trim()
             keyAlias 'pystogov'
-            keyPassword new File(rootProject.file('keystore.pass')).text.trim()
+            keyPassword rootProject.file('keystore.pass').text.trim()
         }
     }
 
