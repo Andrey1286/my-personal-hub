@@ -1,0 +1,407 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>МАСБП: жировая болезнь печени и висцеральный жир | Пыстогов А. С.</title>
+<meta name="description" content="Памятка для пациентов: метаболически ассоциированная стеатотическая болезнь печени (МАСБП). Почему важен висцеральный жир, механизмы, диагностика, статистика, принципы лечения и препараты.">
+<link rel="icon" href="favicon.ico?v=3" type="image/x-icon">
+<link rel="stylesheet" href="css/style.css?v=65">
+<link rel="stylesheet" href="css/article.css?v=1">
+<script>
+(function() {
+    try {
+        var savedTheme = localStorage.getItem("theme") || "light";
+        document.documentElement.setAttribute("data-theme", savedTheme);
+    } catch(e) {}
+})();
+</script>
+<style>
+.masld-back { display:inline-block; color:var(--accent-blue); text-decoration:none; font-weight:500; font-size:0.95rem; margin-bottom:15px; }
+.masld-back:hover { text-decoration:underline; }
+.masld-subtitle { color:var(--text-secondary); font-size:1.05rem; line-height:1.6; margin:0; }
+.masld-progress-bar { height:4px; background:var(--border-color); border-radius:2px; margin:20px 0; overflow:hidden; }
+.masld-progress-fill { height:100%; background:linear-gradient(90deg,var(--accent-blue),var(--accent-hover)); transition:width 0.3s; }
+.masld-nav-top,.masld-nav-bottom { display:flex; justify-content:space-between; align-items:center; margin:20px 0; gap:10px; }
+.masld-nav-btn { background:var(--accent-blue); color:#fff; border:none; padding:12px 24px; border-radius:10px; font-size:15px; font-weight:600; cursor:pointer; transition:all 0.2s; min-width:130px; text-decoration:none; text-align:center; display:inline-block; }
+.masld-nav-btn:hover:not(:disabled) { background:var(--accent-hover); transform:translateY(-1px); }
+.masld-nav-btn:disabled { background:var(--border-color); cursor:not-allowed; }
+.masld-menu-btn { background:var(--text-secondary); color:#fff; border:none; padding:12px 24px; border-radius:10px; font-size:15px; font-weight:600; cursor:pointer; transition:all 0.2s; }
+.masld-menu-btn:hover { background:var(--text-primary); }
+.masld-slide-counter { color:var(--text-secondary); font-size:14px; font-weight:500; }
+.masld-slide { background:var(--card-bg); border-radius:16px; padding:40px 45px; box-shadow:0 8px 32px rgba(0,0,0,0.08); display:none; animation:masldFadeIn 0.4s ease; min-height:500px; border:1px solid var(--border-color); }
+.masld-slide.active { display:block; }
+@keyframes masldFadeIn { from { opacity:0; transform:translateY(10px); } to { opacity:1; transform:translateY(0); } }
+.masld-slide h2 { color:var(--text-primary); font-size:1.5rem; margin-bottom:20px; padding-bottom:12px; border-bottom:2px solid var(--border-color); }
+.masld-slide h3 { color:var(--text-secondary); font-size:1.15rem; margin:20px 0 10px; }
+.masld-slide p { margin-bottom:14px; font-size:1.05rem; color:var(--text-secondary); }
+.masld-slide ul,.masld-slide ol { margin:12px 0 16px 20px; }
+.masld-slide li { margin-bottom:10px; color:var(--text-secondary); }
+.masld-highlight { background:var(--warning-bg); border-left:4px solid var(--warning-text); padding:16px 20px; border-radius:8px; margin:18px 0; }
+.masld-highlight strong { color:var(--warning-text); }
+.masld-info-box { background:var(--callout-blue-bg); border-left:4px solid var(--callout-blue-border); padding:16px 20px; border-radius:8px; margin:18px 0; }
+.masld-info-box strong { color:var(--accent-blue); }
+.masld-success-box { background:var(--callout-bg); border-left:4px solid var(--callout-border); padding:16px 20px; border-radius:8px; margin:18px 0; }
+.masld-warning-box { background:#fff8e7; border-left:4px solid #d68910; padding:16px 20px; border-radius:8px; margin:18px 0; }
+.masld-warning-box strong { color:#b8651a; }
+.masld-menu-overlay { display:none; position:fixed; top:0; left:0; right:0; bottom:0; background:rgba(0,0,0,0.5); z-index:1000; justify-content:center; align-items:center; padding:20px; }
+.masld-menu-overlay.active { display:flex; }
+.masld-menu-panel { background:var(--card-bg); border-radius:16px; padding:30px; max-width:600px; width:100%; max-height:85vh; overflow-y:auto; border:1px solid var(--border-color); }
+.masld-menu-panel h2 { color:var(--text-primary); margin-bottom:20px; text-align:center; }
+.masld-menu-list { list-style:none; margin:0; padding:0; }
+.masld-menu-list li { margin-bottom:8px; }
+.masld-menu-list button { width:100%; text-align:left; background:var(--hero-bg); border:none; padding:12px 16px; border-radius:8px; cursor:pointer; font-size:15px; color:var(--text-primary); transition:all 0.2s; }
+.masld-menu-list button:hover { background:var(--callout-blue-bg); color:var(--accent-blue); transform:translateX(4px); }
+.masld-menu-list button.current { background:var(--accent-blue); color:#fff; }
+.masld-close-menu { display:block; margin:20px auto 0; background:var(--text-secondary); color:#fff; border:none; padding:10px 30px; border-radius:8px; cursor:pointer; font-size:14px; }
+.masld-close-menu:hover { background:var(--text-primary); }
+.masld-footer-note { text-align:center; color:var(--muted); font-size:13px; margin-top:30px; padding:20px; }
+@media (max-width:600px) {
+.masld-slide { padding:25px 20px; }
+.masld-nav-btn,.masld-menu-btn { padding:10px 16px; font-size:14px; min-width:100px; }
+}
+</style>
+</head>
+<body>
+
+<div id="progress-bar"></div>
+
+<header class="hero fade-in" style="padding: 30px 20px;">
+    <div class="hero-inner" style="flex-direction: column; align-items: flex-start; gap: 15px;">
+        <a href="index.html" class="masld-back">← На главную страницу</a>
+        <h1 style="margin: 0;">🫀 МАСБП: печень и висцеральный жир</h1>
+        <p class="masld-subtitle">Памятка для пациентов: почему важен висцеральный жир, как развивается болезнь, как её диагностируют и лечат</p>
+        <button class="theme-toggle" id="themeToggle" aria-label="Переключить тему" title="Переключить тему">
+            <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <circle cx="12" cy="12" r="5"></circle>
+                <line x1="12" y1="1" x2="12" y2="3"></line>
+                <line x1="12" y1="21" x2="12" y2="23"></line>
+                <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line>
+                <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line>
+                <line x1="1" y1="12" x2="3" y2="12"></line>
+                <line x1="21" y1="12" x2="23" y2="12"></line>
+                <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line>
+                <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line>
+            </svg>
+            <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+                <circle cx="18" cy="5" r="1.5" fill="currentColor" stroke="none"></circle>
+            </svg>
+        </button>
+    </div>
+</header>
+
+<main class="materials fade-in" style="max-width: 900px; margin: 40px auto; padding: 0 20px;">
+
+<div class="masld-progress-bar"><div class="masld-progress-fill" id="progressFill"></div></div>
+
+<div class="masld-nav-top">
+    <button class="masld-nav-btn" id="prevTop" onclick="changeSlide(-1)">← Назад</button>
+    <button class="masld-menu-btn" onclick="openMenu()">☰ Меню</button>
+    <button class="masld-nav-btn" id="nextTop" onclick="changeSlide(1)">Вперёд →</button>
+</div>
+
+<div id="slidesContainer">
+
+    <div class="masld-slide active">
+        <h2>Что такое МАСБП и почему это не про алкоголь</h2>
+        <p>МАСБП (метаболически ассоциированная стеатотическая болезнь печени) — это состояние, при котором в печени накапливается избыток жира (более 5% клеток печени) на фоне метаболических нарушений: избытка веса, инсулинорезистентности, повышения давления или холестерина [citation:10].</p>
+        <p>Раньше это заболевание называли НАЖБП (неалкогольная жировая болезнь печени), а в международной практике с 2023 года используют термин MASLD. В российских клинических рекомендациях 2024 года в медицинской документации сохраняется термин НАЖБП, а в научной литературе используется МАЖБП [citation:5].</p>
+        <div class="masld-info-box"><strong>Главное:</strong> МАСБП — это не про алкоголь. Это про метаболизм. Печень становится «складом» для жира, когда организм перестаёт эффективно его сжигать.</div>
+    </div>
+
+    <div class="masld-slide">
+        <h2>Почему висцеральный жир важнее веса на весах</h2>
+        <p>Висцеральный жир — это жир вокруг внутренних органов в брюшной полости. Он не просто «лежит», он активно работает как эндокринный орган: выделяет воспалительные вещества и свободные жирные кислоты, которые попадают прямо в печень через портальную вену [citation:3].</p>
+        <p>Именно поэтому у человека с нормальным весом, но с большим животом риск МАСБП может быть выше, чем у человека с избытком веса, но без висцерального ожирения. Окружность талии и отношение талии к росту (ОТ/рост) часто точнее отражают этот риск, чем ИМТ.</p>
+        <div class="masld-highlight"><strong>Практический ориентир:</strong> окружность талии ≥ 94 см у мужчин и ≥ 80 см у женщин — это повод проверить печень, даже если вес «в норме».</div>
+    </div>
+
+    <div class="masld-slide">
+        <h2>Механизмы формирования: как жир попадает в печень</h2>
+        <p>В основе МАСБП лежит инсулинорезистентность. Когда клетки перестают нормально реагировать на инсулин, жировая ткань начинает усиленно расщеплять жиры, и в кровь выходит много свободных жирных кислот. Печень забирает их из крови и откладывает у себя [citation:3].</p>
+        <h3>Ключевые звенья:</h3>
+        <ul>
+            <li><strong>Инсулинорезистентность</strong> — главный триггер.</li>
+            <li><strong>Усиленный липолиз</strong> в висцеральной жировой ткани.</li>
+            <li><strong>Избыточное поступление жирных кислот</strong> в печень.</li>
+            <li><strong>Активация воспаления</strong> и окислительного стресса.</li>
+            <li><strong>Фиброз</strong> — рубцевание ткани печени при длительном воспалении.</li>
+        </ul>
+        <div class="masld-info-box"><strong>Важно:</strong> МАСБП — это спектр. Он начинается со стеатоза (просто жир), может перейти в стеатогепатит (жир + воспаление), затем в фиброз, цирроз и даже рак печени [citation:8].</div>
+    </div>
+
+    <div class="masld-slide">
+        <h2>Как проявляется МАСБП: тихий симптом</h2>
+        <p>В большинстве случаев МАСБП протекает бессимптомно. Человек может годами чувствовать себя нормально, а изменения в печени уже идут [citation:8].</p>
+        <h3>Возможные симптомы (неспецифичные):</h3>
+        <ul>
+            <li>Повышенная утомляемость, слабость.</li>
+            <li>Тяжесть или дискомфорт в правом подреберье.</li>
+            <li>Небольшое повышение печёночных ферментов (АЛТ, АСТ) в анализах.</li>
+        </ul>
+        <div class="masld-warning-box"><strong>Красный флаг:</strong> если у вас есть избыток веса, диабет 2 типа, повышенное давление или холестерин, и при этом АЛТ/АСТ повышены — это повод исключить МАСБП, даже если ничего не болит.</div>
+    </div>
+
+    <div class="masld-slide">
+        <h2>Статистика: насколько это распространено</h2>
+        <p>МАСБП — самая распространённая хроническая болезнь печени в мире.</p>
+        <h3>Мировые данные:</h3>
+        <ul>
+            <li>В 2021 году около <strong>1,27 миллиарда человек</strong> в мире имели МАСБП [citation:7].</li>
+            <li>Распространённость среди взрослых оценивается в <strong>25–30%</strong> [citation:5].</li>
+            <li>Прогноз: к 2045 году число новых случаев может достигнуть <strong>667,58 миллиона</strong> [citation:7].</li>
+        </ul>
+        <h3>Российские данные:</h3>
+        <ul>
+            <li>По метаанализу 2000–2022 гг. распространённость НАЖБП в России составила <strong>27,6%</strong> [citation:5].</li>
+            <li>По исследованию ЭССЕ-РФ-3 (2020–2022) стеатоз печени (FLI ≥ 60) выявлен у <strong>42,3%</strong> россиян [citation:5].</li>
+            <li>Среди людей с избыточной массой тела вероятность МАСБП повышена <strong>более чем в 30 раз</strong> [citation:5].</li>
+        </ul>
+        <div class="masld-highlight"><strong>Вывод:</strong> если у вас есть избыток веса или висцеральное ожирение, риск МАСБП очень высок. Это не редкость, это массовое состояние.</div>
+    </div>
+
+    <div class="masld-slide">
+        <h2>Когда стоит искать МАСБП: критерии и группы риска</h2>
+        <p>Согласно международным и российским рекомендациям, искать МАСБП стоит у взрослых с любым из следующих признаков [citation:3][citation:5]:</p>
+        <ul>
+            <li><strong>Избыток веса или ожирение</strong> (особенно висцеральное).</li>
+            <li><strong>Сахарный диабет 2 типа</strong> или предиабет.</li>
+            <li><strong>Повышенное давление</strong> (гипертония).</li>
+            <li><strong>Дислипидемия</strong> (повышенный холестерин, триглицериды).</li>
+            <li><strong>Повышение АЛТ/АСТ</strong> без явной причины.</li>
+        </ul>
+        <div class="masld-info-box"><strong>Скрининг:</strong> простой шаг — рассчитать индекс жировой печени (FLI) по формуле, доступной в калькуляторах. FLI ≥ 60 с высокой вероятностью указывает на стеатоз [citation:5].</div>
+    </div>
+
+    <div class="masld-slide">
+        <h2>Диагностика: как подтверждают МАСБП</h2>
+        <p>Диагноз МАСБП ставится на основании сочетания стеатоза печени и метаболических нарушений [citation:3].</p>
+        <h3>Методы диагностики:</h3>
+        <ul>
+            <li><strong>УЗИ печени</strong> — доступный метод, но менее чувствительный.</li>
+            <li><strong>VCTE (FibroScan)</strong> — оценивает и стеатоз (CAP), и фиброз (LSM) [citation:8].</li>
+            <li><strong>FIB-4</strong> — расчётный индекс для оценки фиброза по возрасту, АЛТ, АСТ и тромбоцитам [citation:8].</li>
+            <li><strong>MRI-PDFF</strong> — самый точный метод оценки жира в печени, но дорогой [citation:8].</li>
+        </ul>
+        <div class="masld-warning-box"><strong>Важно:</strong> биопсия печени сегодня используется редко, только в сложных случаях. Основной путь — неинвазивные методы.</div>
+    </div>
+
+    <div class="masld-slide">
+        <h2>Принципы управления: что реально работает</h2>
+        <p>Лечение МАСБП строится на трёх опорах: снижение веса, питание и физическая активность [citation:3].</p>
+        <h3>Снижение веса:</h3>
+        <ul>
+            <li>Потеря <strong>7–10% массы тела</strong> приводит к значимому уменьшению стеатоза и inflammation [citation:3].</li>
+            <li>Даже потеря <strong>3–5%</strong> уже даёт эффект.</li>
+        </ul>
+        <h3>Питание:</h3>
+        <ul>
+            <li>Средиземноморский стиль питания: овощи, фрукты, рыба, оливковое масло, орехи.</li>
+            <li>Ограничение добавленного сахара и фруктозы.</li>
+            <li>Отказ от сладких напитков.</li>
+        </ul>
+        <h3>Физическая активность:</h3>
+        <ul>
+            <li>Не менее <strong>150 минут умеренной активности в неделю</strong>.</li>
+            <li>Силовые тренировки помогают снижать висцеральный жир.</li>
+        </ul>
+        <div class="masld-success-box"><strong>Главное правило:</strong> МАСБП — это болезнь образа жизни. Лекарства работают только вместе с изменением питания и активности.</div>
+    </div>
+
+    <div class="masld-slide">
+        <h2>Препараты: мифы и доказанные факты</h2>
+        <p>Лекарственная терапия МАСБП активно развивается, но важно отделять доказанное от маркетинга.</p>
+        <h3>Что доказано:</h3>
+        <ul>
+            <li><strong>Resmetirom</strong> — первый препарат, одобренный FDA для лечения нецирротического MASH с фиброзом 2–3 стадии. Доказано histological улучшение стеатогепатита и фиброза [citation:13].</li>
+            <li><strong>Semaglutide</strong> (GLP-1) — одобрен для MASH с фиброзом 2–3 стадии. Доказано снижение воспаления и фиброза [citation:3][citation:13].</li>
+            <li><strong>Бариатрическая хирургия</strong> — эффективна при ИМТ > 35 [citation:13].</li>
+        </ul>
+        <div class="masld-warning-box"><strong>Важно:</strong> эти препараты назначаются врачом и только при определённых стадиях (MASH с фиброзом). Они не заменяют изменение образа жизни.</div>
+    </div>
+
+    <div class="masld-slide">
+        <h2>Гепатопротекторы: что говорит наука</h2>
+        <p>Гепатопротекторы — большая группа средств, которые позиционируются как «защита печени». Но доказательная база у них разная.</p>
+        <h3>Силимарин (расторопша):</h3>
+        <p>Кокрейновский обзор 2025 года (17 РКИ, 2069 участников) показал: силимарин может незначительно снижать АЛТ и ГГТ, но <strong>доказательства очень низкой определённости</strong>. Влияние на серьёзные исходы (смертность, качество жизни) не доказано [citation:6].</p>
+        <div class="masld-highlight"><strong>Вывод:</strong> силимарин не является доказанным методом лечения МАСБП. Он может использоваться как вспомогательное средство, но не заменяет основные меры.</div>
+        <h3>Другие средства:</h3>
+        <p>Исследования отдельных растительных экстрактов (например, Urtica dioica, ацaи) показывают многообещающие результаты на животных моделях, но <strong>клинических доказательств у людей недостаточно</strong> [citation:4][citation:9].</p>
+    </div>
+
+    <div class="masld-slide">
+        <h2>Итог: что делать, если вы в группе риска</h2>
+        <ol>
+            <li><strong>Проверьте окружность талии и ОТ/рост.</strong> Если талия ≥ 94 см (мужчины) или ≥ 80 см (женщины) — это повод.</li>
+            <li><strong>Сдайте АЛТ, АСТ, липидный профиль, глюкозу.</strong> Повышение ферментов без причины — сигнал.</li>
+            <li><strong>Рассчитайте FIB-4</strong> (доступен в калькуляторах).</li>
+            <li><strong>Обсудите с врачом</strong> необходимость VCTE (FibroScan) или УЗИ печени.</li>
+            <li><strong>Начните со снижения веса на 7–10%</strong> — это самый доказанный шаг.</li>
+            <li><strong>Не верьте в «таблетку для печени».</strong> Гепатопротекторы не заменяют питание и активность.</li>
+        </ol>
+        <div class="masld-info-box"><strong>Памятка подготовлена на основе актуальных данных 2024–2026 годов.</strong> Источники указаны на следующем слайде.</div>
+    </div>
+
+    <div class="masld-slide">
+        <h2>Источники</h2>
+        <ol>
+            <li>EASL-EASD-EASO Clinical Practice Guidelines on the management of metabolic dysfunction-associated steatotic liver disease (MASLD). Diabetologia. 2024;67(11):2375-2392.</li>
+            <li>Клинические рекомендации Минздрава России по НАЖБП, 2024 (цит. по обзору в Российском кардиологическом журнале) [citation:5].</li>
+            <li>Chen L, et al. Providing holistic care for patients with MASLD/MASH. Diabetes Obes Metab. 2026.</li>
+            <li>Kan C, et al. Global burden and future trends of MASLD: 1990-2021 to 2045. Ann Hepatol. 2025.</li>
+            <li>Silymarin for adults with MASLD (Review). Cochrane Library. 2025 [citation:6].</li>
+            <li>Ali Hashim MM, et al. Pathological Evolution and Internal Medicine Management of NAFLD in the Era of MASLD. Cureus. 2025 [citation:8].</li>
+            <li>Tilg H, Petta S, Stefan N, Targher G. MASLD in Adults: A Review. JAMA. 2026;335(2):163-174 [citation:13].</li>
+            <li>Fujii H, et al. Defining optimal fatty liver index thresholds for MASLD and MetALD. J Gastroenterol. 2025 [citation:2].</li>
+            <li>Zhang L, et al. An international multicenter study of MASLD prevalence among children and adolescents assessed by VCTE. Nat Commun. 2026 [citation:1].</li>
+            <li>Slim J, et al. Predicting MASLD in People With HIV Using Anthropometric Measures. Open Forum Infect Dis. 2026 [citation:12].</li>
+        </ol>
+        <div class="masld-warning-box"><strong>Материал носит образовательный характер и не заменяет консультацию врача.</strong> Для интерпретации показателей с учётом вашей ситуации обратитесь на консультацию.</div>
+    </div>
+
+</div>
+
+<div class="masld-nav-bottom">
+    <button class="masld-nav-btn" id="prevBottom" onclick="changeSlide(-1)">← Назад</button>
+    <span class="masld-slide-counter" id="slideCounter">1 / 11</span>
+    <button class="masld-nav-btn" id="nextBottom" onclick="changeSlide(1)">Вперёд →</button>
+</div>
+
+<div class="masld-footer-note">
+    Материал носит образовательный характер и не заменяет консультацию врача.<br>
+    При вопросах по показателям обратитесь к врачу.
+</div>
+
+</main>
+
+<div class="masld-menu-overlay" id="menuOverlay" onclick="closeMenuOnOverlay(event)">
+    <div class="masld-menu-panel">
+        <h2>Содержание памятки</h2>
+        <ul class="masld-menu-list" id="menuList"></ul>
+        <button class="masld-close-menu" onclick="closeMenu()">Закрыть</button>
+    </div>
+</div>
+
+<footer>
+    <p class="disclaimer">
+        Информация на странице носит ознакомительный характер и не заменяет очную консультацию врача.
+        Постановка диагноза и назначение лечения возможны только при личном приёме.
+        В экстренных случаях обращайтесь в скорую медицинскую помощь.
+    </p>
+</footer>
+
+<div class="messenger-buttons">
+    <a href="https://t.me/+79398854899" target="_blank" class="messenger-btn telegram" data-tooltip="Telegram" aria-label="Написать в Telegram">
+        <svg viewBox="0 0 24 24"><path d="M11.944 0A12 12 0 0 0 0 12a12 12 0 0 0 12 12 12 12 0 0 0 12-12A12 12 0 0 0 12 0a12 12 0 0 0-.056 0zm4.962 7.224c.1-.002.321.023.465.14a.506.506 0 0 1 .171.325c.016.093.036.306.02.472-.18 1.898-.962 6.502-1.36 8.627-.168.9-.499 1.201-.82 1.23-.696.065-1.225-.46-1.9-.902-1.056-.693-1.653-1.124-2.678-1.8-1.185-.78-.417-1.21.258-1.91.177-.184 3.247-2.977 3.307-3.23.007-.032.014-.15-.056-.212s-.174-.041-.249-.024c-.106.024-1.793 1.14-5.061 3.345-.48.33-.913.49-1.302.48-.428-.008-1.252-.241-1.865-.44-.752-.245-1.349-.374-1.297-.789.027-.216.325-.437.893-.663 3.498-1.524 5.83-2.529 6.998-3.014 3.332-1.386 4.025-1.627 4.476-1.635z"/></svg>
+    </a>
+    <a href="https://max.ru/u/f9LHodD0cOIwd5iSD2n_pCuLBZJlBy1OhJFJv6uYXerlUNM49s83I0X_vfY" target="_blank" class="messenger-btn max" data-tooltip="Max" aria-label="Написать в Max">
+        <svg viewBox="0 0 24 24"><path d="M20 2H4c-1.1 0-2 .9-2 2v18l4-4h14c1.1 0 2-.9 2-2V4c0-1.1-.9-2-2-2z"/></svg>
+    </a>
+    <a href="https://vk.com/apystogov" target="_blank" class="messenger-btn vk" data-tooltip="ВКонтакте" aria-label="Написать ВКонтакте">
+        <svg viewBox="0 0 24 24"><path d="M12.785 16.241s.288-.032.435-.194c.136-.148.132-.427.132-.427s-.019-1.304.587-1.496c.598-.189 1.367 1.259 2.182 1.815.617.42 1.085.328 1.085.328l2.177-.03s1.14-.07.599-.964c-.044-.073-.314-.661-1.617-1.869-1.364-1.263-1.181-1.059.462-3.246.999-1.33 1.398-2.146 1.273-2.494-.12-.331-.856-.244-.856-.244l-2.45.015s-.182-.025-.316.056c-.132.079-.217.263-.217.263s-.39 1.037-.91 1.92c-1.096 1.86-1.534 1.96-1.713 1.842-.44-.286-.33-1.147-.33-1.758 0-1.908.29-2.704-.564-2.91-.284-.068-.492-.113-1.215-.12-.928-.009-1.713.003-2.156.221-.295.145-.523.469-.385.487.171.023.559.105.765.385.265.362.256 1.177.256 1.177s.152 2.247-.355 2.522c-.348.189-.826-.197-1.847-1.965-.523-.906-.918-1.908-.918-1.908s-.076-.187-.212-.288c-.165-.122-.396-.161-.396-.161l-2.327.015s-.35.01-.478.162c-.114.135-.009.413-.009.413s1.817 4.244 3.874 6.383c1.887 1.963 4.028 1.834 4.028 1.834h.971z"/></svg>
+    </a>
+</div>
+
+<button id="backToTop" title="Наверх">↑</button>
+
+<script>
+const themeToggle = document.getElementById("themeToggle");
+const html = document.documentElement;
+themeToggle.addEventListener("click", function() {
+    const next = html.getAttribute("data-theme") === "dark" ? "light" : "dark";
+    html.setAttribute("data-theme", next);
+    try { localStorage.setItem('theme', next); } catch(e) {}
+});
+
+const backToTopButton = document.getElementById("backToTop");
+const progressBar = document.getElementById("progress-bar");
+window.onscroll = function() {
+    let winScroll = document.body.scrollTop || document.documentElement.scrollTop;
+    let height = document.documentElement.scrollHeight - document.documentElement.clientHeight;
+    let scrolled = (winScroll / height) * 100;
+    progressBar.style.width = scrolled + "%";
+    if (winScroll > 300) backToTopButton.classList.add("show");
+    else backToTopButton.classList.remove("show");
+};
+backToTopButton.addEventListener("click", function() {
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+});
+
+const slideTitles = [
+    "Что такое МАСБП и почему это не про алкоголь",
+    "Почему висцеральный жир важнее веса на весах",
+    "Механизмы формирования",
+    "Как проявляется МАСБП",
+    "Статистика: насколько это распространено",
+    "Когда стоит искать МАСБП",
+    "Диагностика",
+    "Принципы управления",
+    "Препараты: мифы и доказанные факты",
+    "Гепатопротекторы: что говорит наука",
+    "Итог и источники"
+];
+
+let currentSlide = 0;
+const slides = document.querySelectorAll('.masld-slide');
+const totalSlides = slides.length;
+
+function showSlide(n) {
+    slides.forEach(s => s.classList.remove('active'));
+    slides[n].classList.add('active');
+    currentSlide = n;
+    document.getElementById('slideCounter').textContent = (n + 1) + ' / ' + totalSlides;
+    document.getElementById('prevTop').disabled = (n === 0);
+    document.getElementById('prevBottom').disabled = (n === 0);
+    document.getElementById('nextTop').disabled = (n === totalSlides - 1);
+    document.getElementById('nextBottom').disabled = (n === totalSlides - 1);
+    const progress = ((n + 1) / totalSlides) * 100;
+    document.getElementById('progressFill').style.width = progress + '%';
+    document.getElementById('menuList').querySelectorAll('button').forEach((btn, i) => {
+        btn.classList.toggle('current', i === n);
+    });
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+
+function changeSlide(delta) {
+    const newSlide = currentSlide + delta;
+    if (newSlide >= 0 && newSlide < totalSlides) showSlide(newSlide);
+}
+
+function openMenu() {
+    document.getElementById('menuOverlay').classList.add('active');
+}
+
+function closeMenu() {
+    document.getElementById('menuOverlay').classList.remove('active');
+}
+
+function closeMenuOnOverlay(e) {
+    if (e.target.id === 'menuOverlay') closeMenu();
+}
+
+function buildMenu() {
+    const list = document.getElementById('menuList');
+    slideTitles.forEach((title, i) => {
+        const li = document.createElement('li');
+        const btn = document.createElement('button');
+        btn.textContent = (i + 1) + '. ' + title;
+        btn.onclick = () => { showSlide(i); closeMenu(); };
+        li.appendChild(btn);
+        list.appendChild(li);
+    });
+}
+
+document.addEventListener('keydown', (e) => {
+    if (e.key === 'ArrowLeft') changeSlide(-1);
+    if (e.key === 'ArrowRight') changeSlide(1);
+    if (e.key === 'Escape') closeMenu();
+});
+
+buildMenu();
+showSlide(0);
+</script>
+
+</body>
+</html>
