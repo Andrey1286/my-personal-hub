@@ -24,7 +24,10 @@
             .replace(/"/g, '&quot;')
             .replace(/'/g, '&#39;');
     }
-
+    function isImageIcon(icon) {
+        if (!icon) return false;
+        return /\.(png|jpe?g|gif|svg|webp)$/i.test(icon);
+    }
     function getFiltered() {
         if (!currentQuery) return allMaterials;
         var q = normalize(currentQuery);
@@ -59,7 +62,7 @@
         toShow.forEach(function (item) {
             html += '<div class="card-item">'
                 + '<a href="' + escapeHtml(item.link) + '" class="card" target="_blank" rel="noopener">'
-                + '<span class="card-icon">' + escapeHtml(item.icon) + '</span>'
+                                + '<span class="card-icon">' + (isImageIcon(item.icon) ? '<img src="' + escapeHtml(item.icon) + '" alt="" class="card-icon-img">' : escapeHtml(item.icon)) + '</span>'
                 + '<h3>' + escapeHtml(item.title) + '</h3>'
                 + '<p>' + escapeHtml(item.description) + '</p>'
                 + '</a>'
