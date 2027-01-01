@@ -321,6 +321,7 @@ body::before {
 }
 .card:hover { transform: translateY(-5px); box-shadow: 0 12px 24px rgba(49, 130, 206, 0.12); border-color: var(--accent-blue); }
 .card-icon { font-size: 2rem; margin-bottom: 15px; }
+.card-icon-img { width: 48px; height: 48px; object-fit: cover; border-radius: 8px; display: block; }
 .card h3 { color: var(--accent-blue); margin: 0 0 10px 0; font-size: 1.15rem; font-weight: 600; }
 .card p { margin: 0; font-size: 0.95rem; color: var(--text-secondary); }
 
