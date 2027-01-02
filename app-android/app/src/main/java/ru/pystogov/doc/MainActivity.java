@@ -8,9 +8,11 @@ import android.content.BroadcastReceiver;
 import android.content.Context;
 import android.content.Intent;
 import android.content.IntentFilter;
+import android.content.res.Configuration;
 import android.content.SharedPreferences;
 import android.database.Cursor;
 import android.graphics.Color;
+import android.graphics.drawable.GradientDrawable;
 import android.net.Uri;
 import android.os.Build;
 import android.os.Bundle;
@@ -28,7 +30,9 @@ import android.webkit.WebView;
 import android.webkit.WebViewClient;
 import android.widget.Button;
 import android.widget.FrameLayout;
+import android.widget.ImageView;
 import android.widget.LinearLayout;
+import android.widget.ProgressBar;
 import android.widget.TextView;
 import android.widget.Toast;
 
@@ -51,6 +55,11 @@ public class MainActivity extends Activity {
     private WebView web;
     private FrameLayout root;
     private View errorView;
+    private View splashView;
+    private View spinnerView;
+    private TextView aboutBtn;
+    private boolean dark;
+    private boolean splashGone;
 
     private final BroadcastReceiver dlReceiver = new BroadcastReceiver() {
         @Override
@@ -77,6 +86,7 @@ public class MainActivity extends Activity {
 
     private void init(Bundle savedInstanceState) {
         root = new FrameLayout(this);
+        dark = isNightMode();
 
         web = new WebView(this);
         web.getSettings().setJavaScriptEnabled(true);
@@ -94,8 +104,16 @@ public class MainActivity extends Activity {
             }
 
             @Override
+            public void onPageStarted(WebView view, String url, android.graphics.Bitmap favicon) {
+                showSpinner();
+                injectTheme();
+            }
+
+            @Override
             public void onPageFinished(WebView view, String url) {
                 hideError();
+                hideSpinner();
+                hideSplash();
             }
         });
         root.addView(web, new FrameLayout.LayoutParams(
@@ -106,7 +124,25 @@ public class MainActivity extends Activity {
         root.addView(errorView, new FrameLayout.LayoutParams(
                 ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.MATCH_PARENT));
 
+        spinnerView = buildSpinner();
+        spinnerView.setVisibility(View.GONE);
+        root.addView(spinnerView, new FrameLayout.LayoutParams(
+                ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.MATCH_PARENT));
+
+        aboutBtn = buildAboutButton();
+        aboutBtn.setVisibility(View.GONE);
+        root.addView(aboutBtn, new FrameLayout.LayoutParams(
+                ViewGroup.LayoutParams.WRAP_CONTENT, ViewGroup.LayoutParams.WRAP_CONTENT,
+                Gravity.TOP | Gravity.END));
+        int ab = (int) (14 * getResources().getDisplayMetrics().density);
+        ((FrameLayout.LayoutParams) aboutBtn.getLayoutParams()).setMargins(0, ab, ab, 0);
+
+        splashView = buildSplash();
+        root.addView(splashView, new FrameLayout.LayoutParams(
+                ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.MATCH_PARENT));
+
         setContentView(root);
+        applyTheme();
 
         IntentFilter dlFilter = new IntentFilter(DownloadManager.ACTION_DOWNLOAD_COMPLETE);
         if (Build.VERSION.SDK_INT >= 33) {
@@ -131,6 +167,115 @@ public class MainActivity extends Activity {
             tv.setTextColor(Color.parseColor("#2D3748"));
             box.addView(tv);
             setContentView(box);
+        } catch (Throwable ignored) {
+        }
+    }
+
+    private boolean isNightMode() {
+        int m = getResources().getConfiguration().uiMode & Configuration.UI_MODE_NIGHT_MASK;
+        return m == Configuration.UI_MODE_NIGHT_YES;
+    }
+
+    private void applyTheme() {
+        try {
+            if (dark) {
+                root.setBackgroundColor(Color.parseColor("#1A202C"));
+                getWindow().setNavigationBarColor(Color.parseColor("#1A202C"));
+            } else {
+                root.setBackgroundColor(Color.parseColor("#F7FAFC"));
+                getWindow().setNavigationBarColor(Color.parseColor("#F7FAFC"));
+            }
+            if (Build.VERSION.SDK_INT >= 21) {
+                getWindow().setStatusBarColor(Color.parseColor(dark ? "#1A202C" : "#3182CE"));
+            }
+        } catch (Throwable ignored) {
+        }
+    }
+
+    private View buildSplash() {
+        LinearLayout box = new LinearLayout(this);
+        box.setOrientation(LinearLayout.VERTICAL);
+        box.setGravity(Gravity.CENTER);
+        box.setBackgroundColor(Color.parseColor(dark ? "#1A202C" : "#F7FAFC"));
+        ImageView iv = new ImageView(this);
+        int side = (int) (120 * getResources().getDisplayMetrics().density);
+        LinearLayout.LayoutParams lp = new LinearLayout.LayoutParams(side, side);
+        iv.setImageResource(getResources().getIdentifier("logo", "drawable", getPackageName()));
+        iv.setScaleType(ImageView.ScaleType.FIT_CENTER);
+        box.addView(iv, lp);
+        return box;
+    }
+
+    private void hideSplash() {
+        if (splashGone || splashView == null) return;
+        splashGone = true;
+        splashView.animate().alpha(0f).setDuration(280).withEndAction(() -> {
+            splashView.setVisibility(View.GONE);
+            if (aboutBtn != null) aboutBtn.setVisibility(View.VISIBLE);
+        }).start();
+    }
+
+    private View buildSpinner() {
+        LinearLayout box = new LinearLayout(this);
+        box.setOrientation(LinearLayout.VERTICAL);
+        box.setGravity(Gravity.CENTER);
+        box.setBackgroundColor(Color.parseColor(dark ? "#991A202C" : "#B3FFFFFF"));
+        ProgressBar pb = new ProgressBar(this);
+        box.addView(pb, new LinearLayout.LayoutParams(
+                ViewGroup.LayoutParams.WRAP_CONTENT, ViewGroup.LayoutParams.WRAP_CONTENT));
+        return box;
+    }
+
+    private void showSpinner() {
+        if (spinnerView != null && !splashGone) return;
+        if (spinnerView != null) spinnerView.setVisibility(View.VISIBLE);
+    }
+
+    private void hideSpinner() {
+        if (spinnerView != null) spinnerView.setVisibility(View.GONE);
+    }
+
+    private TextView buildAboutButton() {
+        TextView tv = new TextView(this);
+        tv.setText("\u2139");
+        tv.setTextSize(20);
+        tv.setTextColor(Color.WHITE);
+        GradientDrawable g = new GradientDrawable();
+        g.setShape(GradientDrawable.OVAL);
+        g.setColor(Color.parseColor("#3182CE"));
+        tv.setBackground(g);
+        int pad = (int) (8 * getResources().getDisplayMetrics().density);
+        tv.setPadding(pad, pad, pad, pad);
+        tv.setContentDescription("О приложении");
+        tv.setOnClickListener(v -> showAbout());
+        return tv;
+    }
+
+    private void showAbout() {
+        SharedPreferences p = getSharedPreferences(PREFS, MODE_PRIVATE);
+        int v = p.getInt(KEY_VERSION, 0);
+        new AlertDialog.Builder(this)
+                .setTitle("О приложении")
+                .setMessage("Эндокринолог Пыстогов А.С.\nСборка: " + v
+                        + "\nСайт: pystogov-doc.ru")
+                .setPositiveButton("Проверить обновления", (d, w) -> checkUpdate(true))
+                .setNegativeButton("Сайт в браузере", (d, w) -> {
+                    try {
+                        startActivity(new Intent(Intent.ACTION_VIEW, Uri.parse(SITE + "/")));
+                    } catch (Exception ignored) {
+                    }
+                })
+                .setNeutralButton("Закрыть", null)
+                .show();
+    }
+
+    private void injectTheme() {
+        try {
+            String want = dark ? "dark" : "light";
+            String js = "(function(){try{var t=null;try{t=localStorage.getItem('theme');}catch(e){}"
+                    + "if(!t){localStorage.setItem('theme','" + want + "');t='" + want + "';}"
+                    + "document.documentElement.setAttribute('data-theme',t);}}catch(e){}})()";
+            web.evaluateJavascript(js, null);
         } catch (Throwable ignored) {
         }
     }
@@ -212,6 +357,10 @@ public class MainActivity extends Activity {
     }
 
     private void checkUpdate() {
+        checkUpdate(false);
+    }
+
+    private void checkUpdate(final boolean force) {
         new Thread(() -> {
             try {
                 HttpURLConnection c = (HttpURLConnection) new URL(VERSION_URL).openConnection();
@@ -231,6 +380,13 @@ public class MainActivity extends Activity {
                 int installed = p.getInt(KEY_VERSION, 0);
                 if (latest > installed) {
                     new Handler(Looper.getMainLooper()).post(() -> offerUpdate(latest));
+                } else if (force) {
+                    new Handler(Looper.getMainLooper()).post(() ->
+                            new AlertDialog.Builder(this)
+                                    .setTitle("Обновления")
+                                    .setMessage("У вас установлена последняя версия (" + installed + ")")
+                                    .setPositiveButton("OK", null)
+                                    .show());
                 }
             } catch (Exception ignored) {
             }

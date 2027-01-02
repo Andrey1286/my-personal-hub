@@ -35,7 +35,12 @@
     </script>
 
     <style>
-
+    .app-footer-cta { text-align: center; padding: 18px 16px 26px; }
+    .app-cta-link { color: #2C7AA8; text-decoration: none; font-size: 0.98rem; }
+    .app-cta-alt { display: block; margin-top: 6px; color: var(--text-secondary, #718096); font-size: 0.8rem; }
+    .new-badge { display: inline-block; vertical-align: middle; margin-left: 8px; padding: 2px 10px; border-radius: 999px; background: #3182CE; color: #fff; font-size: 0.6rem; font-weight: 700; letter-spacing: 0.04em; text-transform: uppercase; }
+    [data-theme="dark"] .app-cta-link { color: #63B3ED; }
+    [data-theme="dark"] .new-badge { background: #63B3ED; color: #1A202C; }
     </style>
     
     <script type="application/ld+json">
@@ -336,7 +341,7 @@ modal.addEventListener('click', function(e) {
             <hr class="section-divider">
 
 <section class="materials fade-in" id="materials-section">
-<h2>Полезные материалы</h2>
+<h2>Полезные материалы <span id="materials-new" class="new-badge" style="display:none;">новое</span></h2>
 
 <div class="search-wrap">
 <div class="search-box">
@@ -756,6 +761,11 @@ modal.addEventListener('click', function(e) {
             </section>
         </div>
 
+            <div class="app-footer-cta" id="appFooter">
+                <a id="appFooterDownload" class="app-cta-link" href="/app/pystogov-doc.apk" download>📲 Скачать приложение для Android</a>
+                <span id="appFooterAlt" class="app-cta-alt" style="display:none;">На iPhone: кнопка «Поделиться» → «На экран „Домой“»</span>
+            </div>
+
     </main>
 
     <footer>
@@ -1133,5 +1143,60 @@ if (menuBurger && menuLinksEl) {
 </svg>
     <canvas id="neuronCanvas" aria-hidden="true"></canvas>
     <!-- <script src="js/neuron.js?v=3" defer></script> -->
+    <script>
+    (function(){
+        try {
+            var ua = navigator.userAgent || '';
+            var isAndroid = /android/i.test(ua);
+            var isWv = /;\s*wv\)/i.test(ua) || /\bwv\b/i.test(ua);
+            if (!isAndroid) {
+                var alt = document.getElementById('appFooterAlt');
+                if (alt) alt.style.display = 'block';
+                var dl = document.getElementById('appFooterDownload');
+                if (dl) dl.style.display = 'none';
+            }
+        } catch(e) {}
+    })();
+    (function(){
+        try {
+            var seen = [];
+            try { seen = JSON.parse(localStorage.getItem('materialsSeen') || '[]'); } catch(e) { seen = []; }
+            var fresh = [];
+            fetch('data/materials.json').then(function(r){ return r.json(); }).then(function(list){
+                fresh = (list || []).map(function(x){ return x.link; }).filter(function(l){ return seen.indexOf(l) < 0; });
+                if (!fresh.length) return;
+                var badge = document.getElementById('materials-new');
+                if (badge) badge.style.display = 'inline-block';
+                var cont = document.getElementById('materials-container');
+                if (cont) cont.classList.add('has-new');
+            }).catch(function(){});
+            function markSeen(){
+                try { localStorage.setItem('materialsSeen', JSON.stringify(fresh)); } catch(e) {}
+            }
+            document.addEventListener('click', function(ev){
+                var card = ev.target && ev.target.closest && ev.target.closest('#materials-container a.card');
+                if (card) markSeen();
+            }, true);
+            var sec = document.getElementById('materials-section');
+            if (sec && 'IntersectionObserver' in window) {
+                var io = new IntersectionObserver(function(entries){
+                    entries.forEach(function(en){
+                        if (en.isIntersecting) {
+                            setTimeout(function(){ if (en.isIntersecting) markSeen(); }, 4000);
+                        }
+                    });
+                }, { threshold: 0.4 });
+                io.observe(sec);
+            }
+        } catch(e) {}
+    })();
+    (function(){
+        try {
+            if ('serviceWorker' in navigator) {
+                navigator.serviceWorker.register('sw.js').catch(function(){});
+            }
+        } catch(e) {}
+    })();
+    </script>
 </body>
 </html>
