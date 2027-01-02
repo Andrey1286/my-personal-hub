@@ -24,7 +24,7 @@
             .replace(/"/g, '&quot;')
             .replace(/'/g, '&#39;');
     }
-        function isImageIcon(icon) {
+            function isImageIcon(icon) {
         if (!icon) return false;
         return /\.(png|jpe?g|gif|svg|webp)(\?.*)?$/i.test(icon);
     }
