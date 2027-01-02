@@ -763,7 +763,7 @@ modal.addEventListener('click', function(e) {
 
             <div class="app-footer-cta" id="appFooter">
                 <a id="appFooterDownload" class="app-cta-link" href="/app/pystogov-doc.apk" download>📲 Скачать приложение для Android</a>
-                <span id="appFooterAlt" class="app-cta-alt" style="display:none;">На iPhone: кнопка «Поделиться» → «На экран „Домой“»</span>
+                                <span id="appFooterAlt" class="app-cta-alt">На iPhone: кнопка «Поделиться» → «На экран „Домой“»</span>
             </div>
 
     </main>
@@ -1144,19 +1144,7 @@ if (menuBurger && menuLinksEl) {
     <canvas id="neuronCanvas" aria-hidden="true"></canvas>
     <!-- <script src="js/neuron.js?v=3" defer></script> -->
     <script>
-    (function(){
-        try {
-            var ua = navigator.userAgent || '';
-            var isAndroid = /android/i.test(ua);
-            var isWv = /;\s*wv\)/i.test(ua) || /\bwv\b/i.test(ua);
-            if (!isAndroid) {
-                var alt = document.getElementById('appFooterAlt');
-                if (alt) alt.style.display = 'block';
-                var dl = document.getElementById('appFooterDownload');
-                if (dl) dl.style.display = 'none';
-            }
-        } catch(e) {}
-    })();
+    
     (function(){
         try {
             var seen = [];
